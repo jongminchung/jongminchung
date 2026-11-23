@@ -7,8 +7,8 @@ import {
   Lightbulb,
   TriangleAlert,
 } from "lucide-react";
-import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
+import Link from "#navigation";
 
 /**
  * Fumadocs UI 16.15.1의 https://fumadocs.dev/docs/ui/components source pattern을 기준으로 함

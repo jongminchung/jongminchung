@@ -1,10 +1,10 @@
-import Link from "next/link";
 import {
   createSeriesHref,
   type BlogPostManifestEntry,
   type Locale,
 } from "#lib/content-model";
 import { type SeriesId, seriesRegistry } from "#lib/tech/series";
+import Link from "#navigation";
 import { DocumentCard } from "./DocumentCard";
 
 const copy = {

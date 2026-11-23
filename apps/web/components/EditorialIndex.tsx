@@ -1,6 +1,5 @@
 import { cn } from "@jongminchung/ui/lib/utils";
 import { ChevronDownIcon } from "lucide-react";
-import Link from "next/link";
 import type { ComponentType } from "react";
 import {
   filterEditorialItems,
@@ -10,6 +9,7 @@ import {
   type EditorialItem,
   type EditorialQuery,
 } from "#lib/editorial";
+import Link from "#navigation";
 import { EditorialCard, type EditorialCardProps } from "./EditorialCard";
 import {
   EditorialInfiniteResults,

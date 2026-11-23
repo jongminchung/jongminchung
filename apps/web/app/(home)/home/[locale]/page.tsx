@@ -1,5 +1,3 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { HeroSection } from "#home-components/HomeHeroSection";
 import { PrinciplesSection } from "#home-components/HomePrinciplesSection";
@@ -12,11 +10,10 @@ import { WorkSection } from "#home-components/HomeWorkSection";
 import { WritingSection } from "#home-components/HomeWritingSection";
 import { getHomeContent } from "#lib/home/content";
 import { alternateLocale, getLocaleProtocol } from "#lib/locale";
-import { isLocale, locales, siteOrigins } from "#lib/site-routing";
-
-export function generateStaticParams() {
-  return locales.map((locale) => ({ locale }));
-}
+import { isLocale, siteOrigins } from "#lib/site-routing";
+import type { Metadata } from "#start/metadata";
+import { notFound } from "#start/navigation.server";
+import type { PageProps } from "#start/page-props";
 
 /** 경로 매개변수에 맞는 페이지 메타데이터를 생성함 */
 export async function generateMetadata({

@@ -1,18 +1,30 @@
-import { resolve } from "node:path";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import react from "@vitejs/plugin-react";
+import rsc from "@vitejs/plugin-rsc";
+import { nitro } from "nitro/vite";
+import tailwindcss from "@tailwindcss/vite";
 import { fumadocsMdx } from "fumadocs-mdx/vite";
-import { defineConfig } from "vite-plus";
+import { defaultClientConditions, defaultServerConditions, defineConfig } from "vite-plus";
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   oxc: { jsx: { runtime: "automatic" } },
-  plugins: fumadocsMdx({ index: false }),
-  resolve: {
-    alias: {
-      "server-only": resolve(
-        import.meta.dirname,
-        "scripts/test-server-only.ts",
-      ),
-    },
+  plugins: [
+    fumadocsMdx({ index: { target: "default" } }),
+    ...(mode === "test" ? [] : [
+      tailwindcss(),
+      tanstackStart({ srcDirectory: "start", rsc: { enabled: true } }),
+      rsc(),
+      nitro({ compressPublicAssets: true }),
+      react(),
+    ]),
+  ],
+  resolve: { conditions: ["source", ...defaultClientConditions] },
+  ssr: {
+    external: ["@vercel/og"],
+    noExternal: ["@jongminchung/ui"],
+    resolve: { conditions: ["source", ...defaultServerConditions] },
   },
+  server: { host: "0.0.0.0", allowedHosts: [".jamie.localhost"] },
   test: {
     include: ["**/*.test.{ts,tsx}"],
     exclude: [
@@ -42,7 +54,6 @@ export default defineConfig({
         "scripts/**",
         "source.config.ts",
         "mdx-components.tsx",
-        "proxy.ts",
         "../../packages/**",
         "lib/content-repository.ts",
         "lib/fumadocs-source.ts",
@@ -52,4 +63,4 @@ export default defineConfig({
       thresholds: { perFile: true, lines: 20, functions: 0 },
     },
   },
-});
+}));

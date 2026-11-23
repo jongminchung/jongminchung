@@ -15,7 +15,9 @@
       "entry": [
         "scripts/search-benchmark-runner.ts",
         "scripts/verify-reading-roundtrip.ts",
-        "scripts/test-server-only.ts"
+        "start/server.ts",
+        "start/router.tsx",
+        "vite.config.ts"
       ],
       "ignore": ["public/fonts/pretendard-variable/dynamic-subset.css"]
     }

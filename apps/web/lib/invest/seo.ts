@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata } from "#start/metadata";
 import type { Locale } from "../content-contracts.ts";
 import { alternateLocale, getLocaleProtocol } from "../locale.ts";
 

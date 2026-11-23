@@ -204,3 +204,12 @@ import "./globals.css";
   - Command keyboard navigation
 - 시각 변경은 Playwright screenshot을 직접 검토
 - 의도하지 않은 시각 변경을 숨기기 위한 snapshot 갱신 금지
+
+## Penpot 디자인 라이브러리
+
+`penpot.json`은 `jongminchung`의 Penpot 파일, 디자인 문서, 공용 shadcn 컴포넌트와 테마 소스의 경로를 연결한다. 디자인 검토에는 Penpot을 사용하고 구현 기준은 Git의 `packages/ui/src/styles/theme.css`와 `packages/ui/src/components`에 둔다.
+
+1. Penpot의 `jongminchung` 프로젝트에서 `Design Library` 파일을 열고 프로젝트·파일·기초 페이지·컴포넌트 페이지 ID를 `penpot.json`에 기록한다. 아직 등록되지 않은 ID는 `null`이다.
+2. `pnpm --silent run penpot:tokens > /tmp/jongminchung-penpot-tokens.json`으로 공용 light·dark HEX 색상을 내보내고 Penpot의 Tokens에서 가져온다. 앱별 override, OKLCH, 글꼴, 그림자와 컴포넌트의 실제 상태는 코드와 Penpot을 함께 검토한다.
+3. OpenID로 로그인한 브라우저에서 해당 파일을 열고 MCP를 활성화한 뒤 `pnpm run penpot:check`로 연결된 파일과 기초 색상 값과 공용 컴포넌트 자산 매핑을 확인한다. `pnpm run penpot:sync-tokens`는 지정된 파일의 기존 토큰 세트에 CSS 색상을 반영한다. VS Code는 `.vscode/mcp.json`을, Codex CLI는 `codex mcp add penpot -- node "$PWD/scripts/penpot-mcp.mjs"`를 사용한다.
+4. 브리지는 `penpot.json`에 지정한 Kubernetes Secret에서 세션 토큰을 읽는다. 연결을 확인한 뒤 토큰과 컴포넌트 변경을 검토하고 공용 UI와 웹 앱의 관련 검사를 실행한다.

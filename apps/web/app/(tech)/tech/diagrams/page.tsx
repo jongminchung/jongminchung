@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
-import Link from "next/link";
 import { listStandaloneExcalidrawAssets } from "#lib/tech/excalidraw-files";
+import Link from "#navigation";
+import type { Metadata } from "#start/metadata";
 
 export const metadata: Metadata = {
   title: { absolute: "Diagrams" },

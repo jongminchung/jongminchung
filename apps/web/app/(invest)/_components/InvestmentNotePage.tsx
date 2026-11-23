@@ -1,6 +1,5 @@
 import { cn } from "@jongminchung/ui/lib/utils";
 import type { TOCItemType } from "fumadocs-core/toc";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { EditorialArticle } from "#components/EditorialArticle";
 import { EditorialCard } from "#components/EditorialCard";
@@ -18,6 +17,7 @@ import {
 import { articleProseClassName } from "#lib/mdx-styles";
 import type { Locale } from "#lib/site-routing";
 import { createInvestmentArticleStructuredData } from "#lib/structured-data";
+import Link from "#navigation";
 import { DocumentOutline } from "#tech-components/DocumentOutline";
 
 /** 출처가 있으면 외부 링크, 없으면 동일한 정적 card로 렌더링함 */

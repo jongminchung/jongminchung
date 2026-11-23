@@ -1,5 +1,4 @@
 import { cn } from "@jongminchung/ui/lib/utils";
-import Link from "next/link";
 import { Icon } from "#components/Icon";
 import {
   createSeriesHref,
@@ -11,6 +10,7 @@ import { formatEditorialDate } from "#lib/i18n-date";
 import { getTechMessages } from "#lib/tech/copy";
 import { documentKindLabel } from "#lib/tech/document-kind";
 import { getSeries } from "#lib/tech/series";
+import Link from "#navigation";
 import { ArticleCopyButton } from "./ArticleCopyButton";
 import { EditPageLink } from "./EditPageLink";
 

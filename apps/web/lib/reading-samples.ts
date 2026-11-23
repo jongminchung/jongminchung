@@ -1,4 +1,3 @@
-import "server-only";
 import { readingSamples } from "../.source/server";
 import type { Locale } from "./content-model";
 

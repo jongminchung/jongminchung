@@ -1,7 +1,5 @@
-import { NextIntlClientProvider } from "next-intl";
-import { notFound } from "next/navigation";
 import { EditorialCard } from "#components/EditorialCard";
-import { messagesFor } from "#lib/i18n-messages";
+import { notFound } from "#start/navigation.server";
 import { EngineeringCard } from "#tech-components/EngineeringCard";
 import { PrimitiveInteractionFixture } from "./PrimitiveInteractionFixture";
 import { SearchCompositionFixture } from "./SearchCompositionFixture";
@@ -23,9 +21,7 @@ export default function PrimitiveInteractionFixturePage(): React.JSX.Element {
   };
   return (
     <PrimitiveInteractionFixture>
-      <NextIntlClientProvider locale="ko" messages={messagesFor("ko")}>
-        <SearchCompositionFixture />
-      </NextIntlClientProvider>
+      <SearchCompositionFixture />
       <section className="grid gap-3" aria-labelledby="card-composition-title">
         <h2 className="text-lg font-medium" id="card-composition-title">
           긴 한국어 카드 제목

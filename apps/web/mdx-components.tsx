@@ -1,6 +1,5 @@
 import { cn } from "@jongminchung/ui/lib/utils";
 import type { MDXComponents } from "mdx/types";
-import Link from "next/link";
 import type { ComponentProps } from "react";
 import { FootnoteReference } from "#components/FootnoteReference";
 import { Highlight, MarkdownAlert } from "#components/ReadingAnnotations";
@@ -18,6 +17,7 @@ import {
   ExpectedResult,
 } from "#components/ReadingBlocks";
 import { investmentMdxComponents } from "#invest-components/mdx-components";
+import Link from "#navigation";
 import {
   docsMdxTypographyComponents,
   sharedMdxContentComponents,

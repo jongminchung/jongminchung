@@ -1,4 +1,3 @@
-import type { MetadataRoute } from "next";
 import type { Locale } from "#lib/content-contracts";
 import { investmentSourceKinds } from "#lib/invest/content";
 import { getInvestmentNotes } from "#lib/invest/notes";
@@ -9,6 +8,7 @@ import {
 } from "#lib/invest/routing";
 import { alternateLocale } from "#lib/locale";
 import { locales, siteOrigins } from "#lib/site-routing";
+import type { MetadataRoute } from "#start/metadata";
 
 const origin = siteOrigins.invest;
 

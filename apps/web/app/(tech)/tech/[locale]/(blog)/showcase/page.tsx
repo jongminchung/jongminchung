@@ -1,14 +1,11 @@
-import { notFound } from "next/navigation";
-import { isLocale, locales } from "#lib/content-model";
+import { isLocale } from "#lib/content-model";
 import { alternateLocale } from "#lib/locale";
 import { getTechMessages } from "#lib/tech/copy";
 import { techPageMetadata } from "#lib/tech/metadata";
+import { notFound } from "#start/navigation.server";
+import type { PageProps } from "#start/page-props";
 import { DocsShell } from "#tech-components/DocsShell";
 import { ShowcasePage } from "#tech-components/ShowcasePage";
-
-export function generateStaticParams() {
-  return locales.map((locale) => ({ locale }));
-}
 
 export async function generateMetadata({
   params,

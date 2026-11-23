@@ -18,11 +18,11 @@ import {
 import type { SortedResult } from "fumadocs-core/search";
 import { useDocsSearch } from "fumadocs-core/search/client";
 import { fetchClient } from "fumadocs-core/search/client/fetch";
-import { useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
+import { useTranslations } from "use-intl";
 import type { Locale } from "#lib/content-contracts";
 import { toSearchItems, type SearchItem } from "#lib/tech/search-results";
+import { useRouter } from "#navigation";
 
 const emptyResults: readonly SortedResult[] = [];
 

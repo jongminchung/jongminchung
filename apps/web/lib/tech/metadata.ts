@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata } from "#start/metadata";
 import {
   createOgImageHref,
   createTechArticleImageHref,

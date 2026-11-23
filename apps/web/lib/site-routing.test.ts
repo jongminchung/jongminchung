@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
 import {
-  createInternalSitePath,
   isSharedAssetPath,
   isVercelDeploymentHost,
   localeFromPath,
@@ -61,13 +60,6 @@ describe("멀티사이트 host와 locale 라우팅", () => {
     );
   });
 
-  it("[성공] 공개 pathname 앞에 사이트 내부 prefix를 붙임", () => {
-    expect(createInternalSitePath("home", "/")).toBe("/home");
-    expect(createInternalSitePath("tech", "/ko/articles/modeling")).toBe(
-      "/tech/ko/articles/modeling",
-    );
-  });
-
   it("[성공] 저장된 locale을 브라우저 언어보다 우선함", () => {
     expect(selectLocale("en", "ko-KR,ko;q=0.9")).toBe("en");
     expect(selectLocale("invalid", "ko-KR,ko;q=0.9")).toBe("ko");
@@ -91,7 +83,7 @@ describe("멀티사이트 host와 locale 라우팅", () => {
     expect(localeCookieName("invest")).toBe("invest-locale");
   });
 
-  it("[성공] 공용 font stylesheet와 source를 site rewrite에서 제외함", () => {
+  it("[성공] 공용 font stylesheet와 source를 자산 경로로 처리함", () => {
     expect(
       isSharedAssetPath("/fonts/pretendard-variable/dynamic-subset.css"),
     ).toBe(true);

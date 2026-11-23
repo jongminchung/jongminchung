@@ -8,7 +8,11 @@ import { describe, expect, it } from "vite-plus/test";
 const root = resolve(fileURLToPath(new URL("../../..", import.meta.url)));
 const read = (path: string): string =>
   readFileSync(resolve(root, path), "utf8");
-const ignoredModuleCssDirectories = new Set([".next", "node_modules"]);
+const ignoredModuleCssDirectories = new Set([
+  ".next",
+  ".output",
+  "node_modules",
+]);
 const findModuleCssPaths = (path: string): readonly string[] =>
   readdirSync(resolve(root, path), { withFileTypes: true }).flatMap((entry) => {
     const entryPath = `${path}/${entry.name}`;
@@ -141,15 +145,10 @@ describe("공통 디자인 토큰 계약", () => {
     expect(sharedTheme).not.toContain("--font-pretendard");
     expect(webTheme).toContain('html[data-site="tech"]');
     expect(webTheme).toContain('html[data-site="invest"]');
-    expect(read("apps/web/app/(home)/home/[locale]/layout.tsx")).toContain(
-      'data-site="home"',
-    );
+    expect(webTheme).toContain('html[data-site="home"]');
     expect(webTheme).toContain("var(--font-pretendard, ui-sans-serif)");
-    expect(read("apps/web/app/(tech)/tech/[locale]/layout.tsx")).toContain(
-      'data-site="tech"',
-    );
-    expect(read("apps/web/app/(invest)/invest/[locale]/layout.tsx")).toContain(
-      'data-site="invest"',
+    expect(read("apps/web/start/routes/__root.tsx")).toContain(
+      "data-site={site}",
     );
   });
 
@@ -167,14 +166,9 @@ describe("공통 디자인 토큰 계약", () => {
     expect(webModuleCssPaths).toEqual([]);
   });
 
-  it("[성공] Pretendard를 next/font의 자체 호스팅 폰트로 등록함", () => {
+  it("[성공] Pretendard를 자체 호스팅 폰트로 등록함", () => {
     const fontDefinition = read("apps/web/app/fonts.ts");
 
-    expect(fontDefinition).toContain('from "next/font/local"');
-    expect(fontDefinition).toContain("PretendardStdVariable.woff2");
-    expect(fontDefinition).toContain('adjustFontFallback: "Arial"');
-    expect(fontDefinition).toContain("preload: false");
-    expect(fontDefinition).toContain('variable: "--font-pretendard"');
     expect(fontDefinition).toContain('en: "font-pretendard-latin"');
     expect(fontDefinition).toContain('ko: "font-pretendard-dynamic"');
     expect(fontDefinition).toContain(

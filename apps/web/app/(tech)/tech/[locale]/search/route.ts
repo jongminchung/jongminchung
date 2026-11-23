@@ -1,5 +1,6 @@
 import { isLocale } from "#lib/content-model";
 import { searchTechDocuments } from "#lib/tech/search-server";
+import type { RouteContext } from "#start/page-props";
 
 /** locale 범위로 제한된 서버 검색 결과를 반환함 */
 export async function GET(

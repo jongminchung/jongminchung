@@ -1,4 +1,4 @@
-import { ImageResponse } from "next/og";
+import { ImageResponse } from "@vercel/og";
 
 /** Home의 중립적인 화면과 Tech·Invest 연결을 공유 이미지에도 반영한다. */
 export function GET(): ImageResponse {

@@ -1,28 +1,14 @@
-import { notFound, permanentRedirect } from "next/navigation";
-import { createSeriesHref, isLocale, locales } from "#lib/content-model";
+import { createSeriesHref, isLocale } from "#lib/content-model";
 import { getLocalizedDocuments } from "#lib/documents";
 import { alternateLocale } from "#lib/locale";
 import { getTechMessages } from "#lib/tech/copy";
 import { techPageMetadata } from "#lib/tech/metadata";
-import {
-  docsOverviewForSeries,
-  isLegacyDocsSeriesId,
-  legacyDocsSeriesIds,
-} from "#lib/tech/routing";
+import { docsOverviewForSeries, isLegacyDocsSeriesId } from "#lib/tech/routing";
 import { isSeriesId, seriesRegistry, type SeriesId } from "#lib/tech/series";
+import { notFound, permanentRedirect } from "#start/navigation.server";
+import type { PageProps } from "#start/page-props";
 import { DocsShell } from "#tech-components/DocsShell";
 import { SeriesDetail, SeriesIndex } from "#tech-components/SeriesPages";
-
-export function generateStaticParams() {
-  return locales.flatMap((locale) => [
-    { locale, slug: [] },
-    ...Object.keys(seriesRegistry).map((series) => ({
-      locale,
-      slug: [series],
-    })),
-    ...legacyDocsSeriesIds.map((series) => ({ locale, slug: [series] })),
-  ]);
-}
 
 /** Blog Series 목록과 상세의 canonical 메타데이터를 생성함 */
 export async function generateMetadata({

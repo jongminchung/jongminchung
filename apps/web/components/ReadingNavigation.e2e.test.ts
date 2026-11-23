@@ -7,7 +7,7 @@ test("JavaScript 로딩 전에 초점을 받은 각주도 미리보기와 Escape
   const scriptsReady = new Promise<void>((resolve) => {
     releaseScripts = resolve;
   });
-  await page.route("**/_next/static/**/*.js", async (route) => {
+  await page.route("**/assets/**/*.js", async (route) => {
     await scriptsReady;
     await route.continue();
   });
@@ -15,6 +15,7 @@ test("JavaScript 로딩 전에 초점을 받은 각주도 미리보기와 Escape
   try {
     await page.goto("/en/the-expensive-main-thread", { waitUntil: "commit" });
     const reference = page.locator("[data-footnote-ref]").first();
+    await expect(reference).toBeVisible();
     await reference.focus();
     await expect(reference).toBeFocused();
     releaseScripts();

@@ -1,5 +1,5 @@
-import type { MetadataRoute } from "next";
 import { locales, siteOrigins } from "#lib/site-routing";
+import type { MetadataRoute } from "#start/metadata";
 
 /** 사이트맵 항목을 생성함 */
 export default function sitemap(): MetadataRoute.Sitemap {

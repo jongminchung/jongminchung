@@ -1,19 +1,16 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { notFound } from "next/navigation";
 import { investmentSeriesDescription } from "#lib/invest/copy";
 import { getInvestmentNotes } from "#lib/invest/notes";
 import { createInvestmentSeriesHref } from "#lib/invest/routing";
 import { createInvestmentCollectionMetadata } from "#lib/invest/seo";
 import { getInvestmentSeriesGuide } from "#lib/invest/series";
 import { alternateLocale } from "#lib/locale";
-import { isLocale, locales } from "#lib/site-routing";
+import { isLocale } from "#lib/site-routing";
+import Link from "#navigation";
+import type { Metadata } from "#start/metadata";
+import { notFound } from "#start/navigation.server";
+import type { PageProps } from "#start/page-props";
 
 /** 시리즈 안내 페이지의 언어별 정적 경로를 생성함. */
-export function generateStaticParams() {
-  return locales.map((locale) => ({ locale }));
-}
-
 /** 시리즈 안내 페이지의 검색·언어 대체 메타데이터를 생성함. */
 export async function generateMetadata({
   params,

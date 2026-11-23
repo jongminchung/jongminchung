@@ -1,9 +1,4 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# Web 앱
 
-# This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
+- TanStack Start 진입점과 호스트별 요청 처리는 `start/`에 둔다.
+- 공개 URL, 호스트별 사이트 선택, 언어 쿠키와 콘텐츠 메타데이터 계약은 기존 Playwright 검사로 확인한다.

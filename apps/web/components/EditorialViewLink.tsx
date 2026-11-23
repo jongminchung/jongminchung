@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import type { ComponentProps } from "react";
+import Link from "#navigation";
+import { useSearchParams } from "#navigation";
 
 /** 추가 로딩으로 변경된 현재 페이지를 보기 전환 링크에도 반영함. */
 export function EditorialViewLink({

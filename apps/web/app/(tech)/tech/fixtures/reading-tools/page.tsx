@@ -1,6 +1,6 @@
-import { notFound } from "next/navigation";
 import { getReadingSamples } from "#lib/reading-samples";
 import { articleMdxComponents, docsMdxComponents } from "#mdx-components";
+import { notFound } from "#start/navigation.server";
 import "../../../tech-document.css";
 
 /** 실제 MDX 컴파일부터 Docs/Article 소비까지 검사하며 공개 목록에는 포함하지 않음. */

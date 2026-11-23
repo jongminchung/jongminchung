@@ -13,6 +13,7 @@ test("[성공] 접근성 환경에서도 문서 탐색과 focus 계약을 유지
 
   await expectNoHorizontalOverflow(page);
   const trigger = page.getByRole("button", { name: "Search documentation" });
+  await expect(trigger).toBeEnabled();
   await trigger.focus();
   await expect(trigger).toBeFocused();
   expect(

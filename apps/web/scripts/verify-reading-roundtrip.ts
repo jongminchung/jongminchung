@@ -14,7 +14,7 @@ import type { MDXComponents } from "mdx/types";
 import { createElement, type ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-// Match the Node runtime used by Next's MDX compilation workers.
+// Load the same Fumadocs collection and remark plugins used by Vite.
 register();
 const components = Object.fromEntries(
   [

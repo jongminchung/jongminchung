@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useState, type ComponentProps } from "react";
+import Link from "#navigation";
 
 /** 링크에 포인터나 키보드 초점이 닿으면 Next의 미리 읽기를 활성화함 */
 export function IntentLink({

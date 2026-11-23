@@ -1,4 +1,4 @@
-import type { AbstractIntlMessages } from "next-intl";
+import type { AbstractIntlMessages } from "use-intl";
 import en from "../messages/en.json";
 import ko from "../messages/ko.json";
 import type { Locale } from "./content-contracts.ts";

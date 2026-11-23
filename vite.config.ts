@@ -58,6 +58,8 @@ export default {
     ignorePatterns: [
       "**/node_modules",
       "**/.next",
+      "**/.output",
+      "apps/web/start/routeTree.gen.ts",
       "**/dist",
       "**/coverage",
       // content/*.mdx와 material source에서 재생성되므로 생성기와 typecheck로 검증함
@@ -73,7 +75,6 @@ export default {
           "oxc",
           "react",
           "jsx-a11y",
-          "nextjs",
         ],
         rules: {
           // Oxlint 1.81 replaces react-compiler with the recommended correctness rules.
@@ -98,6 +99,7 @@ export default {
       "node_modules/",
       // 원본 예: apps/web/app/** → 생성물 예: apps/web/.next/**
       "**/.next/",
+      "apps/web/start/routeTree.gen.ts",
       // 원본 예: app/** → 생성물 예: .output/** 또는 .wxt/**
       "**/.output/",
       "**/.wxt/",

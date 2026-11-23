@@ -1,13 +1,10 @@
 import { Badge } from "@jongminchung/ui/components/badge";
-import { DocsLayout } from "fumadocs-ui/layouts/docs";
 import {
   DocsBody,
   DocsDescription,
   DocsPage,
   DocsTitle,
 } from "fumadocs-ui/layouts/docs/page";
-import Link from "next/link";
-import { notFound, permanentRedirect } from "next/navigation";
 import { StructuredData } from "#components/StructuredData";
 import {
   displayTitleFor,
@@ -15,7 +12,6 @@ import {
   type DocumentKind,
   type Locale,
 } from "#lib/content-model";
-import { getDocsPages } from "#lib/documents";
 import { docsSource } from "#lib/fumadocs-source";
 import { docsProseClassName } from "#lib/mdx-styles";
 import { createDocsArticleStructuredData } from "#lib/structured-data";
@@ -29,6 +25,9 @@ import { documentKindLabel } from "#lib/tech/document-kind";
 import { techPageMetadata } from "#lib/tech/metadata";
 import { publicPageTreeForArea } from "#lib/tech/publication";
 import { docsMdxComponents } from "#mdx-components";
+import Link from "#navigation";
+import { notFound, permanentRedirect } from "#start/navigation.server";
+import type { PageProps } from "#start/page-props";
 import { DocsLandingPage } from "#tech-components/DocsPortal";
 import { DocsShell } from "#tech-components/DocsShell";
 import {
@@ -40,7 +39,10 @@ import {
 } from "#tech-components/PlatformArchitectureVisuals";
 import { TechDocsMobileHeader } from "#tech-components/TechDocsMobileHeader";
 import { TechDocsMobileToc } from "#tech-components/TechDocsMobileToc";
-import { TechFumadocsProvider } from "#tech-components/TechFumadocsProvider";
+import {
+  TechDocsLayout,
+  TechFumadocsProvider,
+} from "#tech-components/TechFumadocsProvider";
 
 const kindLabel: Readonly<Record<DocumentKind, string>> = {
   tutorial: "Tutorial",
@@ -64,13 +66,6 @@ function editHref(locale: Locale, slugs: readonly string[]): string {
 }
 
 /** Docs page tree의 모든 canonical 경로를 정적으로 생성함 */
-export async function generateStaticParams() {
-  return (await getDocsPages()).map((page) => ({
-    locale: page.locale,
-    slug: [...page.slugs],
-  }));
-}
-
 /** Docs canonical·hreflang·TechArticle 메타데이터를 생성함 */
 export async function generateMetadata({
   params,
@@ -133,7 +128,7 @@ export default async function TechDocsPage({
       locale={locale}
     >
       <TechFumadocsProvider>
-        <DocsLayout
+        <TechDocsLayout
           nav={{ enabled: false }}
           searchToggle={{ enabled: false }}
           sidebar={{ defaultOpenLevel: 1 }}
@@ -195,7 +190,7 @@ export default async function TechDocsPage({
               <Content components={docsPageMdxComponents} />
             </DocsBody>
           </DocsPage>
-        </DocsLayout>
+        </TechDocsLayout>
       </TechFumadocsProvider>
     </DocsShell>
   );

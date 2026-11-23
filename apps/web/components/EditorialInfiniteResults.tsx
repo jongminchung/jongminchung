@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import {
   type ReactNode,
   Fragment,
@@ -11,6 +10,7 @@ import {
   useTransition,
 } from "react";
 import type { EditorialItem, paginateEditorialItems } from "#lib/editorial";
+import Link from "#navigation";
 import { EditorialCard } from "./EditorialCard";
 
 export interface EditorialInfiniteResultsProps {
@@ -54,7 +54,7 @@ export function EditorialInfiniteResults({
     const current = new URL(window.location.href);
     if (`${current.pathname}${current.search}` !== loadedLocation.source)
       return;
-    // 목록 렌더가 커밋된 뒤 동기화하여 진행 중인 App Router 탐색을 취소하지 않음.
+    // 목록 렌더가 커밋된 뒤 동기화하여 진행 중인 브라우저 탐색을 취소하지 않음.
     window.history.replaceState(
       null,
       "",
@@ -120,7 +120,11 @@ export function EditorialInfiniteResults({
       { rootMargin: "600px 0px" },
     );
     observer.observe(sentinel);
-    return () => observer.disconnect();
+    sentinel.dataset.infiniteScrollReady = "true";
+    return () => {
+      observer.disconnect();
+      delete sentinel.dataset.infiniteScrollReady;
+    };
   }, [nextHref, failed]);
 
   useEffect(

@@ -1,9 +1,9 @@
 import { buttonVariants } from "@jongminchung/ui/components/button";
 import { Card } from "@jongminchung/ui/components/card";
 import { cn } from "@jongminchung/ui/lib/utils";
-import Link from "next/link";
 import { Icon } from "#components/Icon";
 import type { Locale } from "#lib/content-model";
+import Link from "#navigation";
 
 const copy = {
   ko: {

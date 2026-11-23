@@ -40,15 +40,15 @@ test("[성공] 목록 제어를 URL과 동기화하고 다음 글을 자동으�
   );
   await expect(results.locator(":scope > a")).toHaveCount(9);
 
+  const sentinel = page.locator('[data-infinite-scroll-sentinel="true"]');
+  await expect(sentinel).toHaveAttribute("data-infinite-scroll-ready", "true");
   const nextPageResponse = page.waitForResponse((response) => {
     const url = new URL(response.url());
     return (
       url.pathname === "/en/articles" && url.searchParams.get("page") === "2"
     );
   });
-  await page
-    .locator('[data-infinite-scroll-sentinel="true"]')
-    .scrollIntoViewIfNeeded();
+  await sentinel.scrollIntoViewIfNeeded();
   const nextBatch = await nextPageResponse;
   const payload = (await nextBatch.json()) as { items: { href: string }[] };
   expect(payload.items).toHaveLength(9);
@@ -86,7 +86,15 @@ test("[성공] 진행 중인 추가 글 응답이 페이지 탐색을 취소하�
   const showcase = Promise.withResolvers<void>();
   const releaseShowcase = Promise.withResolvers<void>();
   await page.route("**/en/articles?*", (route) => articles.resolve(route));
-  await page.route("**/en/showcase?*", async (route) => {
+  await page.route("**/_serverFn/**", async (route) => {
+    if (
+      !new URL(route.request().url()).searchParams
+        .get("payload")
+        ?.includes("/en/showcase")
+    ) {
+      await route.continue();
+      return;
+    }
     showcase.resolve();
     await releaseShowcase.promise;
     await route.continue();
@@ -191,7 +199,9 @@ test("[성공] 생성된 검색 색인으로 문서를 찾고 번역 문서로 �
   const translatedHref = selectedHref
     .replace(/^\/en/u, "/ko")
     .replace(/#.*$/u, "");
-  await page.getByRole("link", { name: "한국어로 읽기" }).click();
+  const korean = page.getByRole("link", { name: "한국어로 읽기" });
+  await expect(korean).toHaveAttribute("href", translatedHref);
+  await korean.click();
   await expect(page).toHaveURL(new RegExp(`${translatedHref}$`, "u"));
   await expect(page.locator("html")).toHaveAttribute("lang", "ko");
 });
@@ -324,14 +334,16 @@ test("[성공] 브라우저 기록과 문서 내부 링크로 이동함", async 
   await page.getByRole("link", { name: "Series" }).first().click();
   await expect(page).toHaveURL(/\/en\/series$/u);
   await expect(
-    page.getByRole("link", { name: /Building from First Principles/u }),
+    page
+      .getByRole("link", { name: /Building from First Principles/u })
+      .and(page.locator('a[href="/en/series/building-from-first-principles"]')),
   ).toBeVisible();
   await page.goBack();
   await expect(page).toHaveURL(listingUrl);
   await expect(page.locator('[data-view="grid"]:visible > a')).toHaveCount(18);
 
   await page.goto("/en/docs/fe/nextjs-16");
-  const hashLink = page.locator('a[href^="#"]:visible').first();
+  const hashLink = page.locator('#nd-toc a[href^="#"]:visible').first();
   const hash = await hashLink.getAttribute("href");
   await hashLink.click();
   await expect(page).toHaveURL(new RegExp(`${hash}$`, "u"));
@@ -651,8 +663,9 @@ test("[성공] 글 사이를 이동한 뒤 현재 글만 복사함", async ({ pa
   if (href === null) throw new Error("Article link has no href");
   await nextArticle.click();
   await expect(page).toHaveURL(href);
-  const title = await page.getByRole("heading", { level: 1 }).innerText();
-  expect(title).not.toBe(oldTitle);
+  const heading = page.getByRole("heading", { level: 1 });
+  await expect(heading).not.toHaveText(oldTitle);
+  const title = await heading.innerText();
   await page.getByRole("button", { name: "본문 복사", exact: true }).click();
   await expect(
     page.getByRole("button", { name: "복사됨", exact: true }),

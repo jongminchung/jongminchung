@@ -1,4 +1,3 @@
-import "server-only";
 import { loader } from "fumadocs-core/source";
 import { toFumadocsSource } from "fumadocs-mdx/runtime/server";
 import { blogCollection, docsCollection } from "../.source/server.ts";

@@ -1,31 +1,15 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { InvestmentCollection } from "#invest-components/InvestmentCollection";
 import { investmentTagDescription } from "#lib/invest/copy";
-import { getInvestmentNotes, getNotesByTag } from "#lib/invest/notes";
+import { getNotesByTag } from "#lib/invest/notes";
 import { createInvestmentTagHref } from "#lib/invest/routing";
 import { createInvestmentCollectionMetadata } from "#lib/invest/seo";
 import { alternateLocale } from "#lib/locale";
-import { isLocale, locales, type Locale } from "#lib/site-routing";
+import { isLocale, type Locale } from "#lib/site-routing";
+import type { Metadata } from "#start/metadata";
+import { notFound } from "#start/navigation.server";
+import type { PageProps } from "#start/page-props";
 
 /** 정적 생성에 사용할 경로 매개변수를 반환함 */
-export function generateStaticParams() {
-  const investmentNotes = locales.flatMap(getInvestmentNotes);
-  const params = [
-    ...new Set(
-      investmentNotes.flatMap((note) =>
-        note.tags.map((tag) => `${note.locale}:${tag}`),
-      ),
-    ),
-  ].map((key) => {
-    const [locale, slug] = key.split(":");
-    return { locale, slug };
-  });
-  return params.length > 0
-    ? params
-    : locales.map((locale) => ({ locale, slug: "__empty__" }));
-}
-
 function getTagCollection(locale: Locale, slug: string) {
   const notes = getNotesByTag(locale, slug);
   if (notes.length === 0) notFound();

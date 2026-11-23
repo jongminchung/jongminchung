@@ -1,7 +1,6 @@
 import { loader } from "fumadocs-core/source";
 import { toFumadocsSource } from "fumadocs-mdx/runtime/server";
 import { investmentCollection } from "../../.source/server.ts";
-import "server-only";
 import type { Locale } from "../content-contracts.ts";
 import { contentI18n } from "../content-i18n.ts";
 import type { ValidatedContentSource } from "../content-validation.ts";

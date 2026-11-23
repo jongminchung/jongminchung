@@ -1,8 +1,8 @@
 import { cn } from "@jongminchung/ui/lib/utils";
-import Link from "next/link";
 import { displayTitleFor, type Locale } from "#lib/content-model";
 import type { LoadedDocument } from "#lib/documents";
 import { getTechMessages } from "#lib/tech/copy";
+import Link from "#navigation";
 
 function PageLink({
   direction,

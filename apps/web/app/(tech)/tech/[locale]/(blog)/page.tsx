@@ -1,16 +1,11 @@
-import { notFound } from "next/navigation";
-import { isLocale, locales } from "#lib/content-model";
+import { isLocale } from "#lib/content-model";
 import { getLocalizedDocuments } from "#lib/documents";
 import { alternateLocale } from "#lib/locale";
 import { blogIndexMetadata } from "#lib/tech/metadata";
+import { notFound } from "#start/navigation.server";
+import type { PageProps } from "#start/page-props";
 import { BlogIndex } from "#tech-components/BlogIndex";
 import { DocsShell } from "#tech-components/DocsShell";
-
-export const instant = false;
-
-export function generateStaticParams() {
-  return locales.map((locale) => ({ locale }));
-}
 
 /** Blog index 메타데이터를 생성함 */
 export async function generateMetadata({

@@ -1,5 +1,5 @@
-import { notFound } from "next/navigation";
 import { Highlight, MarkdownAlert } from "#components/ReadingAnnotations";
+import { notFound } from "#start/navigation.server";
 
 /** 새 읽기 요소의 테마·줄바꿈·접근성을 production 환경에서 검사함. */
 export default function ReadingAnnotationsFixture() {

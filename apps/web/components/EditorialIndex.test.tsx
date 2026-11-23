@@ -1,10 +1,12 @@
 import { Window } from "happy-dom";
+import type { ComponentProps } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vite-plus/test";
 import type { EditorialCopy, EditorialItem } from "#lib/editorial";
 import type { EditorialCardProps } from "./EditorialCard";
 
-vi.mock("next/navigation", () => ({
+vi.mock("#navigation", () => ({
+  default: (props: ComponentProps<"a">) => <a {...props}>{props.children}</a>,
   useSearchParams: () => new URLSearchParams(),
 }));
 

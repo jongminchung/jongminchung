@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { Locale } from "#lib/site-routing";
+import Link from "#navigation";
 
 export const notFoundCopy = {
   en: {

@@ -64,11 +64,13 @@ export function resolveSite(
   host: string,
   localSiteOverride: SiteId | null = null,
 ): SiteId | null {
-  const fixedSite = productionHosts[host];
-  if (fixedSite !== undefined) return fixedSite;
+  if (Object.hasOwn(productionHosts, host))
+    return productionHosts[host] ?? null;
   if (localSiteOverride !== null && loopbackHosts.has(host))
     return localSiteOverride;
-  return developmentHosts[host] ?? null;
+  return Object.hasOwn(developmentHosts, host)
+    ? (developmentHosts[host] ?? null)
+    : null;
 }
 
 /** `localeFromPath` 공개 기능을 제공함 */
@@ -139,11 +141,6 @@ export function selectLocale(
   return preferences[0]?.locale ?? "en";
 }
 
-/** `createInternalSitePath` 결과를 생성함 */
-export function createInternalSitePath(site: SiteId, pathname: string): string {
-  return `/${site}${pathname === "/" ? "" : pathname}`;
-}
-
 /** `localeCookieName` 공개 기능을 제공함 */
 export function localeCookieName(site: SiteId): `${SiteId}-locale` {
   return `${site}-locale`;
@@ -152,7 +149,7 @@ export function localeCookieName(site: SiteId): `${SiteId}-locale` {
 /** `isSharedAssetPath` 조건을 판별함 */
 export function isSharedAssetPath(pathname: string): boolean {
   return (
-    pathname.startsWith("/_next/") ||
+    pathname.startsWith("/assets/") ||
     pathname === "/icon.svg" ||
     pathname.startsWith("/excalidraw-assets/") ||
     /\.(?:avif|css|excalidraw|gif|ico|jpe?g|mp4|png|svg|webm|webp|woff2?)$/u.test(

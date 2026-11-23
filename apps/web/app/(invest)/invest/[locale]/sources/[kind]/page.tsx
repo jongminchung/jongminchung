@@ -1,5 +1,3 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { InvestmentCollection } from "#invest-components/InvestmentCollection";
 import {
   investmentSourceKinds,
@@ -13,15 +11,12 @@ import {
 } from "#lib/invest/routing";
 import { createInvestmentCollectionMetadata } from "#lib/invest/seo";
 import { alternateLocale } from "#lib/locale";
-import { isLocale, locales, type Locale } from "#lib/site-routing";
+import { isLocale, type Locale } from "#lib/site-routing";
+import type { Metadata } from "#start/metadata";
+import { notFound } from "#start/navigation.server";
+import type { PageProps } from "#start/page-props";
 
 /** 정적 생성에 사용할 경로 매개변수를 반환함 */
-export function generateStaticParams() {
-  return locales.flatMap((locale) =>
-    investmentSourceKinds.map((kind) => ({ locale, kind })),
-  );
-}
-
 function isSourceKind(value: string): value is InvestmentSourceKind {
   return investmentSourceKinds.some((kind) => kind === value);
 }

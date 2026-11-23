@@ -3,6 +3,7 @@
 import { Button } from "@jongminchung/ui/components/button";
 import { CheckIcon, CopyIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useHydrated } from "../../../components/useHydrated";
 
 type CopyState = "idle" | "copied" | "failed";
 
@@ -16,8 +17,7 @@ export function ArticleCopyButton({
   readonly copiedLabel: string;
   readonly failedLabel: string;
 }) {
-  "use no memo";
-  // Compiler 1.0은 try/catch 내부 throw를 변환하지 못하므로 복사 실패 처리를 유지함.
+  const hydrated = useHydrated();
   const [state, setState] = useState<CopyState>("idle");
   const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -62,6 +62,7 @@ export function ArticleCopyButton({
       aria-label={label}
       className="-my-2 h-11 px-3 text-xs"
       data-article-copy="true"
+      disabled={!hydrated}
       onClick={(event) => {
         void copyArticle(event.currentTarget);
       }}

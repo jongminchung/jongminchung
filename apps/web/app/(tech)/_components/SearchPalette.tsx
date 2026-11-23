@@ -7,15 +7,16 @@ import {
   useSearchContext,
   type SharedProps,
 } from "fumadocs-ui/contexts/search";
-import { useTranslations } from "next-intl";
-import dynamic from "next/dynamic";
-import type { ReactNode } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
+import { useTranslations } from "use-intl";
 import { Icon } from "#components/Icon";
 import type { Locale } from "#lib/content-model";
+import { useHydrated } from "../../../components/useHydrated";
 
-const SearchDialog = dynamic(
-  () => import("./SearchDialog").then((module) => module.SearchDialog),
-  { ssr: false },
+const SearchDialog = lazy(() =>
+  import("./SearchDialog").then(({ SearchDialog }) => ({
+    default: SearchDialog,
+  })),
 );
 
 function findVisibleTrigger(): HTMLButtonElement | null {
@@ -52,13 +53,16 @@ function FumadocsSearchDialog({
   onOpenChange,
   open,
 }: SharedProps & { readonly locale: Locale }) {
+  if (!open) return null;
   return (
-    <SearchDialog
-      locale={locale}
-      open={open}
-      onOpenChange={onOpenChange}
-      finalFocus={findVisibleTrigger}
-    />
+    <Suspense fallback={null}>
+      <SearchDialog
+        locale={locale}
+        open={open}
+        onOpenChange={onOpenChange}
+        finalFocus={findVisibleTrigger}
+      />
+    </Suspense>
   );
 }
 
@@ -73,6 +77,7 @@ export function SearchTrigger({
   const search = useSearchContext();
   const t = useTranslations("tech.search");
   const label = t("triggerLabel");
+  const hydrated = useHydrated();
   return (
     <Button
       aria-label={label}
@@ -82,6 +87,7 @@ export function SearchTrigger({
           : "h-8 w-full justify-between px-3 text-xs",
       )}
       data-docs-search-trigger="true"
+      disabled={!hydrated}
       onClick={() => {
         search.setOpenSearch(true);
       }}

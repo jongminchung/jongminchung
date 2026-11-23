@@ -7,7 +7,7 @@ import {
   DropdownMenuTrigger,
 } from "@jongminchung/ui/components/dropdown-menu";
 import { ChevronDownIcon, CheckIcon } from "lucide-react";
-import Link from "next/link";
+import Link from "#navigation";
 import { useHeaderOverlay } from "./useHeaderOverlay";
 
 export interface EditorialNavigationMenuOption {

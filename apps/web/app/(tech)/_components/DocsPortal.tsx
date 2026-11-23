@@ -1,5 +1,4 @@
 import { Badge } from "@jongminchung/ui/components/badge";
-import Link from "next/link";
 import { Icon } from "#components/Icon";
 import { type ContentManifestEntry, type Locale } from "#lib/content-model";
 import { getTechMessages } from "#lib/tech/copy";
@@ -10,6 +9,7 @@ import {
   getDocsCategory,
   type DocsCategoryId,
 } from "#lib/tech/docs";
+import Link from "#navigation";
 
 function CategoryCard({
   locale,

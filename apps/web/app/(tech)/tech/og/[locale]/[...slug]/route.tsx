@@ -1,24 +1,11 @@
-import { ImageResponse } from "next/og";
-import {
-  displayTitleFor,
-  isLocale,
-  locales,
-  type Locale,
-} from "#lib/content-model";
-import {
-  findBlogPost,
-  findDocsPage,
-  getBlogPosts,
-  getDocsPages,
-} from "#lib/documents";
+import { ImageResponse } from "@vercel/og";
+import { displayTitleFor, isLocale, type Locale } from "#lib/content-model";
+import { findBlogPost, findDocsPage } from "#lib/documents";
 import { getTechMessages } from "#lib/tech/copy";
 import { documentKindLabel } from "#lib/tech/document-kind";
-import { getSeries, isSeriesId, seriesRegistry } from "#lib/tech/series";
+import { getSeries, isSeriesId } from "#lib/tech/series";
+import type { RouteContext } from "#start/page-props";
 
-interface StaticOgParam {
-  readonly locale: string;
-  readonly slug: readonly string[];
-}
 interface OgPageData {
   readonly title: string;
   readonly detail: string;
@@ -83,31 +70,6 @@ async function resolvePage(
 }
 
 /** 정적 생성에 사용할 경로 매개변수를 반환함 */
-export async function generateStaticParams(): Promise<StaticOgParam[]> {
-  const [blogPosts, docsPages] = await Promise.all([
-    getBlogPosts(),
-    getDocsPages(),
-  ]);
-  return [
-    ...blogPosts.map((post) => ({
-      locale: post.locale,
-      slug: [post.id],
-    })),
-    ...docsPages.map((page) => ({
-      locale: page.locale,
-      slug: ["docs", ...page.slugs],
-    })),
-    ...locales.flatMap((locale) => [
-      { locale, slug: ["blog"] },
-      { locale, slug: ["series"] },
-      ...Object.keys(seriesRegistry).map((id) => ({
-        locale,
-        slug: ["series", id],
-      })),
-    ]),
-  ];
-}
-
 /** 요청에 대한 응답을 생성함 */
 export async function GET(
   _request: Request,

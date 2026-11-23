@@ -1,21 +1,12 @@
 import { readFile } from "node:fs/promises";
-import type { Metadata } from "next";
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import {
-  findStandaloneExcalidrawAsset,
-  listStandaloneExcalidrawAssets,
-} from "#lib/tech/excalidraw-files";
+import { findStandaloneExcalidrawAsset } from "#lib/tech/excalidraw-files";
+import Link from "#navigation";
+import type { Metadata } from "#start/metadata";
+import { notFound } from "#start/navigation.server";
+import type { PageProps } from "#start/page-props";
 import { ExcalidrawDiagram } from "#tech-components/ExcalidrawDiagram";
 
 /** 정적 생성에 사용할 경로 매개변수를 반환함 */
-export async function generateStaticParams(): Promise<
-  { readonly slug: string }[]
-> {
-  const assets = await listStandaloneExcalidrawAssets();
-  return assets.map((asset) => ({ slug: asset.slug }));
-}
-
 /** 경로 매개변수에 맞는 페이지 메타데이터를 생성함 */
 export async function generateMetadata({
   params,

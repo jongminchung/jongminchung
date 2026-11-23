@@ -1,5 +1,5 @@
 import type { MDXComponents } from "mdx/types";
-import Image from "next/image";
+import Image from "#image";
 
 function ArticleFigure({
   src,

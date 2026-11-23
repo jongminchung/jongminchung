@@ -1,10 +1,10 @@
 "use client";
 
 import { cn } from "@jongminchung/ui/lib/utils";
-import { useTranslations } from "next-intl";
-import { usePathname } from "next/navigation";
+import { useTranslations } from "use-intl";
 import type { Locale } from "#lib/content-model";
 import { alternateLocale } from "#lib/locale";
+import { usePathname } from "#navigation";
 
 function rememberTechLocale(locale: Locale): void {
   localStorage.setItem("tech-locale", locale);
@@ -27,9 +27,7 @@ export function LocaleSwitcher({
   const pathname = usePathname();
   const nextLocale = alternateLocale(locale);
   const targetHref = preserveCurrentPath
-    ? pathname
-        .replace(/^\/tech(?=\/(?:ko|en)(?:\/|$))/u, "")
-        .replace(/^\/(?:ko|en)(?=\/|$)/u, `/${nextLocale}`)
+    ? pathname.replace(/^\/(?:ko|en)(?=\/|$)/u, `/${nextLocale}`)
     : href;
   const label =
     nextLocale === "en" ? t("switchToEnglish") : t("switchToKorean");

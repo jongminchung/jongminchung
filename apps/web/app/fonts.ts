@@ -1,15 +1,4 @@
-import localFont from "next/font/local";
 import type { Locale } from "#lib/content-contracts";
-
-/** locale 없는 route에서 사용하는 자체 호스팅 가변 폰트임 */
-export const pretendard = localFont({
-  src: "./fonts/PretendardStdVariable.woff2",
-  adjustFontFallback: "Arial",
-  display: "swap",
-  preload: false,
-  weight: "45 920",
-  variable: "--font-pretendard",
-});
 
 const localeFontClassNames = {
   en: "font-pretendard-latin",

@@ -1,38 +1,18 @@
-import { notFound, permanentRedirect } from "next/navigation";
 import {
   createBlogPostHref,
   displayTitleFor,
   isLocale,
-  locales,
 } from "#lib/content-model";
-import {
-  findBlogPost,
-  getBlogPosts,
-  getDocsPages,
-  loadBlogPost,
-} from "#lib/documents";
+import { findBlogPost, getDocsPages, loadBlogPost } from "#lib/documents";
 import { alternateLocale } from "#lib/locale";
 import { techPageMetadata } from "#lib/tech/metadata";
-import {
-  legacyVscodeArticleHref,
-  legacyVscodeArticleIds,
-} from "#lib/tech/routing";
+import { legacyVscodeArticleHref } from "#lib/tech/routing";
+import { notFound, permanentRedirect } from "#start/navigation.server";
+import type { PageProps } from "#start/page-props";
 import { DocsShell } from "#tech-components/DocsShell";
 import { DocumentPage } from "#tech-components/DocumentPage";
 
-export const instant = false;
-
 /** Blog 글과 과거 Docs canonical을 정적으로 열거함 */
-export async function generateStaticParams() {
-  const posts = await getBlogPosts();
-  return [
-    ...posts.map(({ locale, id }) => ({ locale, slug: id })),
-    ...locales.flatMap((locale) =>
-      legacyVscodeArticleIds.map((slug) => ({ locale, slug })),
-    ),
-  ];
-}
-
 /** BlogPosting 메타데이터를 생성함 */
 export async function generateMetadata({
   params,

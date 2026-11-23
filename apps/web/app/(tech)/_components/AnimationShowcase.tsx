@@ -3,6 +3,7 @@
 import { Button } from "@jongminchung/ui/components/button";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "#lib/content-model";
+import { useHydrated } from "../../../components/useHydrated";
 
 const DURATION = 6_000;
 
@@ -89,6 +90,7 @@ function clamp(value: number): number {
 
 function InteractiveTimeline({ locale }: { readonly locale: Locale }) {
   const text = copy[locale].interactive;
+  const hydrated = useHydrated();
   const [playing, setPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
   const [speed, setSpeed] = useState(1);
@@ -270,6 +272,7 @@ function InteractiveTimeline({ locale }: { readonly locale: Locale }) {
           <input
             aria-label={text.timeline}
             className="w-full accent-primary"
+            disabled={!hydrated}
             max="1000"
             min="0"
             onChange={(event) => {
@@ -284,6 +287,7 @@ function InteractiveTimeline({ locale }: { readonly locale: Locale }) {
         <div className="flex flex-wrap items-center gap-2">
           <Button
             className="border-foreground bg-foreground text-background hover:bg-foreground/90"
+            disabled={!hydrated}
             onClick={() => setPlaying((value) => !value)}
             size="sm"
             type="button"
@@ -291,6 +295,7 @@ function InteractiveTimeline({ locale }: { readonly locale: Locale }) {
             {playing ? text.pause : text.play}
           </Button>
           <Button
+            disabled={!hydrated}
             onClick={() => {
               progressRef.current = 0;
               setProgress(0);
@@ -306,6 +311,7 @@ function InteractiveTimeline({ locale }: { readonly locale: Locale }) {
             {text.speed}
             <select
               className="h-8 rounded-xs border bg-background px-2 text-foreground"
+              disabled={!hydrated}
               onChange={(event) => setSpeed(Number(event.target.value))}
               value={speed}
             >

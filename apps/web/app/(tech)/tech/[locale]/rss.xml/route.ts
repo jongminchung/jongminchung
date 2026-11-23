@@ -2,12 +2,9 @@ import { isLocale } from "#lib/content-model";
 import { getLocalizedDocuments } from "#lib/documents";
 import { createRssResponse } from "#lib/rss";
 import { siteOrigins } from "#lib/site-routing";
+import type { RouteContext } from "#start/page-props";
 
 /** 정적 생성에 사용할 경로 매개변수를 반환함 */
-export function generateStaticParams() {
-  return [{ locale: "ko" }, { locale: "en" }];
-}
-
 /** 요청에 대한 응답을 생성함 */
 export async function GET(
   _request: Request,

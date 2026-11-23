@@ -11,10 +11,11 @@ import {
 } from "@jongminchung/ui/components/sheet";
 import { cn } from "@jongminchung/ui/lib/utils";
 import { Menu } from "lucide-react";
-import Link from "next/link";
 import type { ReactNode } from "react";
+import Link from "#navigation";
 import type { EditorialNavigationItem } from "./EditorialChrome";
 import { useHeaderOverlay } from "./useHeaderOverlay";
+import { useHydrated } from "./useHydrated";
 
 /** 작은 화면에서 editorial 목적지를 대체 탐색으로 제공함 */
 export function EditorialMobileNavigation({
@@ -30,9 +31,12 @@ export function EditorialMobileNavigation({
 }) {
   const { open, setOpen, triggerRef, finalFocus } = useHeaderOverlay();
 
+  const hydrated = useHydrated();
+
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
+        disabled={!hydrated}
         ref={triggerRef}
         render={
           <Button
