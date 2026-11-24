@@ -51,7 +51,7 @@ host에만 적용된다.
 | 공통 header·카드 변경 | `components/EditorialChrome.tsx`, `EditorialCard.tsx`                                                          | 세 사이트의 desktop·mobile 화면               |
 | 문구·번역 변경        | `lib/tech/copy.ts`, `lib/invest/copy.ts`, `lib/home/content.ts`; 검색 등 client 문구는 `messages/{ko,en}.json` | 같은 키의 두 언어, 접근성 이름                |
 | 검색 규칙 변경        | `lib/tech/search.ts`, `search-server.ts`, `search-results.ts`                                                  | 결과·오류 재시도·키보드 선택                  |
-| 테마·공용 버튼 변경   | 저장소의 `packages/ui/src/styles/`, `packages/ui/src/components/`                                              | 세 사이트와 공용 UI interaction fixture       |
+| 테마·공용 버튼 변경   | 저장소의 `packages/ui/src/styles/`, `packages/ui/src/lib/material-theme.ts`                                              | 세 사이트와 공용 UI interaction fixture       |
 | 본문 스타일 변경      | `app/mdx-theme.css`, Tech의 `tech-document.css`·`tech-docs.css`, Invest의 `invest-code.css`                    | 직접 진입과 목록에서 본문으로 이동한 경우     |
 | 라이브러리 버전 변경  | `pnpm-workspace.yaml#catalog`, 소비 workspace manifest                                                         | lockfile, 공식 변경 내역, 전체 검사           |
 
@@ -78,7 +78,7 @@ content/**/*.mdx + source.config.ts
 - `fumadocs-source.ts`의 `server-only`는 콘텐츠를 client에서 가져오는 실수를 빌드에서
   차단한다. Vite+ 테스트는 Vite 설정에서, Node 콘텐츠 CLI는 `scripts/register-content-plugin.ts` preload에서
   이 표시를 서버 모듈로 등록한다. 이 preload는 Next 빌드에 적용되지 않는다.
-- Base UI는 dialog·메뉴의 초점과 키보드 동작을, `next-themes`는 테마 동기화를 담당한다.
+- MUI는 dialog·메뉴의 초점과 키보드 동작을, `next-themes`는 테마 동기화를 담당한다.
   제품 component는 공용 UI wrapper의 props로 동작을 조정한다.
 - 한영 검색어 정규화, Blog·Docs 결과 통합, 공개 콘텐츠 필터는 제품 규칙이다.
   라이브러리 기본값으로 대체할 때도 기존 검색 결과 계약을 확인한다.

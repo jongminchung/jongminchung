@@ -40,18 +40,18 @@ git diff -- pnpm-lock.yaml pnpm-workspace.yaml package.json apps packages
 한 lane으로 유지한다. 여러 lane을 결합해야 하면 결합 이유와 lane별 rollback 단위를 변경 설명에
 기록한다.
 
-| Lane      | 대표 범위                                | 최소 검증                                                  |
-| --------- | ---------------------------------------- | ---------------------------------------------------------- |
-| framework | React, Next.js, MDX runtime              | Web build, Web E2E                                         |
-| UI        | Tailwind, Base UI, shadcn, UI dependency | UI test, Web build, 영향받는 interaction test              |
-| test      | Vite+ test, Playwright, axe, coverage    | reporter·fixture test, 대표 unit·integration·browser suite |
-| tooling   | TypeScript, Oxc, content tooling         | `pnpm run check`, 영향받는 package build                   |
+| Lane      | 대표 범위                             | 최소 검증                                                  |
+| --------- | ------------------------------------- | ---------------------------------------------------------- |
+| framework | React, TanStack Start, MDX runtime    | Web build, Web E2E                                         |
+| UI        | Tailwind, MUI, Emotion                | UI test, Web build, 영향받는 interaction test              |
+| test      | Vite+ test, Playwright, axe, coverage | reporter·fixture test, 대표 unit·integration·browser suite |
+| tooling   | TypeScript, Oxc, content tooling      | `pnpm run check`, 영향받는 package build                   |
 
 Vite+ 갱신 시 `pnpm exec vp toolchain vitest`로 내장 Vitest 버전을 확인하고 `pnpm-workspace.yaml`의 Vite·Vitest override, Vite peer 허용 버전과 `@vitest/coverage-v8` 버전을 함께 맞춘다.
 
 dependency PR 설명에는 **lane**, 주요 release note와 migration 유무, 실행한 최소 검증,
-major update의 rollback 조건을 포함한다. shadcn CLI package version 갱신과 registry source diff는
-별도 변경으로 유지한다. TypeScript는 tooling lane에 속하지만
+major update의 rollback 조건을 포함한다.
+TypeScript는 tooling lane에 속하지만
 [호환성 보고서](../apps/web/content/tech/docs/ko/fe/typescript-7-compatibility.mdx)의 재감사 없이 갱신하지 않는다.
 
 1. package가 이미 catalog에 있으면 루트 `pnpm-workspace.yaml#catalog`의 버전만 변경한다.

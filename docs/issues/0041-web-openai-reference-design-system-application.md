@@ -10,7 +10,7 @@
   [공개 참조 디자인 시스템](../../DESIGN.md),
   [Web 디자인 명세](../../apps/web/DESIGN.md),
   [공용 UI token](../../packages/ui/src/styles/theme.css),
-  [공용 UI primitive](../../packages/ui/src/components),
+  `packages/ui/src/components`,
   [Home route](<../../apps/web/app/(home)>),
   [Tech route](<../../apps/web/app/(tech)>),
   [Invest route](<../../apps/web/app/(invest)>),

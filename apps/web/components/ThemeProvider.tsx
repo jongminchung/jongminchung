@@ -19,7 +19,22 @@ interface ThemeContextValue {
 
 const subscribeToHydration = () => () => undefined;
 
-/** `ThemeProvider` 사이트별 테마 선택과 시스템 모드를 동기화함 */
+/**
+ * 사이트별 테마 선택과 시스템 모드를 동기화함.
+ *
+ * MUI의 Tailwind CSS v4 통합 가이드에 나오는 Vite 예제.
+ * https://mui.com/material-ui/integrations/tailwindcss/tailwindcss-v4/#vite-js-or-any-other-spa
+ *
+ * 이 앱은 `start/routes/__root.tsx`의 `<head>`에서 레이어 순서를 먼저 선언함.
+ *
+ * @example
+ * ```tsx
+ * <StyledEngineProvider enableCssLayer>
+ *   <GlobalStyles styles="@layer theme, base, mui, components, utilities;" />
+ *   <App />
+ * </StyledEngineProvider>
+ * ```
+ */
 export function ThemeProvider({
   storageKey,
   children,

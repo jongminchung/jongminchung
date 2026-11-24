@@ -42,6 +42,6 @@ pnpm run check
 - E2E 전에 `pnpm run build`를 따로 실행할 필요가 없음. 일반 배포 빌드는 `pnpm run build`로 별도 실행함
 - 웹의 특정 테스트는 `pnpm --filter @jongminchung/web run test:e2e --grep "mobile keyboard"`로 실행함
 - 로컬에 기존 3100 서버가 있으면 Playwright가 재사용하므로, 최신 소스를 새로 빌드해 검사하려면 해당 서버를 먼저 종료함
-- UI 공개 경로를 추가하거나 변경하면 `exports`, 루트 tsconfig의 `paths`, 필요한 shadcn alias를 함께 갱신함
+- UI 공개 경로를 추가하거나 변경하면 `exports`와 루트 tsconfig의 `paths`를 함께 갱신함
 - `pnpm --filter @jongminchung/ui run test`는 source 경로 계약을, `pnpm --filter @jongminchung/ui run test:node`는 원본에서 출발해 배포 JS·타입 선언과 Node 공개 import 해석을 검증함
 - `test:node`는 `source` 조건의 공개 경로 해석도 검사함. 소스 TSX의 실제 변환은 웹 빌드가 담당함

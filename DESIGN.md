@@ -130,17 +130,11 @@
 - **`DESIGN.md`는 AI agent와 개발자가 같은 UI 판단을 재사용하게 하는 설계 입력으로 사용함**
   - `getdesign.md`가 제안하는 색상·타입·간격·컴포넌트와 그 이유를 함께 기록하는 방식을 따름
   - 새로운 page는 이 문서의 token·component·표현형 규칙을 먼저 참조하고, 개별 화면에서 시각 규칙을 발명하지 않음
-- **`packages/ui`는 기본 디자인 theme와 generic primitive의 canonical source로 유지함**
+- **`packages/ui`는 공용 MUI theme와 token의 canonical source로 유지함**
   - `@jongminchung/ui/globals.css`는 `theme.css`, `tokens.css`, reset·base rule을 묶어 모든 소비자가 import하는 기본 entrypoint로 제공함
-  - `Button`, `Badge`, `Card`, `Alert`, `Input`, `Dialog`, `Sheet`, `Table`은 제품 중립 semantic role과 접근성 동작만 소유함
+  - 상호작용 컴포넌트는 Material UI를 사용하고 제품 중립 기본값은 공용 테마에 정의함
   - `home`, `tech`, `invest`의 표현 차이는 `apps/web` route composition과 domain alias에서 소유함
   - 기본 theme 변경은 Web 외 소비자에도 영향을 주므로 generic 역할의 의미와 contrast를 먼저 검토하고, OpenAI brand palette를 제품 전체에 강제하지 않음
-- **shadcn의 Open Code 원칙은 복사 설치가 아니라 source-first 유지보수 방식으로 적용함**
-  - component를 외부 package wrapper로 감싸지 않고 현재 `packages/ui/src/components`에서 직접 읽고 수정 가능하게 유지함
-  - 공용 component API는 `className`, `render`, `data-slot`, typed variant처럼 일관된 composition surface를 유지함
-- **shadcn의 distribution 원칙은 registry 도입 전에 source ownership과 API 안정성으로 적용함**
-  - 외부 consumer가 생기기 전에는 `components.json` registry나 별도 install workflow를 추가하지 않음
-  - 공유 수요가 확인되면 component dependency·alias·설치 규칙을 schema로 공개하는 별도 이슈로 분리함
 - **token과 component 변경은 문서·test·visual evidence를 함께 갱신하는 방식으로 유지보수함**
   - semantic token 추가는 light·dark contract와 Tailwind mapping test를 동반함
   - primitive variant 추가는 두 개 이상 site에서 같은 의미·상호작용·접근성 계약을 공유할 때만 허용함
@@ -166,9 +160,6 @@
 
 - **`getdesign.md`는 `DESIGN.md` 작성 방식의 참조이고, 이 저장소의 디자인 token 원본이 아님**
   - 근거는 [getdesign.md](https://getdesign.md/) 공개 안내에 있음
-- **shadcn은 유지보수 방식의 참조이고, 현재 UI primitive를 교체하라는 지시가 아님**
-  - shadcn은 component library가 아니라 수정 가능한 component code를 만드는 방식이라고 설명함
-  - 근거는 [shadcn/ui 소개](https://ui.shadcn.com/docs)와 [components.json](https://ui.shadcn.com/docs/components-json) 공식 문서에 있음
 
 ## 금지 사항
 

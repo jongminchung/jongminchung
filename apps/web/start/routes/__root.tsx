@@ -42,6 +42,7 @@ function Document({ children }: { children: React.ReactNode }) {
       suppressHydrationWarning
     >
       <head>
+        {/* SSR에서 라우트 스타일시트와 MUI 스타일보다 레이어 순서를 먼저 선언함. */}
         <style>{"@layer theme, base, mui, components, utilities;"}</style>
         <HeadContent />
       </head>

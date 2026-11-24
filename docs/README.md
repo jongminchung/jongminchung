@@ -21,7 +21,7 @@ AI 대화 기록 없이도 작업할 수 있도록 수정 위치, 실행 명령,
 
 - [기술·아키텍처·유지보수 온보딩](onboarding.md): arc42·C4·PlantUML로 설명하는 전체 구조, 기술 스택, 첫 실행과 변경 검증 절차
 - [유지보수 가이드](maintenance.md): 의존성, 보안, 생성물, workflow와 릴리스 운영 절차
-- [프론트엔드 OSS 유지보수 권장안](frontend-oss-maintainability.md): Tailwind CSS·shadcn/ui·Base UI의 역할 경계, 공용 UI 소유권과 단계별 검증·업데이트 방안
+- [프론트엔드 OSS 유지보수 권장안](frontend-oss-maintainability.md): 2026년 8월의 Tailwind CSS·shadcn/ui·Base UI 구성과 검증 기록
 - [기여 가이드](CONTRIBUTING.md): 개발 환경, workspace별 명령과 제출 기준
 - [디자인 시스템](../DESIGN_SYSTEM.md): UI primitive·Tailwind 진입점·semantic token의 통합 소유권
 

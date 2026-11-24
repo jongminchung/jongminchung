@@ -1,5 +1,7 @@
 # 프론트엔드 OSS 유지보수 권장안
 
+> 이 문서는 2026년 8월의 UI 구성을 기록한다. 현재 구현과 개발 절차는 [디자인 시스템](../DESIGN_SYSTEM.md)을 참조한다.
+
 - 기준일은 2026-08-19이며 현재 저장소의 `Tailwind CSS 4`, `shadcn/ui`, `Base UI`,
   `@jongminchung/ui`, Next.js Web 앱을 범위로 함
 - 세부 구현 계약은 [디자인 시스템](../DESIGN_SYSTEM.md), 일반 변경 절차는

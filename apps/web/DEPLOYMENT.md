@@ -3,8 +3,8 @@
 ## Vercel
 
 - Vercel project는 GitHub의 `jongminchung/jongminchung` repository를 연결하고 Root Directory를 `apps/web`으로 설정함
-- Framework Preset은 `TanStack Start`를 사용하고 install command는 `npx --yes pnpm@12.15.0 install --frozen-lockfile`, build command는 `pnpm run build`를 사용함
-- Install Command에서 저장소와 같은 pnpm `12.15.0`을 직접 실행해 `pnpm-lock.yaml`과 호환성을 보장함
+- Framework Preset은 `TanStack Start`를 사용하고 install command는 `npx --yes pnpm@12.23.0 install --frozen-lockfile`, build command는 `pnpm run build`를 사용함
+- Install Command에서 저장소와 같은 pnpm `12.23.0`을 직접 실행해 `pnpm-lock.yaml`과 호환성을 보장함
 - `apps/web/package.json#engines.node`로 Vercel의 Node.js 24 runtime을 선택해 TanStack Start build와 Function을 실행함
 - `*.vercel.app` preview·production hostname은 Tech 사이트로 제공함
 - `tech.jamie.kr`은 Vercel project의 domain으로 연결하며 DNS와 domain verification은 Vercel dashboard에서 관리함
