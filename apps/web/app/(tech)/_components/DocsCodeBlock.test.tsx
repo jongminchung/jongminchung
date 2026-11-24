@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vite-plus/test";
 import { DocsCodeBlock } from "./DocsCodeBlock";
 
-describe("Fumadocs Tech code block", () => {
+describe("Tech code block", () => {
   it("[성공] 제목·아이콘·라인 번호와 Shiki 노드를 보존함", () => {
     const html = renderToStaticMarkup(
       <DocsCodeBlock

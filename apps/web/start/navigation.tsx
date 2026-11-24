@@ -38,6 +38,7 @@ export default function Link({
     <RouterLink
       {...props}
       to={href}
+      activeOptions={{ exact: true }}
       {...(target === undefined ? {} : { target })}
       preload={prefetch === false ? false : "intent"}
       resetScroll={scroll !== false}
@@ -63,12 +64,4 @@ export function useRouter() {
     push: (href: string) => void navigate({ to: href }),
     refresh: () => window.location.reload(),
   };
-}
-
-export function useParams() {
-  const pathname = usePathname();
-  const [, locale] = pathname.split("/");
-  const params: Record<string, string> = {};
-  if (locale) params.locale = locale;
-  return params;
 }

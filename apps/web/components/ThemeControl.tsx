@@ -1,11 +1,6 @@
 "use client";
 
-import { Button } from "@jongminchung/ui/components/button";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@jongminchung/ui/components/tooltip";
+import IconButton from "@mui/material/IconButton";
 import type { ThemeMode } from "#lib/theme";
 import { DarkThemeIcon, LightThemeIcon, SystemThemeIcon } from "./ThemeIcons";
 import { useTheme } from "./ThemeProvider";
@@ -32,22 +27,14 @@ export function ThemeControl({
   const ModeIcon = modeIcon[mode];
   const label = labelTemplate.replace("{mode}", mode);
   return (
-    <Tooltip>
-      <TooltipTrigger
-        render={
-          <Button
-            aria-label={label}
-            className="size-11 gap-2 p-0 text-sm"
-            onClick={() => setMode(nextMode[mode])}
-            type="button"
-            variant="ghost"
-            size="icon"
-          >
-            <ModeIcon aria-hidden="true" className="size-4" />
-          </Button>
-        }
-      />
-      <TooltipContent>{label}</TooltipContent>
-    </Tooltip>
+    <IconButton
+      aria-label={label}
+      title={label}
+      className="size-11 gap-2 p-0 text-sm"
+      onClick={() => setMode(nextMode[mode])}
+      type="button"
+    >
+      <ModeIcon aria-hidden="true" className="size-4" />
+    </IconButton>
   );
 }

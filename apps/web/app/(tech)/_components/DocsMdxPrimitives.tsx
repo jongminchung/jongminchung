@@ -1,12 +1,10 @@
-import { Card as CardPrimitive } from "@jongminchung/ui/components/card";
 import { cn } from "@jongminchung/ui/lib/utils";
-import {
-  CircleCheck,
-  CircleX,
-  Info,
-  Lightbulb,
-  TriangleAlert,
-} from "lucide-react";
+import CircleCheck from "@mui/icons-material/CheckCircleOutlined";
+import CircleX from "@mui/icons-material/HighlightOff";
+import Info from "@mui/icons-material/InfoOutlined";
+import Lightbulb from "@mui/icons-material/LightbulbOutlined";
+import TriangleAlert from "@mui/icons-material/WarningAmber";
+import CardPrimitive from "@mui/material/Card";
 import type { ComponentProps, ReactNode } from "react";
 import Link from "#navigation";
 
@@ -101,7 +99,7 @@ export function Cards({
   );
 }
 
-/** Fumadocs Card 패턴을 공용 shadcn Card primitive로 조합함 */
+/** Fumadocs Card 패턴을 MUI Card로 조합함 */
 export function Card({
   children,
   description,

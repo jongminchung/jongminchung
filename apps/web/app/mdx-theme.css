@@ -1,53 +1,88 @@
-/* 앱에서 공유하는 코드블록 스타일만 포함함 */
-@import "fumadocs-ui/css/shadcn.css";
-@import "fumadocs-ui/css/lib/base.css";
-@import "fumadocs-ui/css/lib/shiki.css";
+@layer components {
+  [data-docs-code-block] {
+    .line {
+      position: relative;
+      display: inline-block;
+      min-width: 100%;
+      min-height: 1lh;
+    }
 
-@source "../../../node_modules/fumadocs-ui/dist/components/codeblock.js";
-@source "../../../node_modules/fumadocs-ui/dist/components/ui/button.js";
-@source "../../../node_modules/fumadocs-ui/dist/components/ui/tabs.js";
+    &.has-focused:not(:hover, :focus-within) .line:not(.focused) {
+      filter: blur(2px);
+    }
 
-/* Fumadocs의 Shiki dark token을 Web의 data-theme 계약에 연결함 */
-:where(html[data-theme="dark"]) .shiki:not(.not-fumadocs-codeblock *) code span,
-:where(html[data-theme="dark"]) code.shiki:not(.not-fumadocs-code *) span {
-  color: var(--shiki-dark);
-  font-style: var(--shiki-dark-font-style);
-}
+    .highlighted,
+    .highlighted-word {
+      background: var(--secondary);
+    }
 
-/* 새 읽기 블록 안에서만 생성된 Shiki 강조/diff의 글자 대비를 보완함. */
-.reading-code .shiki:not(.not-fumadocs-codeblock *) code .line.highlighted span,
-.reading-code .shiki:not(.not-fumadocs-codeblock *) code .line.diff span {
-  color: var(--foreground);
-}
+    .highlighted {
+      box-shadow: inset 2px 0 var(--ring);
+    }
 
-.reading-code .shiki:not(.not-fumadocs-codeblock *) .diff.remove {
-  opacity: 1;
-}
+    .diff.add {
+      background: color-mix(in oklab, var(--annotation-tip) 15%, transparent);
+    }
 
-.reading-code
-  .shiki:not(.not-fumadocs-codeblock *)[data-line-numbers]
-  .line::after {
-  color: var(--muted-foreground);
-}
+    .diff.remove {
+      background: color-mix(
+        in oklab,
+        var(--annotation-caution) 15%,
+        transparent
+      );
+    }
 
-@media (forced-colors: active) {
-  .reading-code
-    .shiki:not(.not-fumadocs-codeblock *)[data-line-numbers]
-    .line::after,
-  .reading-code [data-docs-code-block],
-  .reading-code [data-docs-code-block] figcaption,
-  .reading-code .shiki:not(.not-fumadocs-codeblock *) code span {
-    color: CanvasText;
-    background-color: Canvas;
+    .diff::before {
+      padding-inline: 0.25rem;
+      color: var(--muted-foreground);
+    }
+
+    .diff.add::before {
+      content: "+";
+    }
+
+    .diff.remove::before {
+      content: "−";
+    }
+
+    &[data-line-numbers] .line {
+      counter-increment: line;
+      padding-inline-start: 2rem;
+    }
+
+    &[data-line-numbers] .line::after {
+      position: absolute;
+      inset-inline-start: 0;
+      width: 1.5rem;
+      color: var(--muted-foreground);
+      content: counter(line);
+      text-align: end;
+    }
   }
 
-  .reading-code
-    .shiki:not(.not-fumadocs-codeblock *)
-    code
-    .line.highlighted
-    span,
-  .reading-code .shiki:not(.not-fumadocs-codeblock *) code .line.diff span,
-  .reading-code .shiki:not(.not-fumadocs-codeblock *) .diff::before {
-    color: CanvasText;
+  :where(.shiki code, code.shiki) span {
+    color: var(--shiki-light, var(--foreground));
+    font-style: var(--shiki-light-font-style);
+  }
+
+  html[data-theme="dark"] :where(.shiki code, code.shiki) span {
+    color: var(--shiki-dark, var(--foreground));
+    font-style: var(--shiki-dark-font-style);
+  }
+
+  .reading-code [data-docs-code-block] :is(.line.highlighted, .line.diff) span {
+    color: var(--foreground);
+  }
+
+  @media (forced-colors: active) {
+    .reading-code
+      [data-docs-code-block]
+      :is(figcaption, code span, .line::after, .diff::before) {
+      color: CanvasText;
+    }
+
+    .reading-code [data-docs-code-block] .highlighted {
+      border-inline-start: 2px solid Highlight;
+    }
   }
 }

@@ -20,9 +20,9 @@ import {
 async function main() {
   const config = readPenpotConfig();
   const designConfig = config.designSystem;
-  if (!designConfig.penpotFileId || !designConfig.penpotComponentsPageId)
+  if (!designConfig.penpotFileId || !designConfig.penpotPageId)
     throw new Error(
-      "Set the jongminchung project, file, and component page IDs in penpot.json.",
+      "Set the jongminchung project, file, and foundation page IDs in penpot.json.",
     );
   const sync = process.argv.includes("--sync-tokens");
   const check = sync || process.argv.includes("--check");

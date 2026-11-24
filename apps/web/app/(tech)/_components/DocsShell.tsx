@@ -1,4 +1,3 @@
-import { TooltipProvider } from "@jongminchung/ui/components/tooltip";
 import { type ReactNode, ViewTransition } from "react";
 import { BrandWordmark } from "#components/BrandWordmark";
 import { EditorialFooter, EditorialHeader } from "#components/EditorialChrome";
@@ -34,118 +33,116 @@ export function DocsShell({
   const labels = getTechMessages(locale).shell;
   return (
     <SearchProvider locale={locale}>
-      <TooltipProvider>
-        <div className="min-h-dvh bg-background" id="top" tabIndex={-1}>
-          <EditorialHeader
-            actions={
-              <>
-                <SearchTrigger compact />
-                <ThemeControl labelTemplate={themeLabelTemplateFor(locale)} />
-              </>
-            }
-            brand={<BrandWordmark suffix="tech" />}
-            navigationLabel={labels.navigation}
-            homeHref={`/${locale}`}
-            localeControl={
-              <LocaleSwitcher
-                compact
-                href={alternateHref}
-                locale={locale}
-                preserveCurrentPath={active === "docs"}
-              />
-            }
-            localeHref={alternateHref}
-            localeLabel={labels.alternateLocaleShort}
-            mobileMenuCloseLabel={labels.closeMenu}
-            mobileMenuLabel={labels.mobileMenu}
-            navigation={[
-              {
-                href: `/${locale}`,
-                label: labels.blog,
-                isActive: active === "blog",
-              },
-              {
-                href: createSeriesHref(locale),
-                label: labels.series,
-                isActive: active === "series",
-              },
-              {
-                href: `/${locale}/showcase`,
-                label: labels.showcase,
-                isActive: active === "showcase",
-              },
-              {
-                href: createDocsHref(locale),
-                label: labels.docs,
-                isActive: active === "docs",
-                menuLabel: labels.chooseDocsArea,
-                options: [
-                  {
-                    href: createDocsHref(locale),
-                    label: labels.allDocs,
-                    isActive: active === "docs" && docsCategory === undefined,
-                  },
-                  ...docsCategoryIds.map((id) => {
-                    const category = getDocsCategory(id, locale);
-                    return {
-                      href: createDocsHref(locale, id),
-                      label: `${category.label} · ${category.title}`,
-                      isActive: active === "docs" && docsCategory === id,
-                    };
-                  }),
-                ],
-              },
-            ]}
-          />
-          <ViewTransition
-            enter="auto"
-            exit="auto"
-            name="page-content"
-            share="auto"
-            update="auto"
-          >
-            <div className="min-w-0">{children}</div>
-          </ViewTransition>
-          <EditorialFooter
-            groups={[
-              {
-                label: labels.explore,
-                links: [
-                  { href: `/${locale}`, label: labels.blog },
-                  { href: `/${locale}/docs`, label: labels.docs },
-                ],
-              },
-              {
-                label: labels.collections,
-                links: [
-                  {
-                    href: createSeriesHref(locale),
-                    label: labels.series,
-                  },
-                ],
-              },
-              {
-                label: "Feed",
-                links: [{ href: `/${locale}/rss.xml`, label: "RSS" }],
-              },
-              {
-                label: labels.language,
-                links: [
-                  {
-                    href: alternateHref,
-                    label: labels.alternateLanguage,
-                  },
-                ],
-              },
-              {
-                label: "Elsewhere",
-                links: [{ href: siteOrigins.home, label: "jamie.kr ↗" }],
-              },
-            ]}
-            note="Engineering Notes · Jamie"
-          />
-        </div>
-      </TooltipProvider>
+      <div className="min-h-dvh bg-background" id="top" tabIndex={-1}>
+        <EditorialHeader
+          actions={
+            <>
+              <SearchTrigger />
+              <ThemeControl labelTemplate={themeLabelTemplateFor(locale)} />
+            </>
+          }
+          brand={<BrandWordmark suffix="tech" />}
+          navigationLabel={labels.navigation}
+          homeHref={`/${locale}`}
+          localeControl={
+            <LocaleSwitcher
+              compact
+              href={alternateHref}
+              locale={locale}
+              preserveCurrentPath={active === "docs"}
+            />
+          }
+          localeHref={alternateHref}
+          localeLabel={labels.alternateLocaleShort}
+          mobileMenuCloseLabel={labels.closeMenu}
+          mobileMenuLabel={labels.mobileMenu}
+          navigation={[
+            {
+              href: `/${locale}`,
+              label: labels.blog,
+              isActive: active === "blog",
+            },
+            {
+              href: createSeriesHref(locale),
+              label: labels.series,
+              isActive: active === "series",
+            },
+            {
+              href: `/${locale}/showcase`,
+              label: labels.showcase,
+              isActive: active === "showcase",
+            },
+            {
+              href: createDocsHref(locale),
+              label: labels.docs,
+              isActive: active === "docs",
+              menuLabel: labels.chooseDocsArea,
+              options: [
+                {
+                  href: createDocsHref(locale),
+                  label: labels.allDocs,
+                  isActive: active === "docs" && docsCategory === undefined,
+                },
+                ...docsCategoryIds.map((id) => {
+                  const category = getDocsCategory(id, locale);
+                  return {
+                    href: createDocsHref(locale, id),
+                    label: `${category.label} · ${category.title}`,
+                    isActive: active === "docs" && docsCategory === id,
+                  };
+                }),
+              ],
+            },
+          ]}
+        />
+        <ViewTransition
+          enter="auto"
+          exit="auto"
+          name="page-content"
+          share="auto"
+          update="auto"
+        >
+          <div className="min-w-0">{children}</div>
+        </ViewTransition>
+        <EditorialFooter
+          groups={[
+            {
+              label: labels.explore,
+              links: [
+                { href: `/${locale}`, label: labels.blog },
+                { href: `/${locale}/docs`, label: labels.docs },
+              ],
+            },
+            {
+              label: labels.collections,
+              links: [
+                {
+                  href: createSeriesHref(locale),
+                  label: labels.series,
+                },
+              ],
+            },
+            {
+              label: "Feed",
+              links: [{ href: `/${locale}/rss.xml`, label: "RSS" }],
+            },
+            {
+              label: labels.language,
+              links: [
+                {
+                  href: alternateHref,
+                  label: labels.alternateLanguage,
+                },
+              ],
+            },
+            {
+              label: "Elsewhere",
+              links: [{ href: siteOrigins.home, label: "jamie.kr ↗" }],
+            },
+          ]}
+          note="Engineering Notes · Jamie"
+        />
+      </div>
     </SearchProvider>
   );
 }

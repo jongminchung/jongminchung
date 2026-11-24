@@ -1,5 +1,5 @@
 import { cn } from "@jongminchung/ui/lib/utils";
-import { ChevronDownIcon } from "lucide-react";
+import ChevronDownIcon from "@mui/icons-material/ExpandMore";
 import type { ComponentType } from "react";
 import {
   filterEditorialItems,

@@ -1,5 +1,10 @@
 "use client";
 
+import { materialTheme } from "@jongminchung/ui/lib/material-theme";
+import {
+  StyledEngineProvider,
+  ThemeProvider as MaterialThemeProvider,
+} from "@mui/material/styles";
 import {
   ThemeProvider as NextThemeProvider,
   useTheme as useNextTheme,
@@ -31,7 +36,11 @@ export function ThemeProvider({
       storageKey={storageKey}
       themes={["light", "dark"]}
     >
-      {children}
+      <StyledEngineProvider enableCssLayer>
+        <MaterialThemeProvider theme={materialTheme}>
+          {children}
+        </MaterialThemeProvider>
+      </StyledEngineProvider>
     </NextThemeProvider>
   );
 }

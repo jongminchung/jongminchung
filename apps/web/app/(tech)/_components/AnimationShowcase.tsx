@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@jongminchung/ui/components/button";
+import Button from "@mui/material/Button";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "#lib/content-model";
 import { useHydrated } from "../../../components/useHydrated";
@@ -289,7 +289,7 @@ function InteractiveTimeline({ locale }: { readonly locale: Locale }) {
             className="border-foreground bg-foreground text-background hover:bg-foreground/90"
             disabled={!hydrated}
             onClick={() => setPlaying((value) => !value)}
-            size="sm"
+            size="small"
             type="button"
           >
             {playing ? text.pause : text.play}
@@ -301,9 +301,9 @@ function InteractiveTimeline({ locale }: { readonly locale: Locale }) {
               setProgress(0);
               setPlaying(false);
             }}
-            size="sm"
+            size="small"
             type="button"
-            variant="outline"
+            variant="outlined"
           >
             {text.restart}
           </Button>

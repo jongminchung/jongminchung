@@ -183,6 +183,7 @@ test("[성공] Docs page tree는 Diátaxis 순서와 현재 문서 및 이전·�
 
   const sidebar = page.locator("#nd-sidebar");
   await expect(sidebar).toBeVisible();
+  await expect(sidebar.locator('a[aria-current="page"]')).toHaveCount(1);
   const sidebarText = await sidebar.innerText();
   expect(sidebarText.indexOf("Tutorial")).toBeLessThan(
     sidebarText.indexOf("How-to"),
@@ -205,12 +206,12 @@ test("[성공] Docs page tree는 Diátaxis 순서와 현재 문서 및 이전·�
     "/ko/docs/fe/tutorial-maintainable-tailwind-shadcn",
   );
 
-  await expect(
-    page.locator('#nd-page > div[class*="@container"]').last(),
-  ).toContainText("Frontend Documentation");
+  await expect(page.locator("#nd-page nav").last()).toContainText(
+    "Frontend Documentation",
+  );
   await expect(
     page.locator(
-      '#nd-page > div[class*="@container"] a[href="/en/docs/fe/how-to-audit-tailwind-shadcn"]',
+      '#nd-page nav a[href="/en/docs/fe/how-to-audit-tailwind-shadcn"]',
     ),
   ).toBeVisible();
 });

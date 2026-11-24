@@ -1,4 +1,3 @@
-import { TooltipProvider } from "@jongminchung/ui/components/tooltip";
 import { createFileRoute } from "@tanstack/react-router";
 import { IntlProvider } from "use-intl";
 import { StructuredData } from "#components/StructuredData";
@@ -42,7 +41,7 @@ export const Route = createFileRoute("/$")({
 
 function SitePage() {
   const { site, locale, systemPage, content } = Route.useLoaderData();
-  if (site !== "tech") return <TooltipProvider>{content}</TooltipProvider>;
+  if (site !== "tech") return content;
   if (systemPage) return content;
   return (
     <IntlProvider locale={locale} timeZone="UTC" messages={messagesFor(locale)}>

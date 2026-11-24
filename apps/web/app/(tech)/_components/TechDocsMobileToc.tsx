@@ -1,6 +1,6 @@
 import { cn } from "@jongminchung/ui/lib/utils";
+import ChevronDownIcon from "@mui/icons-material/ExpandMore";
 import type { TOCItemType } from "fumadocs-core/toc";
-import { ChevronDownIcon } from "lucide-react";
 import type { Locale } from "#lib/content-model";
 import { getTechMessages } from "#lib/tech/copy";
 
@@ -26,7 +26,7 @@ export function TechDocsMobileToc({
       className={cn(
         "sticky z-20 border-b px-4 py-2 backdrop-blur-sm xl:hidden",
         variant === "docs"
-          ? "bg-fd-background/90 top-(--fd-docs-row-2) [grid-area:toc-popover]"
+          ? "top-30 bg-background/90 md:top-16 md:col-start-2"
           : "top-16 z-30 -mx-4 mb-6 border-t bg-background/95 min-[1280px]:hidden",
       )}
       data-mobile-toc={variant}
@@ -35,9 +35,7 @@ export function TechDocsMobileToc({
         <summary
           className={cn(
             "flex min-h-11 cursor-pointer list-none items-center text-sm",
-            variant === "docs"
-              ? "text-fd-muted-foreground"
-              : "font-medium text-muted-foreground",
+            "font-medium text-muted-foreground",
           )}
         >
           {label}
@@ -52,9 +50,7 @@ export function TechDocsMobileToc({
               <a
                 className={cn(
                   "flex min-h-11 items-center rounded-md px-2 py-1.5",
-                  variant === "docs"
-                    ? "hover:bg-fd-accent"
-                    : "text-muted-foreground hover:bg-accent hover:text-foreground",
+                  "text-muted-foreground hover:bg-accent hover:text-foreground",
                 )}
                 href={item.url}
               >

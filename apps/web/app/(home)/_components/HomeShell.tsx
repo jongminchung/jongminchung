@@ -1,4 +1,4 @@
-import { ArrowUpRightIcon } from "lucide-react";
+import ArrowUpRightIcon from "@mui/icons-material/NorthEast";
 import { BrandWordmark } from "#components/BrandWordmark";
 import { EditorialHeader } from "#components/EditorialChrome";
 import { StructuredData } from "#components/StructuredData";

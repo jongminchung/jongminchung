@@ -1,8 +1,6 @@
-import {
-  ArrowUpRightIcon,
-  BookOpenIcon,
-  SquareTerminalIcon,
-} from "lucide-react";
+import BookOpenIcon from "@mui/icons-material/MenuBook";
+import ArrowUpRightIcon from "@mui/icons-material/NorthEast";
+import SquareTerminalIcon from "@mui/icons-material/Terminal";
 import { getHomeContent } from "#lib/home/content";
 import type { Locale } from "#lib/site-routing";
 

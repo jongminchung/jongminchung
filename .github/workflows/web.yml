@@ -66,11 +66,6 @@ jobs:
       - name: Check repository formatting and lint
         if: steps.changes.outputs.web == 'true'
         run: pnpm exec vp check
-      - name: Validate shadcn workspace manifests
-        if: steps.changes.outputs.web == 'true'
-        run: |
-          pnpm exec shadcn info --json -c packages/ui
-          pnpm exec shadcn info --json -c apps/web
       - name: Check unused and undeclared dependencies
         if: steps.changes.outputs.web == 'true'
         run: pnpm run deadcode

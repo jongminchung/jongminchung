@@ -88,7 +88,7 @@ export default {
     sortPackageJson: false,
     sortTailwindcss: {
       stylesheet: "./packages/ui/src/styles/globals.css",
-      functions: ["cn", "cva"],
+      functions: ["cn"],
     },
     ignorePatterns: [
       ".git/",

@@ -186,9 +186,11 @@ describe("공통 디자인 토큰 계약", () => {
     };
 
     expect(sharedGlobals).toContain('@import "tailwindcss" source(none);');
-    expect(sharedGlobals).toContain('@source "../**/*.{ts,tsx}";');
     expect(sharedGlobals).toContain(
-      '@source not "../**/*.{test,spec}.{ts,tsx}";',
+      "@layer theme, base, mui, components, utilities;",
+    );
+    expect(read("apps/web/components/ThemeProvider.tsx")).toContain(
+      "<StyledEngineProvider enableCssLayer>",
     );
     expect(webTheme).toContain('@source "../components/**/*.{ts,tsx}";');
     expect(webTheme).toContain('@source "../mdx-components.tsx";');
@@ -204,13 +206,9 @@ describe("공통 디자인 토큰 계약", () => {
       expect(stylesheet).toContain('@import "../mdx-theme.css";');
       expect(stylesheet).not.toContain("fumadocs-ui/css/preset.css");
     }
-    expect(mdxTheme).toContain('@import "fumadocs-ui/css/lib/shiki.css";');
     expect(mdxTheme).toContain('html[data-theme="dark"]');
-    expect(mdxTheme).toContain("dist/components/codeblock.js");
-    expect(techStyles).toContain("fumadocs-ui/css/generated/docs.css");
-    expect(techDocsStyles).toContain(
-      '@plugin "@fumadocs/tailwind/typography";',
-    );
+    expect(mdxTheme).toContain("[data-line-numbers]");
+    expect(techDocsStyles).toContain(".docs-layout");
     expect(techStyles).not.toContain('@import "../mdx-theme.css";');
   });
 

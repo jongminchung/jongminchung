@@ -1,7 +1,8 @@
 "use client";
 
-import { Button } from "@jongminchung/ui/components/button";
-import { CheckIcon, CopyIcon } from "lucide-react";
+import CheckIcon from "@mui/icons-material/Check";
+import CopyIcon from "@mui/icons-material/ContentCopy";
+import Button from "@mui/material/Button";
 import { useEffect, useRef, useState } from "react";
 import { useHydrated } from "../../../components/useHydrated";
 
@@ -67,7 +68,7 @@ export function ArticleCopyButton({
         void copyArticle(event.currentTarget);
       }}
       type="button"
-      variant="outline"
+      variant="outlined"
     >
       {state === "copied" ? <CheckIcon /> : <CopyIcon />}
       <span aria-live="polite">{label}</span>

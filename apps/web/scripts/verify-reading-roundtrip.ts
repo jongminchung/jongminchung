@@ -14,7 +14,8 @@ import type { MDXComponents } from "mdx/types";
 import { createElement, type ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-// Load the same Fumadocs collection and remark plugins used by Vite.
+// Compare the document tree independently of the syntax highlighter’s token cache.
+process.env.JAMIE_MDX_METADATA_ONLY = "1";
 register();
 const components = Object.fromEntries(
   [

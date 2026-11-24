@@ -1,10 +1,4 @@
 import { cn } from "@jongminchung/ui/lib/utils";
-import {
-  CodeBlockTab,
-  CodeBlockTabs,
-  CodeBlockTabsList,
-  CodeBlockTabsTrigger,
-} from "fumadocs-ui/components/codeblock";
 import type { MDXComponents } from "mdx/types";
 import {
   isValidElement,
@@ -196,10 +190,6 @@ export const sharedMdxContentComponents = {
   Callout,
   Card,
   Cards,
-  CodeBlockTab,
-  CodeBlockTabs,
-  CodeBlockTabsList,
-  CodeBlockTabsTrigger,
   ExcalidrawDiagram,
   ExcalidrawAssetDiagram,
   OverviewCards,

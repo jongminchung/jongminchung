@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { glob, readFile } from "node:fs/promises";
+import { access, glob, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -19,59 +19,35 @@ async function sourceFiles(pattern: string): Promise<string[]> {
 }
 
 describe("공유 UI architecture 계약", () => {
-  it("[성공] shadcn 설정과 생성 위치의 소유권을 유지함", async () => {
-    const [consumer, shared] = await Promise.all([
-      readJson("apps/web/components.json"),
-      readJson("packages/ui/components.json"),
+  it("MUI를 UI 의존성으로 사용함", async () => {
+    const [root, ui, web] = await Promise.all([
+      readJson("package.json"),
+      readJson("packages/ui/package.json"),
+      readJson("apps/web/package.json"),
     ]);
-    const consumerTailwind = consumer.tailwind as Record<string, unknown>;
-    const sharedTailwind = shared.tailwind as Record<string, unknown>;
-    const consumerAliases = consumer.aliases as Record<string, unknown>;
-    const sharedAliases = shared.aliases as Record<string, unknown>;
+    expect(ui.dependencies).toHaveProperty("@mui/material");
+    expect(web.dependencies).toHaveProperty("@mui/material");
 
-    expect({
-      style: consumer.style,
-      iconLibrary: consumer.iconLibrary,
-      baseColor: consumerTailwind.baseColor,
-    }).toEqual({
-      style: shared.style,
-      iconLibrary: shared.iconLibrary,
-      baseColor: sharedTailwind.baseColor,
-    });
-    expect(sharedAliases).toMatchObject({
-      components: "#components",
-      hooks: "#hooks",
-      lib: "#lib",
-      ui: "#components",
-      utils: "#lib/utils",
-    });
-    expect(consumerAliases).toMatchObject({
-      hooks: "@jongminchung/ui/hooks",
-      ui: "@jongminchung/ui/components",
-      utils: "@jongminchung/ui/lib/utils",
-    });
-    expect(
-      await sourceFiles("apps/*/{components,src/components}/ui/**/*.{ts,tsx}"),
-    ).toEqual([]);
-  });
-
-  it("[성공] 앱이 Base UI와 package root를 우회하지 않음", async () => {
-    const files = await sourceFiles(
-      "apps/*/{app,components,lib,src}/**/*.{ts,tsx}",
-    );
-    const violations: string[] = [];
-
-    await Promise.all(
-      files.map(async (file) => {
-        const source = await readFile(resolve(repositoryRoot, file), "utf8");
-        if (/from\s+["']@base-ui\/react(?:\/|["'])/u.test(source))
-          violations.push(`${file}: direct Base UI import`);
-        if (/from\s+["']@jongminchung\/ui["']/u.test(source))
-          violations.push(`${file}: package root import`);
-      }),
-    );
-
-    expect(violations.toSorted()).toEqual([]);
+    for (const manifest of [root, ui, web]) {
+      for (const group of [manifest.dependencies, manifest.devDependencies]) {
+        for (const dependency of [
+          "shadcn",
+          "@base-ui/react",
+          "cmdk",
+          "fumadocs-ui",
+        ]) {
+          expect(group ?? {}).not.toHaveProperty(dependency);
+        }
+      }
+    }
+    for (const path of [
+      "apps/web/components.json",
+      "packages/ui/components.json",
+    ]) {
+      await expect(
+        access(resolve(repositoryRoot, path)),
+      ).rejects.toHaveProperty("code", "ENOENT");
+    }
   });
 
   it("[성공] Tailwind entry와 package export map을 유지함", async () => {
@@ -100,23 +76,13 @@ describe("공유 UI architecture 계약", () => {
         types: "./dist/lib/*.d.ts",
         import: "./dist/lib/*.js",
       },
-      "./components/*": {
-        source: "./src/components/*.tsx",
-        types: "./dist/components/*.d.ts",
-        import: "./dist/components/*.js",
-      },
-      "./hooks/*": {
-        source: "./src/hooks/*.ts",
-        types: "./dist/hooks/*.d.ts",
-        import: "./dist/hooks/*.js",
-      },
       "./package.json": "./package.json",
     });
   });
 });
 
-// manifest·편집기·shadcn이 서로 다른 경로를 가리키는 변경을 막음.
-it("모든 UI 공개 source 경로를 TypeScript와 shadcn에서 해석함", async () => {
+// manifest와 편집기가 서로 다른 경로를 가리키는 변경을 막음.
+it("모든 UI 공개 source 경로를 TypeScript에서 해석함", async () => {
   const command = spawnSync(
     "pnpm",
     ["exec", "tsc", "--showConfig", "-p", "tsconfig.json"],
@@ -141,19 +107,6 @@ it("모든 UI 공개 source 경로를 TypeScript와 shadcn에서 해석함", asy
       paths?.map((path) => resolve(repositoryRoot, path)),
       specifier,
     ).toEqual([resolve(repositoryRoot, "packages/ui", source)]);
-  }
-  const consumer = await readJson("apps/web/components.json");
-  const aliases = consumer.aliases as Record<string, string>;
-  for (const alias of Object.values(aliases)) {
-    if (!alias.startsWith("@jongminchung/ui/")) continue;
-    const subpath = `.${alias.slice("@jongminchung/ui".length)}`;
-    const matches = Object.keys(exports).some(
-      (key) =>
-        key === subpath ||
-        key === `${subpath}/*` ||
-        (key.endsWith("/*") && subpath.startsWith(key.slice(0, -1))),
-    );
-    expect(matches, alias).toBe(true);
   }
 });
 

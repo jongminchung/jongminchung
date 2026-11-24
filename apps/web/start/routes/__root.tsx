@@ -42,6 +42,7 @@ function Document({ children }: { children: React.ReactNode }) {
       suppressHydrationWarning
     >
       <head>
+        <style>{"@layer theme, base, mui, components, utilities;"}</style>
         <HeadContent />
       </head>
       <body>

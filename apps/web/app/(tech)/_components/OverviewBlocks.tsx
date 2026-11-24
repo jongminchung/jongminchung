@@ -1,6 +1,5 @@
-import { buttonVariants } from "@jongminchung/ui/components/button";
-import { Card } from "@jongminchung/ui/components/card";
-import { cn } from "@jongminchung/ui/lib/utils";
+import Button from "@mui/material/Button";
+import Card from "@mui/material/Card";
 import { Icon } from "#components/Icon";
 import type { Locale } from "#lib/content-model";
 import Link from "#navigation";
@@ -141,24 +140,22 @@ export function OverviewHero({ locale }: { readonly locale: Locale }) {
           {text.lead}
         </p>
         <div className="mt-8 flex flex-wrap gap-2.5">
-          <Link
-            className={cn(
-              buttonVariants({ variant: "default", size: "lg" }),
-              "h-11 px-5",
-            )}
+          <Button
+            component={Link}
+            variant="contained"
+            className="h-11 px-5"
             href={`/${locale}/series/domain-driven-design`}
           >
             {text.start}
-          </Link>
-          <Link
-            className={cn(
-              buttonVariants({ variant: "outline", size: "lg" }),
-              "h-11 px-5",
-            )}
+          </Button>
+          <Button
+            component={Link}
+            variant="outlined"
+            className="h-11 px-5"
             href={`/${locale}/series/frontend-maintainability`}
           >
             {text.deepDive}
-          </Link>
+          </Button>
         </div>
       </div>
     </header>
@@ -205,17 +202,16 @@ export function OverviewCards({ locale }: { readonly locale: Locale }) {
           <p className="m-0 text-[14px] leading-[1.4rem] text-muted-foreground">
             {description}
           </p>
-          <Link
+          <Button
             aria-label={`${text.open}: ${title}`}
-            className={cn(
-              buttonVariants({ variant: "ghost", size: "sm" }),
-              "mt-auto h-8 self-start px-3 text-xs",
-            )}
+            component={Link}
+            variant="text"
+            className="mt-auto h-8 self-start px-3 text-xs"
             href={href}
           >
             {text.open}
             <Icon icon="chevronRight" className="size-3.5" />
-          </Link>
+          </Button>
         </Card>
       ))}
     </div>
@@ -235,17 +231,15 @@ export function OverviewCta({ locale }: { readonly locale: Locale }) {
           {text.ctaBody}
         </p>
       </div>
-      <a
-        className={cn(
-          buttonVariants({ variant: "default", size: "lg" }),
-          "h-11 px-5",
-        )}
+      <Button
+        variant="contained"
+        className="h-11 px-5"
         href="https://github.com/jongminchung/jongminchung"
         rel="noreferrer"
         target="_blank"
       >
         {text.edit}
-      </a>
+      </Button>
     </Card>
   );
 }

@@ -32,12 +32,14 @@ test("[성공] Select를 keyboard로 탐색하고 값을 확정함", async ({ pa
   await page.keyboard.press("Enter");
 
   await expect(listbox).toBeHidden();
-  await expect(trigger).toContainText("beta");
+  await expect(trigger).toContainText("Beta");
   await expect(trigger).toBeFocused();
 });
 
 test("[성공] Menu를 Escape로 닫고 trigger focus를 복원함", async ({ page }) => {
-  const trigger = page.getByRole("button", { name: "Open actions" });
+  const trigger = page.getByRole("button", {
+    name: "Open actions: Repository actions",
+  });
   await trigger.focus();
   await trigger.press("ArrowDown");
 
@@ -55,11 +57,9 @@ test("[성공] Menu를 Escape로 닫고 trigger focus를 복원함", async ({ pa
 test("[성공] Command active descendant를 option과 연결함", async ({ page }) => {
   const input = page.getByRole("combobox", { name: "Filter commands" });
   await input.focus();
-  await input.press("Home");
-  // SSR markup와 cmdk 등록 완료를 구분하고 시작 선택을 명시함.
   await expect(
     page.getByRole("option", { name: "Open repository", exact: true }),
-  ).toHaveAttribute("aria-selected", "true");
+  ).toBeVisible();
   await input.press("ArrowDown");
 
   await expect(input).toHaveAttribute("aria-activedescendant", /.+/u);
@@ -136,10 +136,7 @@ for (const { width, theme, zoom, forcedColors } of [
             )
           : 384 * zoom,
       );
-    await expect(dialog.locator('[data-slot="command"]')).toHaveCSS(
-      "border-radius",
-      "11.2px",
-    );
+    await expect(dialog).toHaveCSS("border-radius", "11.2px");
     await expect
       .poll(() =>
         dialog.evaluate(
@@ -165,7 +162,10 @@ for (const { width, theme, zoom, forcedColors } of [
     await expect(dialog.getByRole("status")).toHaveCount(0);
     await expect(option).toHaveCount(1);
     await input.press("ArrowDown");
-    await expect(option).toHaveAttribute("aria-selected", "true");
+    await expect(input).toHaveAttribute(
+      "aria-activedescendant",
+      (await option.getAttribute("id")) ?? "",
+    );
     await input.press("Enter");
     await expect(page).toHaveURL(/\/ko\/docs$/u);
   });
@@ -175,13 +175,14 @@ test("소비자가 Command와 입력 wrapper를 직접 스타일링할 수 있�
   page,
 }) => {
   const section = page.getByRole("region", { name: "Command consumer styles" });
-  await expect(section.locator('[data-slot="command"]')).toHaveCSS(
+  await expect(section.locator(".MuiAutocomplete-root")).toHaveCSS(
     "border-radius",
     "0px",
   );
-  await expect(
-    section.locator('[data-slot="command-input-wrapper"]'),
-  ).toHaveCSS("padding", "0px");
+  await expect(section.locator(".MuiInputBase-root")).toHaveCSS(
+    "padding",
+    "0px",
+  );
   await expect(
     section.getByRole("combobox", { name: "Custom command" }),
   ).toHaveCSS("font-size", "16px");
@@ -225,7 +226,7 @@ for (const width of [390, 1440]) {
     await expect(trigger).toHaveCSS("font-size", "11px");
     await trigger.focus();
     await trigger.press("ArrowDown");
-    const popup = page.locator('[data-slot="select-content"]');
+    const popup = page.locator(".MuiMenu-paper");
     await expect(popup).toHaveCSS("width", "256px");
     await expect(popup).toHaveCSS("padding", "8px");
     await expect(popup).toHaveCSS("border-radius", "6.4px");

@@ -1,4 +1,4 @@
-import { Badge } from "@jongminchung/ui/components/badge";
+import Chip from "@mui/material/Chip";
 import { Icon } from "#components/Icon";
 import { type ContentManifestEntry, type Locale } from "#lib/content-model";
 import { getTechMessages } from "#lib/tech/copy";
@@ -29,7 +29,7 @@ function CategoryCard({
       href={createDocsHref(locale, categoryId)}
     >
       <span className="flex items-center justify-between gap-4">
-        <Badge variant="secondary">{category.label}</Badge>
+        <Chip size="small" label={category.label} />
         <span className="font-mono text-[11px] text-muted-foreground">
           {categoryDocuments.length} {text.documents}
         </span>

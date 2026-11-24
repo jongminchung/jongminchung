@@ -35,8 +35,6 @@
     "@jongminchung/ui": "workspace:*",
     "fumadocs-core": "catalog:",
     "fumadocs-mdx": "catalog:",
-    "fumadocs-ui": "catalog:",
-    "lucide-react": "catalog:",
     "use-intl": "catalog:",
     "next-themes": "catalog:",
     "react": "catalog:",
@@ -45,11 +43,14 @@
     "zod": "catalog:",
     "@tanstack/react-router": "catalog:",
     "@tanstack/react-start": "catalog:",
-    "@vercel/og": "catalog:"
+    "@vercel/og": "catalog:",
+    "@mui/material": "catalog:",
+    "@mui/icons-material": "catalog:",
+    "@emotion/react": "catalog:",
+    "@emotion/styled": "catalog:"
   },
   "devDependencies": {
     "@axe-core/playwright": "catalog:",
-    "@fumadocs/tailwind": "catalog:",
     "@playwright/test": "catalog:",
     "@types/mdast": "catalog:",
     "@types/mdx": "catalog:",
@@ -73,10 +74,10 @@
   "//": [
     "@types/react·@types/react-dom은 JSX와 React API의 정적 타입이며 런타임 패키지를 대신하지 않음.",
     "use-intl은 locale별 메시지를, next-themes는 클라이언트 테마 전환을 담당함.",
-    "fumadocs-mdx는 MDX와 메타데이터를 생성하고 fumadocs-core·fumadocs-ui는 문서 탐색·검색·화면을 구성함.",
+    "fumadocs-mdx는 MDX와 메타데이터를 생성하고 fumadocs-core는 문서 탐색 데이터와 검색을 제공함.",
     "zod는 외부 콘텐츠의 frontmatter를 런타임 검증함. TypeScript만으로는 입력 데이터의 유효성을 보장하지 못함.",
     "@excalidraw/excalidraw는 문서 도형을 표시함. 관련 자산은 predev·prebuild에서 준비함.",
-    "@jongminchung/ui는 공용 UI와 스타일을, lucide-react는 React 아이콘을 제공함.",
+    "@jongminchung/ui는 공용 스타일과 MUI 테마를 제공함.",
     "@playwright/test는 실제 브라우저 E2E·시각 회귀를, @axe-core/playwright는 자동 접근성 검사를 담당함.",
     "happy-dom은 Vite+ 컴포넌트 테스트의 DOM 환경임. 실제 브라우저 렌더링 검증은 Playwright가 담당함.",
     "TanStack Start는 SSR과 서버 함수를, Nitro는 Node·Vercel 배포 산출물을 제공함."

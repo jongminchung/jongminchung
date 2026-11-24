@@ -1,14 +1,12 @@
-import {
-  ArrowUp,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  ExternalLink,
-  Menu,
-  Search,
-  X,
-  type LucideIcon,
-} from "lucide-react";
+import type { SvgIconComponent } from "@mui/icons-material";
+import ArrowUp from "@mui/icons-material/ArrowUpward";
+import Check from "@mui/icons-material/Check";
+import ChevronLeft from "@mui/icons-material/ChevronLeft";
+import ChevronRight from "@mui/icons-material/ChevronRight";
+import X from "@mui/icons-material/Close";
+import Menu from "@mui/icons-material/Menu";
+import ExternalLink from "@mui/icons-material/OpenInNew";
+import Search from "@mui/icons-material/Search";
 import type { ComponentType, SVGProps } from "react";
 
 export type IconType =
@@ -23,7 +21,10 @@ export type IconType =
   | ComponentType<SVGProps<SVGSVGElement>>;
 
 const icons: Readonly<
-  Record<Exclude<IconType, ComponentType<SVGProps<SVGSVGElement>>>, LucideIcon>
+  Record<
+    Exclude<IconType, ComponentType<SVGProps<SVGSVGElement>>>,
+    SvgIconComponent
+  >
 > = {
   arrowUp: ArrowUp,
   check: Check,

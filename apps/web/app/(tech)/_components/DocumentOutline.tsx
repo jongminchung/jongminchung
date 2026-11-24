@@ -16,7 +16,11 @@ function OutlineItems({ items }: { readonly items: readonly TOCItemType[] }) {
       {items.map((item) => {
         const id = item.url.replace(/^#/u, "");
         return (
-          <li key={item.url} data-level={item.depth}>
+          <li
+            key={item.url}
+            data-level={item.depth}
+            style={{ paddingInlineStart: Math.max(0, item.depth - 2) * 10 }}
+          >
             <TOCItem
               className="block rounded-lg px-3 py-1.5 text-sm leading-5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground data-[active=true]:bg-secondary data-[active=true]:font-medium data-[active=true]:text-foreground data-[active=true]:hover:bg-secondary"
               aria-current={activeId === id ? "location" : undefined}
@@ -35,15 +39,19 @@ function OutlineItems({ items }: { readonly items: readonly TOCItemType[] }) {
 export function DocumentOutline({
   items,
   labels,
+  maxDepth = 2,
 }: {
   readonly items: readonly TOCItemType[];
+  readonly maxDepth?: number;
   readonly labels: {
     readonly backToTop: string;
     readonly documentOutline: string;
     readonly onThisPage: string;
   };
 }): React.JSX.Element {
-  const outlineItems = items.filter(({ depth }) => depth === 2);
+  const outlineItems = items.filter(
+    ({ depth }) => depth >= 2 && depth <= maxDepth,
+  );
 
   return (
     <AnchorProvider toc={outlineItems} single>

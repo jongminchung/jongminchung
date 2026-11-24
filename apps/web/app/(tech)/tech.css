@@ -1,11 +1,5 @@
 @import "@jongminchung/ui/globals.css";
-/* 공통 utility는 한 번에 정렬하여 문서 전환 후에도 반응형 우선순위를 유지함 */
-@import "fumadocs-ui/css/generated/docs.css";
-@import "fumadocs-ui/css/generated/shared.css";
 @import "../theme.css";
-/* 본문에서 쓸 fd utility를 생성하되 문서 CSS 자체는 해당 경로에서 로드함 */
-@reference "fumadocs-ui/css/shadcn.css";
-@reference "fumadocs-ui/css/lib/base.css";
 
 @source "./**/*.{ts,tsx,mdx}";
 @source not "./**/*.{test,spec}.{ts,tsx}";

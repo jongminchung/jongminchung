@@ -1,5 +1,3 @@
-import { readdirSync } from "node:fs";
-import { projectRoot } from "./penpot-connection.mjs";
 import { foundationTokens } from "./penpot-tokens.mjs";
 
 export function readDesignTokens(config) {
@@ -36,33 +34,13 @@ export function designDifferences(config, design, tokens) {
         mismatchedColors.push(`${set}/${name}`);
     }
   }
-  const codeFiles = readdirSync(
-    new URL(`${config.componentDirectory}/`, projectRoot),
-  ).filter((name) => name.endsWith(".tsx"));
-  const mappedFiles = new Set(
-    config.componentAssets.map(({ source }) => source),
-  );
-  const unmappedComponents = codeFiles.filter((name) => !mappedFiles.has(name));
-  const missingAssets = config.componentAssets.filter(
-    ({ source, path, name }) =>
-      !codeFiles.includes(source) ||
-      !design.componentAssets.some(
-        (asset) => asset.path === path && asset.name === name,
-      ),
-  );
   const missingFoundationPage = !design.pages.some(
     ({ id }) => id === config.penpotPageId,
-  );
-  const missingComponentsPage = !design.pages.some(
-    ({ id }) => id === config.penpotComponentsPageId,
   );
   return {
     missingColors,
     mismatchedColors,
-    unmappedComponents,
-    missingAssets,
     missingFoundationPage,
-    missingComponentsPage,
   };
 }
 

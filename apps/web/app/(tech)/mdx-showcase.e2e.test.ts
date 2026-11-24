@@ -81,6 +81,7 @@ for (const [locale, theme, width, forcedColors] of [
       theme,
     );
     await page.goto(`/${locale}/showcase#mdx`);
+    await expect(page.locator("#mdx")).toBeVisible();
     await expectNoHorizontalOverflow(page);
     await expectNoAccessibilityViolations(page, "#mdx");
     const preview = await page

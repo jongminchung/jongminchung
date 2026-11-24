@@ -1,4 +1,1 @@
-@reference "@jongminchung/ui/globals.css";
-/* 코드블록의 기본 utility가 앱의 반응형 utility를 덮어쓰지 않도록 함 */
-@import "tailwindcss/utilities.css" layer(components) source(none);
 @import "../mdx-theme.css";

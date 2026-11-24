@@ -108,11 +108,6 @@ export async function inspectPenpot(client, config) {
             pages: penpot.currentFile.pages.map(page => ({id: page.id, name: page.name})),
             colors: penpot.library.local.colors.length,
             components: penpot.library.local.components.length,
-            componentAssets: penpot.library.local.components.map(component => ({
-                id: component.id,
-                path: component.path,
-                name: component.name
-            })),
             tokenSets: penpot.library.local.tokens.sets.map(set => ({name: set.name, tokens: set.tokens.map(token => ({name: token.name, type: token.type, value: token.value}))}))
         };
     `,

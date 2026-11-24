@@ -1,11 +1,33 @@
 @import "./tech-document.css";
 
-@plugin "@fumadocs/tailwind/typography";
-@source inline("prose");
+.docs-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
 
-/* 초광폭에서 실제 sidebar만 viewport 왼쪽에 고정함 */
-@media (min-width: 97rem) {
-  #nd-sidebar[data-collapsed="false"] {
-    width: var(--fd-sidebar-width);
+@media (width >= 48rem) {
+  .docs-layout {
+    grid-template-columns: 268px minmax(0, 1fr);
   }
+
+  #nd-sidebar {
+    grid-row: 1 / span 2;
+  }
+}
+
+@media (width >= 80rem) {
+  .docs-layout {
+    grid-template-columns: 268px minmax(0, 1fr) 15rem;
+  }
+}
+
+@media (width >= 97rem) {
+  .docs-layout {
+    grid-template-columns: 268px minmax(0, 1fr) 268px;
+  }
+}
+
+[data-docs-prose] a:not([class]) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }

@@ -1,13 +1,15 @@
 "use client";
 
-import { Button } from "@jongminchung/ui/components/button";
-import { cn } from "@jongminchung/ui/lib/utils";
+import IconButton from "@mui/material/IconButton";
 import {
-  SearchProvider as FumadocsSearchProvider,
-  useSearchContext,
-  type SharedProps,
-} from "fumadocs-ui/contexts/search";
-import { lazy, Suspense, type ReactNode } from "react";
+  createContext,
+  lazy,
+  Suspense,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
 import { useTranslations } from "use-intl";
 import { Icon } from "#components/Icon";
 import type { Locale } from "#lib/content-model";
@@ -18,18 +20,14 @@ const SearchDialog = lazy(() =>
     default: SearchDialog,
   })),
 );
+const OpenSearchContext = createContext(() => {});
 
-function findVisibleTrigger(): HTMLButtonElement | null {
-  return (
-    Array.from(
-      document.querySelectorAll<HTMLButtonElement>(
-        "[data-docs-search-trigger]",
-      ),
-    ).find((trigger) => trigger.getClientRects().length > 0) ?? null
-  );
+function findVisibleTrigger() {
+  return Array.from(
+    document.querySelectorAll<HTMLButtonElement>("[data-docs-search-trigger]"),
+  ).find((trigger) => trigger.getClientRects().length > 0);
 }
 
-/** `SearchProvider` UI 컴포넌트를 렌더링함 */
 export function SearchProvider({
   locale,
   children,
@@ -37,79 +35,58 @@ export function SearchProvider({
   readonly locale: Locale;
   readonly children: ReactNode;
 }) {
+  const [open, setOpen] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const handleShortcut = (event: KeyboardEvent) => {
+      if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== "k")
+        return;
+      if (
+        event.defaultPrevented ||
+        document.querySelector('[aria-modal="true"]')
+      )
+        return;
+      event.preventDefault();
+      findVisibleTrigger()?.focus();
+      setOpen(true);
+    };
+    window.addEventListener("keydown", handleShortcut);
+    return () => window.removeEventListener("keydown", handleShortcut);
+  }, []);
+
   return (
-    <FumadocsSearchProvider
-      preload={false}
-      SearchDialog={FumadocsSearchDialog}
-      options={{ locale }}
-    >
+    <OpenSearchContext value={() => setOpen(true)}>
       {children}
-    </FumadocsSearchProvider>
-  );
-}
-
-function FumadocsSearchDialog({
-  locale,
-  onOpenChange,
-  open,
-}: SharedProps & { readonly locale: Locale }) {
-  if (!open) return null;
-  return (
-    <Suspense fallback={null}>
-      <SearchDialog
-        locale={locale}
-        open={open}
-        onOpenChange={onOpenChange}
-        finalFocus={findVisibleTrigger}
-      />
-    </Suspense>
-  );
-}
-
-/** `SearchTrigger` UI 컴포넌트를 렌더링함 */
-export function SearchTrigger({
-  compact = false,
-  showShortcut = true,
-}: {
-  readonly compact?: boolean;
-  readonly showShortcut?: boolean;
-}) {
-  const search = useSearchContext();
-  const t = useTranslations("tech.search");
-  const label = t("triggerLabel");
-  const hydrated = useHydrated();
-  return (
-    <Button
-      aria-label={label}
-      className={cn(
-        compact
-          ? "min-h-11 min-w-11 px-[7px]"
-          : "h-8 w-full justify-between px-3 text-xs",
+      {open !== null && (
+        <Suspense fallback={null}>
+          <SearchDialog
+            key={locale}
+            locale={locale}
+            open={open}
+            onOpenChange={setOpen}
+          />
+        </Suspense>
       )}
+    </OpenSearchContext>
+  );
+}
+
+export function SearchTrigger() {
+  const openSearch = useContext(OpenSearchContext);
+  const t = useTranslations("tech.search");
+  const hydrated = useHydrated();
+
+  return (
+    <IconButton
+      aria-label={t("triggerLabel")}
+      aria-haspopup="dialog"
+      aria-keyshortcuts="Control+K Meta+K"
+      className="size-11"
       data-docs-search-trigger="true"
       disabled={!hydrated}
-      onClick={() => {
-        search.setOpenSearch(true);
-      }}
-      size={compact ? "icon" : "default"}
-      variant="ghost"
+      onClick={openSearch}
     >
-      <span className="inline-flex items-center gap-[7px]">
-        <Icon icon="search" />
-        {compact ? null : <span>{t("shortLabel")}</span>}
-      </span>
-      {showShortcut && !compact ? (
-        <span aria-hidden="true" className="inline-flex gap-0.5">
-          {search.hotKey.map((hotKey, index) => (
-            <kbd
-              className="rounded-xs border border-border px-1.5 py-0.5 text-[10px] text-foreground"
-              key={index}
-            >
-              {hotKey.display}
-            </kbd>
-          ))}
-        </span>
-      ) : null}
-    </Button>
+      <Icon icon="search" />
+    </IconButton>
   );
 }

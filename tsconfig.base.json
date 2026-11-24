@@ -43,9 +43,7 @@
     // paths는 런타임 import를 바꾸지 않으므로 package exports·Next 설정과 함께 유지함.
     "paths": {
       // Workspace에서는 UI 공개 subpath를 source로 해석해 consumer와 같은 graph를 검사함
-      "@jongminchung/ui/components/*": ["./packages/ui/src/components/*.tsx"],
       "@jongminchung/ui/globals.css": ["./packages/ui/src/styles/globals.css"],
-      "@jongminchung/ui/hooks/*": ["./packages/ui/src/hooks/*.ts"],
       "@jongminchung/ui/root.css": ["./packages/ui/src/styles/root.css"],
       "@jongminchung/ui/lib/*": ["./packages/ui/src/lib/*.ts"],
       "@jongminchung/ui/theme.css": ["./packages/ui/src/styles/theme.css"],

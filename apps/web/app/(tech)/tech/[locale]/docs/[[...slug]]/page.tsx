@@ -1,10 +1,6 @@
-import { Badge } from "@jongminchung/ui/components/badge";
-import {
-  DocsBody,
-  DocsDescription,
-  DocsPage,
-  DocsTitle,
-} from "fumadocs-ui/layouts/docs/page";
+import Button from "@mui/material/Button";
+import Chip from "@mui/material/Chip";
+import { findNeighbour } from "fumadocs-core/page-tree";
 import { StructuredData } from "#components/StructuredData";
 import {
   displayTitleFor,
@@ -13,6 +9,7 @@ import {
   type Locale,
 } from "#lib/content-model";
 import { docsSource } from "#lib/fumadocs-source";
+import { documentOutlineLabelsFor } from "#lib/i18n-messages";
 import { docsProseClassName } from "#lib/mdx-styles";
 import { createDocsArticleStructuredData } from "#lib/structured-data";
 import { getTechMessages } from "#lib/tech/copy";
@@ -30,6 +27,7 @@ import { notFound, permanentRedirect } from "#start/navigation.server";
 import type { PageProps } from "#start/page-props";
 import { DocsLandingPage } from "#tech-components/DocsPortal";
 import { DocsShell } from "#tech-components/DocsShell";
+import { DocumentOutline } from "#tech-components/DocumentOutline";
 import {
   Arc42CoverageMap,
   C4ArchitectureMap,
@@ -37,12 +35,8 @@ import {
   PlatformConvergenceFlow,
   TelemetryStorageLifecycle,
 } from "#tech-components/PlatformArchitectureVisuals";
-import { TechDocsMobileHeader } from "#tech-components/TechDocsMobileHeader";
 import { TechDocsMobileToc } from "#tech-components/TechDocsMobileToc";
-import {
-  TechDocsLayout,
-  TechFumadocsProvider,
-} from "#tech-components/TechFumadocsProvider";
+import { TechDocsSidebar } from "#tech-components/TechDocsSidebar";
 
 const kindLabel: Readonly<Record<DocumentKind, string>> = {
   tutorial: "Tutorial",
@@ -65,7 +59,6 @@ function editHref(locale: Locale, slugs: readonly string[]): string {
   return `https://github.com/jongminchung/jongminchung/edit/main/apps/web/content/tech/docs/${locale}/${path}.mdx`;
 }
 
-/** Docs page tree의 모든 canonical 경로를 정적으로 생성함 */
 /** Docs canonical·hreflang·TechArticle 메타데이터를 생성함 */
 export async function generateMetadata({
   params,
@@ -89,7 +82,7 @@ export async function generateMetadata({
   });
 }
 
-/** Fumadocs DocsPage·TOC·page tree 이전/다음 탐색으로 문서를 렌더링함 */
+/** Docs TOC·page tree 이전/다음 탐색으로 문서를 렌더링함 */
 export default async function TechDocsPage({
   params,
 }: PageProps<"/tech/[locale]/docs/[[...slug]]">) {
@@ -120,6 +113,9 @@ export default async function TechDocsPage({
     metadata.area,
     model.publicUrls,
   );
+  const { previous, next } = findNeighbour(tree, metadata.href);
+  const outlineLabels = documentOutlineLabelsFor(locale);
+  const pagerLabels = getTechMessages(locale).article;
   return (
     <DocsShell
       active="docs"
@@ -127,22 +123,23 @@ export default async function TechDocsPage({
       docsCategory={metadata.area}
       locale={locale}
     >
-      <TechFumadocsProvider>
-        <TechDocsLayout
-          nav={{ enabled: false }}
-          searchToggle={{ enabled: false }}
-          sidebar={{ defaultOpenLevel: 1 }}
-          tabs={false}
-          themeSwitch={{ enabled: false }}
-          tree={tree}
+      <nav aria-label="Skip links">
+        <a
+          href="#nd-page"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:border focus:bg-background focus:px-4 focus:py-2"
         >
-          <StructuredData value={createDocsArticleStructuredData(metadata)} />
-          <TechDocsMobileHeader locale={locale} />
-          <TechDocsMobileToc locale={locale} toc={document.toc} />
-          <DocsPage
+          Skip to content
+        </a>
+      </nav>
+      <div id="nd-docs-layout" className="docs-layout">
+        <StructuredData value={createDocsArticleStructuredData(metadata)} />
+        <TechDocsSidebar locale={locale} tree={tree} current={metadata.href} />
+        <TechDocsMobileToc locale={locale} toc={document.toc} />
+        <main className="mx-auto w-full max-w-4xl min-w-0 md:col-start-2">
+          <article
+            id="nd-page"
+            tabIndex={-1}
             className="px-5 pt-10 pb-20 md:px-8"
-            tableOfContentPopover={{ enabled: false }}
-            toc={[...document.toc]}
           >
             <nav
               aria-label={text.breadcrumb}
@@ -157,15 +154,15 @@ export default async function TechDocsPage({
               <span>{documentKindLabel(locale, metadata.documentKind)}</span>
             </nav>
             <div className="mb-5 flex flex-wrap gap-2">
-              <Badge variant="secondary">
-                {kindLabel[metadata.documentKind]}
-              </Badge>
-              <Badge variant="outline">{category.title}</Badge>
+              <Chip size="small" label={kindLabel[metadata.documentKind]} />
+              <Chip size="small" variant="outlined" label={category.title} />
             </div>
-            <DocsTitle className="tracking-[-.04em] text-balance">
+            <h1 className="text-3xl font-semibold tracking-[-.04em] text-balance md:text-4xl">
               {displayTitleFor(metadata)}
-            </DocsTitle>
-            <DocsDescription>{metadata.description}</DocsDescription>
+            </h1>
+            <p className="mt-3 text-lg text-muted-foreground">
+              {metadata.description}
+            </p>
             <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-b pb-7 text-sm text-muted-foreground">
               <span>
                 {text.updated}{" "}
@@ -182,16 +179,59 @@ export default async function TechDocsPage({
               </a>
               <Link href={editHref(locale, metadata.slugs)}>{text.edit}</Link>
             </div>
-            <DocsBody
+            <div
               className={docsProseClassName(locale)}
               data-docs-prose="true"
               lang={locale}
             >
               <Content components={docsPageMdxComponents} />
-            </DocsBody>
-          </DocsPage>
-        </TechDocsLayout>
-      </TechFumadocsProvider>
+            </div>
+            {(previous || next) && (
+              <nav
+                aria-label={pagerLabels.pagination}
+                className="mt-14 grid grid-cols-2 gap-3 border-t pt-6"
+              >
+                {(
+                  [
+                    [previous, pagerLabels.previous],
+                    [next, pagerLabels.next],
+                  ] as const
+                ).map(([item, label], index) =>
+                  item ? (
+                    <Button
+                      key={index}
+                      component={Link}
+                      href={item.url}
+                      variant="outlined"
+                      className="grid min-h-16 justify-start gap-1 px-4 text-start"
+                    >
+                      <small className="text-muted-foreground">{label}</small>
+                      {item.name}
+                    </Button>
+                  ) : (
+                    <span key={index} />
+                  ),
+                )}
+              </nav>
+            )}
+          </article>
+        </main>
+        {document.toc.length > 0 && (
+          <aside
+            id="nd-toc"
+            className="sticky top-16 col-start-3 hidden max-h-[calc(100dvh-4rem)] self-start overflow-y-auto px-4 py-7 xl:block"
+          >
+            <p className="px-3 text-sm font-semibold">
+              {outlineLabels.onThisPage}
+            </p>
+            <DocumentOutline
+              items={document.toc}
+              labels={outlineLabels}
+              maxDepth={6}
+            />
+          </aside>
+        )}
+      </div>
     </DocsShell>
   );
 }
