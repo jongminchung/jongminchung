@@ -1,12 +1,62 @@
-/* MUI 스타일을 Tailwind utilities보다 먼저 적용함.
- * https://mui.com/material-ui/integrations/tailwindcss/tailwindcss-v4/#overview
- */
-@layer theme, base, mui, components, utilities;
 @import "tailwindcss" source(none);
+@import "tw-animate-css";
 @import "./theme.css";
 @import "./tokens.css";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@custom-variant data-open {
+  &:where([data-state="open"]),
+  &:where([data-open]:not([data-open="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-closed {
+  &:where([data-state="closed"]),
+  &:where([data-closed]:not([data-closed="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-checked {
+  &:where([data-state="checked"]),
+  &:where([data-checked]:not([data-checked="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-selected {
+  &:where([data-selected="true"]) {
+    @slot;
+  }
+}
+
+@custom-variant data-disabled {
+  &:where([data-disabled="true"]),
+  &:where([data-disabled]:not([data-disabled="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-active {
+  &:where([data-state="active"]),
+  &:where([data-active]:not([data-active="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-horizontal {
+  &:where([data-orientation="horizontal"]) {
+    @slot;
+  }
+}
+
+@custom-variant data-vertical {
+  &:where([data-orientation="vertical"]) {
+    @slot;
+  }
+}
 
 @utility no-scrollbar {
   -ms-overflow-style: none;
@@ -16,6 +66,9 @@
     display: none;
   }
 }
+
+@source "../**/*.{ts,tsx}";
+@source not "../**/*.{test,spec}.{ts,tsx}";
 
 @layer base {
   html {

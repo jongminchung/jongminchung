@@ -1,5 +1,13 @@
-import Chip from "@mui/material/Chip";
-import { Icon } from "#components/Icon";
+import { Badge } from "@jongminchung/ui/components/badge";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@jongminchung/ui/components/card";
+import { ChevronRight } from "lucide-react";
 import { type ContentManifestEntry, type Locale } from "#lib/content-model";
 import { getTechMessages } from "#lib/tech/copy";
 import {
@@ -25,28 +33,34 @@ function CategoryCard({
   const text = getTechMessages(locale).docs;
   return (
     <Link
-      className="group flex min-h-[228px] flex-col rounded-lg border bg-card p-6 no-underline transition-[border-color,background-color] hover:border-input hover:bg-muted/35"
+      className="group block rounded-lg no-underline"
       href={createDocsHref(locale, categoryId)}
     >
-      <span className="flex items-center justify-between gap-4">
-        <Chip size="small" label={category.label} />
-        <span className="font-mono text-[11px] text-muted-foreground">
-          {categoryDocuments.length} {text.documents}
-        </span>
-      </span>
-      <span className="mt-9 block text-[24px] leading-tight font-semibold tracking-[-.025em] text-foreground">
-        {category.title}
-      </span>
-      <span className="mt-3 block text-sm leading-6 text-muted-foreground">
-        {category.description}
-      </span>
-      <span className="mt-auto flex items-center gap-1 pt-7 text-sm font-medium text-foreground">
-        {text.explore}
-        <Icon
-          className="size-4 transition-transform group-hover:translate-x-0.5"
-          icon="chevronRight"
-        />
-      </span>
+      <Card className="h-full min-h-[228px] gap-0 border p-6 ring-0 transition-[border-color,background-color] group-hover:border-input group-hover:bg-muted/35 has-data-[slot=card-footer]:pb-6">
+        <CardHeader className="gap-0 p-0">
+          <div className="flex min-h-6 items-center justify-between gap-4">
+            <Badge variant="secondary">{category.label}</Badge>
+            <span className="font-mono text-caption text-muted-foreground">
+              {categoryDocuments.length} {text.documents}
+            </span>
+          </div>
+          <CardTitle className="mt-9 text-[24px] leading-tight font-semibold tracking-[-.025em]">
+            {category.title}
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="p-0 pt-3">
+          <CardDescription className="leading-6">
+            {category.description}
+          </CardDescription>
+        </CardContent>
+        <CardFooter className="mt-auto gap-1 border-0 bg-transparent p-0 pt-7">
+          {text.explore}
+          <ChevronRight
+            aria-hidden="true"
+            className="size-4 transition-transform group-hover:translate-x-0.5"
+          />
+        </CardFooter>
+      </Card>
     </Link>
   );
 }

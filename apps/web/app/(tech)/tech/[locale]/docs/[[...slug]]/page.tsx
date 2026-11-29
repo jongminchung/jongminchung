@@ -1,5 +1,6 @@
-import Button from "@mui/material/Button";
-import Chip from "@mui/material/Chip";
+import { Badge } from "@jongminchung/ui/components/badge";
+import { buttonVariants } from "@jongminchung/ui/components/button";
+import { cn } from "@jongminchung/ui/lib/utils";
 import { findNeighbour } from "fumadocs-core/page-tree";
 import { StructuredData } from "#components/StructuredData";
 import {
@@ -153,9 +154,11 @@ export default async function TechDocsPage({
               <span aria-hidden="true">/</span>
               <span>{documentKindLabel(locale, metadata.documentKind)}</span>
             </nav>
-            <div className="mb-5 flex flex-wrap gap-2">
-              <Chip size="small" label={kindLabel[metadata.documentKind]} />
-              <Chip size="small" variant="outlined" label={category.title} />
+            <div className="mb-5 flex min-h-6 flex-wrap items-center gap-2">
+              <Badge variant="secondary">
+                {kindLabel[metadata.documentKind]}
+              </Badge>
+              <Badge variant="outline">{category.title}</Badge>
             </div>
             <h1 className="text-3xl font-semibold tracking-[-.04em] text-balance md:text-4xl">
               {displayTitleFor(metadata)}
@@ -198,16 +201,17 @@ export default async function TechDocsPage({
                   ] as const
                 ).map(([item, label], index) =>
                   item ? (
-                    <Button
+                    <Link
                       key={index}
-                      component={Link}
                       href={item.url}
-                      variant="outlined"
-                      className="grid min-h-16 justify-start gap-1 px-4 text-start"
+                      className={cn(
+                        buttonVariants({ variant: "outline" }),
+                        "grid h-auto min-h-16 min-w-0 grid-cols-[minmax(0,1fr)] justify-start gap-1 px-4 py-2 text-start wrap-anywhere whitespace-normal",
+                      )}
                     >
                       <small className="text-muted-foreground">{label}</small>
                       {item.name}
-                    </Button>
+                    </Link>
                   ) : (
                     <span key={index} />
                   ),

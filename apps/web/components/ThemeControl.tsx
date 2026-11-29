@@ -1,6 +1,6 @@
 "use client";
 
-import IconButton from "@mui/material/IconButton";
+import { Button } from "@jongminchung/ui/components/button";
 import type { ThemeMode } from "#lib/theme";
 import { DarkThemeIcon, LightThemeIcon, SystemThemeIcon } from "./ThemeIcons";
 import { useTheme } from "./ThemeProvider";
@@ -27,14 +27,15 @@ export function ThemeControl({
   const ModeIcon = modeIcon[mode];
   const label = labelTemplate.replace("{mode}", mode);
   return (
-    <IconButton
+    <Button
       aria-label={label}
-      title={label}
-      className="size-11 gap-2 p-0 text-sm"
+      className="size-11"
       onClick={() => setMode(nextMode[mode])}
       type="button"
+      variant="ghost"
+      size="icon"
     >
-      <ModeIcon aria-hidden="true" className="size-4" />
-    </IconButton>
+      <ModeIcon aria-hidden="true" />
+    </Button>
   );
 }

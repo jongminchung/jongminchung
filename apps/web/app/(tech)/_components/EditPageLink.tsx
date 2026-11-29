@@ -1,5 +1,24 @@
-import EditOutlined from "@mui/icons-material/EditOutlined";
-import IconButton from "@mui/material/IconButton";
+import { buttonVariants } from "@jongminchung/ui/components/button";
+import { cn } from "@jongminchung/ui/lib/utils";
+import type { SVGProps } from "react";
+
+function EditIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.7"
+      viewBox="0 0 24 24"
+      {...props}
+    >
+      <path d="M4 20h4l11-11-4-4L4 16v4Z" />
+      <path d="m13.5 6.5 4 4" />
+    </svg>
+  );
+}
 
 /** `EditPageLink` UI 컴포넌트를 렌더링함 */
 export function EditPageLink({
@@ -10,15 +29,18 @@ export function EditPageLink({
   readonly href: string;
 }) {
   return (
-    <IconButton
+    <a
       aria-label={label}
-      className="-my-2 size-11"
+      className={cn(
+        buttonVariants({ variant: "ghost", size: "icon" }),
+        "-my-2 size-11",
+      )}
       href={href}
       rel="noreferrer"
       target="_blank"
       title={label}
     >
-      <EditOutlined className="size-4" />
-    </IconButton>
+      <EditIcon className="size-4" />
+    </a>
   );
 }

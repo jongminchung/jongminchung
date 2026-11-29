@@ -1,6 +1,15 @@
-import { defineConfig } from "vite-plus";
+import {
+  defaultClientConditions,
+  defaultServerConditions,
+  defineConfig,
+} from "vite-plus";
 
 export default defineConfig({
+  resolve: { conditions: ["source", ...defaultClientConditions] },
+  ssr: {
+    noExternal: ["@jongminchung/ui"],
+    resolve: { conditions: ["source", ...defaultServerConditions] },
+  },
   test: {
     include: ["src/**/*.test.{ts,tsx}"],
     coverage: {

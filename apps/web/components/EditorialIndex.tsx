@@ -1,5 +1,10 @@
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+} from "@jongminchung/ui/components/empty";
 import { cn } from "@jongminchung/ui/lib/utils";
-import ChevronDownIcon from "@mui/icons-material/ExpandMore";
+import { ChevronDownIcon } from "lucide-react";
 import type { ComponentType } from "react";
 import {
   filterEditorialItems,
@@ -239,9 +244,11 @@ export function EditorialIndex({
           </div>
         </div>
         {selected.length === 0 ? (
-          <p className="border bg-card p-8 text-muted-foreground">
-            {copy.empty}
-          </p>
+          <Empty>
+            <EmptyHeader>
+              <EmptyDescription>{copy.empty}</EmptyDescription>
+            </EmptyHeader>
+          </Empty>
         ) : pagination === "infinite" ? (
           <Results
             className={resultClassName}

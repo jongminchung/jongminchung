@@ -1,3 +1,5 @@
+import { Checkbox } from "@jongminchung/ui/components/checkbox";
+import { Label } from "@jongminchung/ui/components/label";
 import { cn } from "@jongminchung/ui/lib/utils";
 import type { CSSProperties, ReactNode } from "react";
 
@@ -64,9 +66,9 @@ const architectureMotionStyles = `
     transform: translate(-50%, -50%) scale(1);
   }
 }
-[data-architecture-figure]:has([data-architecture-motion]:checked) [data-architecture-context]::after,
-[data-architecture-figure]:has([data-architecture-motion]:checked) [data-architecture-node]::before,
-[data-architecture-figure]:has([data-architecture-motion]:checked) [data-architecture-timeline-item]::before {
+[data-architecture-figure]:has([data-architecture-motion][data-checked]) [data-architecture-context]::after,
+[data-architecture-figure]:has([data-architecture-motion][data-checked]) [data-architecture-node]::before,
+[data-architecture-figure]:has([data-architecture-motion][data-checked]) [data-architecture-timeline-item]::before {
   animation-play-state: paused;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -399,18 +401,17 @@ function ArchitectureFigure({
       <style>{architectureMotionStyles}</style>
       <div className={figureHeaderClassName}>
         <p className={eyebrowClassName}>{eyebrow}</p>
-        <label
+        <Label
           className="inline-flex min-h-8 cursor-pointer items-center gap-[.45rem] rounded-sm border px-[.65rem] text-xs text-muted-foreground select-none hover:text-foreground"
           htmlFor={controlId}
         >
-          <input
-            className="accent-[var(--architecture-accent)]"
+          <Checkbox
+            aria-label={copy[locale].pause}
             data-architecture-motion="true"
             id={controlId}
-            type="checkbox"
           />
           {copy[locale].pause}
-        </label>
+        </Label>
       </div>
       <div className={canvasClassName}>{children}</div>
       <figcaption className={legendClassName}>{legend}</figcaption>

@@ -29,6 +29,19 @@
   --border: #dfdfdf;
   --input: #b9b9b9;
   --ring: #767676;
+  --control: transparent;
+  --control-disabled: color-mix(in oklab, var(--input) 50%, transparent);
+  --control-outline: var(--background);
+  --control-hover: var(--muted);
+  --control-outline-border: var(--border);
+  --destructive-surface: color-mix(
+    in oklab,
+    var(--destructive) 10%,
+    transparent
+  );
+  --destructive-hover: color-mix(in oklab, var(--destructive) 20%, transparent);
+  --invalid-border: var(--destructive);
+  --invalid-ring: var(--destructive-hover);
   --chart-1: var(--primary);
   --chart-2: oklch(0.5534 0.1096 154.63);
   --chart-3: oklch(0.5722 0.1222 70.05);
@@ -83,6 +96,19 @@
   --border: #303030;
   --input: #4f4f4f;
   --ring: #9f9f9f;
+  --control: color-mix(in oklab, var(--input) 30%, transparent);
+  --control-disabled: color-mix(in oklab, var(--input) 80%, transparent);
+  --control-outline: var(--control);
+  --control-hover: color-mix(in oklab, var(--input) 50%, transparent);
+  --control-outline-border: var(--input);
+  --destructive-surface: color-mix(
+    in oklab,
+    var(--destructive) 20%,
+    transparent
+  );
+  --destructive-hover: color-mix(in oklab, var(--destructive) 30%, transparent);
+  --invalid-border: color-mix(in oklab, var(--destructive) 50%, transparent);
+  --invalid-ring: color-mix(in oklab, var(--destructive) 40%, transparent);
   --chart-1: var(--primary);
   --chart-2: oklch(0.6999 0.0955 153.87);
   --chart-3: oklch(0.7185 0.1313 73.48);

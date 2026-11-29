@@ -163,7 +163,7 @@ pnpm install
 
 ## 게시와 릴리스
 
-앱 컴포넌트는 MUI를 사용하고 공용 테마와 토큰은 [디자인 시스템](../DESIGN_SYSTEM.md)에서 관리한다.
+앱은 `@jongminchung/ui/components/*`를 조합하고 공용 variant와 토큰은 [디자인 시스템](../DESIGN_SYSTEM.md)에서 관리한다.
 
 공개 패키지는 제출 전에 pack 결과를 확인한다.
 

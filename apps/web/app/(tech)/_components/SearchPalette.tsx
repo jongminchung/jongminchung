@@ -1,6 +1,7 @@
 "use client";
 
-import IconButton from "@mui/material/IconButton";
+import { Button } from "@jongminchung/ui/components/button";
+import { Search } from "lucide-react";
 import {
   createContext,
   lazy,
@@ -11,13 +12,12 @@ import {
   type ReactNode,
 } from "react";
 import { useTranslations } from "use-intl";
-import { Icon } from "#components/Icon";
 import type { Locale } from "#lib/content-model";
 import { useHydrated } from "../../../components/useHydrated";
 
 const SearchDialog = lazy(() =>
-  import("./SearchDialog").then(({ SearchDialog }) => ({
-    default: SearchDialog,
+  import("./SearchDialog").then((module) => ({
+    default: module.SearchDialog,
   })),
 );
 const OpenSearchContext = createContext(() => {});
@@ -26,6 +26,10 @@ function findVisibleTrigger() {
   return Array.from(
     document.querySelectorAll<HTMLButtonElement>("[data-docs-search-trigger]"),
   ).find((trigger) => trigger.getClientRects().length > 0);
+}
+
+function restoreSearchFocus() {
+  return findVisibleTrigger() ?? null;
 }
 
 export function SearchProvider({
@@ -64,6 +68,7 @@ export function SearchProvider({
             locale={locale}
             open={open}
             onOpenChange={setOpen}
+            finalFocus={restoreSearchFocus}
           />
         </Suspense>
       )}
@@ -77,7 +82,9 @@ export function SearchTrigger() {
   const hydrated = useHydrated();
 
   return (
-    <IconButton
+    <Button
+      variant="ghost"
+      size="icon"
       aria-label={t("triggerLabel")}
       aria-haspopup="dialog"
       aria-keyshortcuts="Control+K Meta+K"
@@ -86,7 +93,7 @@ export function SearchTrigger() {
       disabled={!hydrated}
       onClick={openSearch}
     >
-      <Icon icon="search" />
-    </IconButton>
+      <Search aria-hidden="true" />
+    </Button>
   );
 }

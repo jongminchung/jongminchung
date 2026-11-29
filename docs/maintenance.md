@@ -43,7 +43,7 @@ git diff -- pnpm-lock.yaml pnpm-workspace.yaml package.json apps packages
 | Lane      | 대표 범위                             | 최소 검증                                                  |
 | --------- | ------------------------------------- | ---------------------------------------------------------- |
 | framework | React, TanStack Start, MDX runtime    | Web build, Web E2E                                         |
-| UI        | Tailwind, MUI, Emotion                | UI test, Web build, 영향받는 interaction test              |
+| UI        | Tailwind CSS, shadcn/ui, Base UI                | UI test, Web build, 영향받는 interaction test              |
 | test      | Vite+ test, Playwright, axe, coverage | reporter·fixture test, 대표 unit·integration·browser suite |
 | tooling   | TypeScript, Oxc, content tooling      | `pnpm run check`, 영향받는 package build                   |
 

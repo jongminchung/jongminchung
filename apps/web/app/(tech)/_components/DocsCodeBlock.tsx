@@ -1,9 +1,8 @@
 "use client";
 
+import { Button } from "@jongminchung/ui/components/button";
 import { cn } from "@jongminchung/ui/lib/utils";
-import Check from "@mui/icons-material/Check";
-import ContentCopy from "@mui/icons-material/ContentCopy";
-import IconButton from "@mui/material/IconButton";
+import { Check, Copy } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ComponentProps } from "react";
 
 type CodeBlockProps = ComponentProps<"figure"> & {
@@ -55,15 +54,17 @@ export function DocsCodeBlock({
 
   const copyButton =
     allowCopy === false || allowCopy === "false" ? null : (
-      <IconButton
+      <Button
+        variant="ghost"
+        size="icon"
         className="size-8 text-muted-foreground"
         onClick={() => void copy()}
         aria-live="polite"
       >
         {copyState === "copied" ? (
-          <Check className="size-4" />
+          <Check aria-hidden="true" />
         ) : (
-          <ContentCopy className="size-4" />
+          <Copy aria-hidden="true" />
         )}
         <span className="sr-only">
           {copyState === "copied"
@@ -72,7 +73,7 @@ export function DocsCodeBlock({
               ? "Could not copy text"
               : "Copy Text"}
         </span>
-      </IconButton>
+      </Button>
     );
 
   return (

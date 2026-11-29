@@ -106,8 +106,8 @@
 - **공용 primitive의 shadcn 실행 위치는 `packages/ui`로 고정함**
 
   ```sh
-  pnpm exec shadcn add <component> --dry-run -c packages/ui
-  pnpm exec shadcn add <component> -c packages/ui
+  pnpm dlx shadcn@latest add <component> --dry-run -c packages/ui
+  pnpm dlx shadcn@latest add <component> -c packages/ui
   ```
 
   - `packages/ui/components.json`을 공용 primitive 생성·갱신의 canonical 설정으로 사용함
@@ -120,7 +120,7 @@
 - **기존 component는 overwrite가 아니라 diff 병합으로 갱신함**
 
   ```sh
-  pnpm exec shadcn add <component> --diff -c packages/ui
+  pnpm dlx shadcn@latest add <component> --diff -c packages/ui
   ```
 
   - upstream의 접근성·동작·style 변경을 구분함

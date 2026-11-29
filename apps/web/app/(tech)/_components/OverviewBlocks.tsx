@@ -1,6 +1,14 @@
-import Button from "@mui/material/Button";
-import Card from "@mui/material/Card";
-import { Icon } from "#components/Icon";
+import { buttonVariants } from "@jongminchung/ui/components/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@jongminchung/ui/components/card";
+import { cn } from "@jongminchung/ui/lib/utils";
+import { ChevronRight } from "lucide-react";
 import type { Locale } from "#lib/content-model";
 import Link from "#navigation";
 
@@ -140,22 +148,24 @@ export function OverviewHero({ locale }: { readonly locale: Locale }) {
           {text.lead}
         </p>
         <div className="mt-8 flex flex-wrap gap-2.5">
-          <Button
-            component={Link}
-            variant="contained"
-            className="h-11 px-5"
+          <Link
+            className={cn(
+              buttonVariants({ variant: "default", size: "lg" }),
+              "h-11 px-5",
+            )}
             href={`/${locale}/series/domain-driven-design`}
           >
             {text.start}
-          </Button>
-          <Button
-            component={Link}
-            variant="outlined"
-            className="h-11 px-5"
+          </Link>
+          <Link
+            className={cn(
+              buttonVariants({ variant: "outline", size: "lg" }),
+              "h-11 px-5",
+            )}
             href={`/${locale}/series/frontend-maintainability`}
           >
             {text.deepDive}
-          </Button>
+          </Link>
         </div>
       </div>
     </header>
@@ -167,16 +177,20 @@ export function QuickStart({ locale }: { readonly locale: Locale }) {
   return (
     <div className="grid grid-cols-3 gap-5 max-[760px]:grid-cols-1">
       {copy[locale].steps.map(([number, title, description]) => (
-        <Card key={number} className="rounded-lg border border-border p-6">
-          <span className="grid size-7 place-items-center rounded-full border border-input font-mono text-xs text-primary">
-            {number}
-          </span>
-          <h3 className="mt-[18px] mb-2 font-sans text-xl leading-[1.25] font-medium text-primary">
-            {title}
-          </h3>
-          <p className="m-0 text-[14px] leading-[1.4rem] text-muted-foreground">
-            {description}
-          </p>
+        <Card key={number} className="gap-0 border p-6 ring-0">
+          <CardHeader className="gap-0 p-0">
+            <span className="grid size-7 place-items-center rounded-full border border-input font-mono text-xs text-primary">
+              {number}
+            </span>
+            <CardTitle>
+              <h3 className="mt-[18px] mb-2 font-sans text-xl leading-[1.25] font-medium text-primary">
+                {title}
+              </h3>
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="p-0">
+            <CardDescription>{description}</CardDescription>
+          </CardContent>
         </Card>
       ))}
     </div>
@@ -191,27 +205,34 @@ export function OverviewCards({ locale }: { readonly locale: Locale }) {
       {text.cards.map(([category, title, description, href]) => (
         <Card
           key={category}
-          className="flex min-h-[208px] flex-col rounded-lg border border-border p-6"
+          className="min-h-[208px] gap-0 border p-6 ring-0 has-data-[slot=card-footer]:pb-6"
         >
-          <p className="m-0 font-mono text-[11px] font-medium tracking-[0.08em] text-muted-foreground uppercase">
-            {category}
-          </p>
-          <h3 className="mt-4 mb-2 font-sans text-xl leading-[1.25] font-medium text-primary">
-            {title}
-          </h3>
-          <p className="m-0 text-[14px] leading-[1.4rem] text-muted-foreground">
-            {description}
-          </p>
-          <Button
-            aria-label={`${text.open}: ${title}`}
-            component={Link}
-            variant="text"
-            className="mt-auto h-8 self-start px-3 text-xs"
-            href={href}
-          >
-            {text.open}
-            <Icon icon="chevronRight" className="size-3.5" />
-          </Button>
+          <CardHeader className="gap-0 p-0">
+            <p className="m-0 font-mono text-[11px] font-medium tracking-[0.08em] text-muted-foreground uppercase">
+              {category}
+            </p>
+            <CardTitle>
+              <h3 className="mt-4 mb-2 font-sans text-xl leading-[1.25] font-medium text-primary">
+                {title}
+              </h3>
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="p-0">
+            <CardDescription>{description}</CardDescription>
+          </CardContent>
+          <CardFooter className="mt-auto border-0 bg-transparent p-0">
+            <Link
+              aria-label={`${text.open}: ${title}`}
+              className={cn(
+                buttonVariants({ variant: "ghost", size: "sm" }),
+                "mt-auto h-8 self-start px-3 text-xs",
+              )}
+              href={href}
+            >
+              {text.open}
+              <ChevronRight aria-hidden="true" className="size-3.5" />
+            </Link>
+          </CardFooter>
         </Card>
       ))}
     </div>
@@ -231,15 +252,17 @@ export function OverviewCta({ locale }: { readonly locale: Locale }) {
           {text.ctaBody}
         </p>
       </div>
-      <Button
-        variant="contained"
-        className="h-11 px-5"
+      <a
+        className={cn(
+          buttonVariants({ variant: "default", size: "lg" }),
+          "h-11 px-5",
+        )}
         href="https://github.com/jongminchung/jongminchung"
         rel="noreferrer"
         target="_blank"
       >
         {text.edit}
-      </Button>
+      </a>
     </Card>
   );
 }

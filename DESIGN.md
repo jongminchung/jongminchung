@@ -130,9 +130,9 @@
 - **`DESIGN.md`는 AI agent와 개발자가 같은 UI 판단을 재사용하게 하는 설계 입력으로 사용함**
   - `getdesign.md`가 제안하는 색상·타입·간격·컴포넌트와 그 이유를 함께 기록하는 방식을 따름
   - 새로운 page는 이 문서의 token·component·표현형 규칙을 먼저 참조하고, 개별 화면에서 시각 규칙을 발명하지 않음
-- **`packages/ui`는 공용 MUI theme와 token의 canonical source로 유지함**
+- **`packages/ui`는 공용 shadcn/ui primitive와 디자인 토큰의 원본로 유지함**
   - `@jongminchung/ui/globals.css`는 `theme.css`, `tokens.css`, reset·base rule을 묶어 모든 소비자가 import하는 기본 entrypoint로 제공함
-  - 상호작용 컴포넌트는 Material UI를 사용하고 제품 중립 기본값은 공용 테마에 정의함
+  - 상호작용은 Base UI 기반 shadcn/ui를 사용하고 공통 상태와 기본 스타일은 공용 primitive에 정의함
   - `home`, `tech`, `invest`의 표현 차이는 `apps/web` route composition과 domain alias에서 소유함
   - 기본 theme 변경은 Web 외 소비자에도 영향을 주므로 generic 역할의 의미와 contrast를 먼저 검토하고, OpenAI brand palette를 제품 전체에 강제하지 않음
 - **token과 component 변경은 문서·test·visual evidence를 함께 갱신하는 방식으로 유지보수함**

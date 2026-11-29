@@ -186,12 +186,11 @@ describe("공통 디자인 토큰 계약", () => {
     };
 
     expect(sharedGlobals).toContain('@import "tailwindcss" source(none);');
+    expect(sharedGlobals).toContain('@source "../**/*.{ts,tsx}";');
     expect(sharedGlobals).toContain(
-      "@layer theme, base, mui, components, utilities;",
+      '@source not "../**/*.{test,spec}.{ts,tsx}";',
     );
-    expect(read("apps/web/components/ThemeProvider.tsx")).toContain(
-      "<StyledEngineProvider enableCssLayer>",
-    );
+    expect(sharedGlobals).toContain('data-theme="dark"');
     expect(webTheme).toContain('@source "../components/**/*.{ts,tsx}";');
     expect(webTheme).toContain('@source "../mdx-components.tsx";');
     expect(Object.hasOwn(uiPackage.exports, "./globals.css")).toBe(true);

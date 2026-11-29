@@ -1,4 +1,4 @@
-import ArrowUpRightIcon from "@mui/icons-material/NorthEast";
+import { ArrowUpRightIcon } from "lucide-react";
 import { getLocalizedDocuments } from "#lib/documents";
 import { getHomeContent } from "#lib/home/content";
 import { formatEditorialDate } from "#lib/i18n-date";

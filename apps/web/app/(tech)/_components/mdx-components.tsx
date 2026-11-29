@@ -1,3 +1,4 @@
+import { Table, TableCell, TableHead } from "@jongminchung/ui/components/table";
 import { cn } from "@jongminchung/ui/lib/utils";
 import type { MDXComponents } from "mdx/types";
 import {
@@ -136,37 +137,39 @@ export function SharedMdxTable({
   ...props
 }: ComponentProps<"table">) {
   return (
-    <div
-      className="my-6 w-full max-w-full overflow-x-auto overscroll-x-contain"
-      data-docs-table-scroll="true"
-      tabIndex={0}
-    >
-      <table
-        {...props}
-        className={cn(
-          "w-full min-w-[560px] border-collapse text-sm max-[680px]:text-[13px] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap",
-          className,
-        )}
-      />
-    </div>
+    <Table
+      {...props}
+      containerProps={{
+        className: "my-6 max-w-full overscroll-x-contain",
+        tabIndex: 0,
+        "data-docs-table-scroll": "true",
+      }}
+      className={cn(
+        "min-w-[560px] border-collapse max-[680px]:text-[13px] [&_td:first-child]:whitespace-nowrap",
+        className,
+      )}
+    />
   );
 }
 
 function SharedMdxDataCell({ className, ...props }: ComponentProps<"td">) {
   return (
-    <td
+    <TableCell
       {...props}
-      className={cn("border px-3 py-2.5 text-left text-sm", className)}
+      className={cn(
+        "border px-3 py-2.5 text-left align-baseline whitespace-normal",
+        className,
+      )}
     />
   );
 }
 
 function SharedMdxHeaderCell({ className, ...props }: ComponentProps<"th">) {
   return (
-    <th
+    <TableHead
       {...props}
       className={cn(
-        "border bg-muted px-3 py-2.5 text-left text-sm font-semibold",
+        "h-auto border bg-muted px-3 py-2.5 align-baseline font-semibold",
         className,
       )}
     />

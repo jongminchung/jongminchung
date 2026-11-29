@@ -1,5 +1,5 @@
 import { cn } from "@jongminchung/ui/lib/utils";
-import { Icon } from "#components/Icon";
+import { ChevronRight, ExternalLink } from "lucide-react";
 import {
   createSeriesHref,
   displayTitleFor,
@@ -46,7 +46,7 @@ export function DocumentPageHeader({
             <Link href={`/${locale}`}>{text.articles}</Link>
           </li>
           <li aria-hidden="true">
-            <Icon icon="chevronRight" className="size-3" />
+            <ChevronRight aria-hidden="true" className="size-3" />
           </li>
           {series === undefined ? null : (
             <>
@@ -56,7 +56,7 @@ export function DocumentPageHeader({
                 </Link>
               </li>
               <li aria-hidden="true">
-                <Icon icon="chevronRight" className="size-3" />
+                <ChevronRight aria-hidden="true" className="size-3" />
               </li>
             </>
           )}
@@ -117,7 +117,7 @@ export function DocumentPageHeader({
           rel="noreferrer"
         >
           {text.source}
-          <Icon icon="externalLink" className="size-3" />
+          <ExternalLink aria-hidden="true" className="size-3" />
         </a>
         <EditPageLink label={text.edit} href={editHref(locale, metadata.id)} />
         <ArticleCopyButton

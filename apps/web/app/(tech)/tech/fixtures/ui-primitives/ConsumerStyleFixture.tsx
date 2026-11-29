@@ -1,18 +1,35 @@
 "use client";
 
+import { Button } from "@jongminchung/ui/components/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+} from "@jongminchung/ui/components/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@jongminchung/ui/components/select";
+import {
+  Sheet,
+  SheetContent,
+  SheetTitle,
+  SheetTrigger,
+} from "@jongminchung/ui/components/sheet";
 import { cn } from "@jongminchung/ui/lib/utils";
-import Button from "@mui/material/Button";
-import Dialog from "@mui/material/Dialog";
-import DialogTitle from "@mui/material/DialogTitle";
-import Drawer from "@mui/material/Drawer";
-import MenuItem from "@mui/material/MenuItem";
-import Select from "@mui/material/Select";
-import { useState } from "react";
 
+const branches = [
+  { value: "alpha", label: "Alpha custom" },
+  { value: "beta", label: "Beta custom" },
+];
+
+/** 소비자의 공개 className과 semantic utility 병합을 실제 CSS에서 확인함. */
 export function ConsumerStyleFixture() {
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [drawerOpen, setDrawerOpen] = useState(false);
-
   return (
     <section className="grid gap-3" aria-label="Consumer style contracts">
       <p
@@ -30,47 +47,45 @@ export function ConsumerStyleFixture() {
       >
         Caption
       </p>
-      <Button onClick={() => setDialogOpen(true)}>Open custom dialog</Button>
-      <Dialog
-        open={dialogOpen}
-        onClose={() => setDialogOpen(false)}
-        aria-labelledby="consumer-dialog-title"
-        maxWidth={false}
-        slotProps={{
-          paper: {
-            className: "grid w-full max-w-72 gap-6 rounded-md p-6 sm:max-w-lg",
-          },
-        }}
-      >
-        <DialogTitle id="consumer-dialog-title">Custom dialog</DialogTitle>
+      <Dialog>
+        <DialogTrigger render={<Button />}>Open custom dialog</DialogTrigger>
+        <DialogContent
+          className="max-w-72 gap-6 rounded-md p-6 sm:max-w-lg"
+          closeLabel="Close custom dialog"
+          aria-describedby={undefined}
+        >
+          <DialogTitle>Custom dialog</DialogTitle>
+        </DialogContent>
       </Dialog>
-      <Button onClick={() => setDrawerOpen(true)}>Open custom sheet</Button>
-      <Drawer
-        anchor="right"
-        open={drawerOpen}
-        onClose={() => setDrawerOpen(false)}
-        slotProps={{
-          paper: {
-            "aria-labelledby": "consumer-drawer-title",
-            className: "w-64 gap-6 rounded-lg p-6",
-          },
-        }}
-      >
-        <h2 id="consumer-drawer-title">Custom sheet</h2>
-      </Drawer>
-      <Select
-        defaultValue="alpha"
-        className="h-10 w-64 rounded-md text-caption"
-        inputProps={{ "aria-label": "Custom branch" }}
-        SelectDisplayProps={{
-          className: "flex h-10 items-center rounded-md px-4 py-0 text-caption",
-        }}
-        MenuProps={{
-          slotProps: { paper: { className: "w-64 rounded-md p-2" } },
-        }}
-      >
-        <MenuItem value="alpha">Alpha custom</MenuItem>
-        <MenuItem value="beta">Beta custom</MenuItem>
+      <Sheet>
+        <SheetTrigger render={<Button />}>Open custom sheet</SheetTrigger>
+        <SheetContent
+          className="gap-6 rounded-lg p-6 data-[side=right]:w-64 data-[side=right]:sm:max-w-none"
+          closeLabel="Close custom sheet"
+          aria-describedby={undefined}
+        >
+          <SheetTitle>Custom sheet</SheetTitle>
+        </SheetContent>
+      </Sheet>
+      <Select defaultValue="alpha" items={branches}>
+        <SelectTrigger
+          aria-label="Custom branch"
+          className="w-64 rounded-md px-4 text-caption data-[size=default]:h-10"
+        >
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent
+          className="w-64 rounded-md p-2"
+          alignItemWithTrigger={false}
+        >
+          <SelectGroup>
+            {branches.map(({ value, label }) => (
+              <SelectItem key={value} value={value}>
+                {label}
+              </SelectItem>
+            ))}
+          </SelectGroup>
+        </SelectContent>
       </Select>
     </section>
   );

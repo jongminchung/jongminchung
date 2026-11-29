@@ -5,6 +5,7 @@ test.beforeEach(async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Shared UI interaction fixture" }),
   ).toBeVisible();
+  await expect(page.getByRole("main")).toHaveAttribute("data-hydrated", "true");
 });
 
 test("[성공] Dialog를 닫은 뒤 trigger focus를 복원함", async ({ page }) => {
@@ -175,14 +176,13 @@ test("소비자가 Command와 입력 wrapper를 직접 스타일링할 수 있�
   page,
 }) => {
   const section = page.getByRole("region", { name: "Command consumer styles" });
-  await expect(section.locator(".MuiAutocomplete-root")).toHaveCSS(
+  await expect(section.locator('[data-slot="command"]')).toHaveCSS(
     "border-radius",
     "0px",
   );
-  await expect(section.locator(".MuiInputBase-root")).toHaveCSS(
-    "padding",
-    "0px",
-  );
+  await expect(
+    section.locator('[data-slot="command-input-wrapper"]'),
+  ).toHaveCSS("padding", "0px");
   await expect(
     section.getByRole("combobox", { name: "Custom command" }),
   ).toHaveCSS("font-size", "16px");
@@ -226,7 +226,7 @@ for (const width of [390, 1440]) {
     await expect(trigger).toHaveCSS("font-size", "11px");
     await trigger.focus();
     await trigger.press("ArrowDown");
-    const popup = page.locator(".MuiMenu-paper");
+    const popup = page.locator('[data-slot="select-content"]');
     await expect(popup).toHaveCSS("width", "256px");
     await expect(popup).toHaveCSS("padding", "8px");
     await expect(popup).toHaveCSS("border-radius", "6.4px");

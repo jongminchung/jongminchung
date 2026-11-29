@@ -1,9 +1,16 @@
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+} from "@jongminchung/ui/components/alert";
 import { cn } from "@jongminchung/ui/lib/utils";
-import CircleAlert from "@mui/icons-material/ErrorOutlined";
-import MessageSquareWarning from "@mui/icons-material/FeedbackOutlined";
-import Info from "@mui/icons-material/InfoOutlined";
-import Lightbulb from "@mui/icons-material/LightbulbOutlined";
-import TriangleAlert from "@mui/icons-material/WarningAmber";
+import {
+  CircleAlert,
+  Info,
+  Lightbulb,
+  MessageSquareWarning,
+  TriangleAlert,
+} from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 
 /** 줄바꿈·테마·고대비 모드에서도 읽을 수 있는 의미론적 형광펜 강조. */
@@ -60,7 +67,7 @@ export function MarkdownAlert({
   const appearance = appearances[kind];
   const Icon = appearance.icon;
   return (
-    <aside
+    <Alert
       role="note"
       aria-label={title}
       className={cn(
@@ -68,18 +75,18 @@ export function MarkdownAlert({
         appearance.panel,
       )}
     >
-      <p
+      <AlertTitle
         className={cn(
           "m-0 mb-2 flex items-center gap-2 font-semibold forced-colors:text-[CanvasText]",
           appearance.title,
         )}
       >
-        <Icon aria-hidden="true" className="size-4 shrink-0" />
+        <Icon aria-hidden="true" className="shrink-0" />
         {title}
-      </p>
-      <div className="min-w-0 [&>:first-child]:mt-0 [&>:last-child]:mb-0">
+      </AlertTitle>
+      <AlertDescription className="min-w-0 text-foreground forced-colors:text-[CanvasText] [&>:first-child]:mt-0 [&>:last-child]:mb-0">
         {children}
-      </div>
-    </aside>
+      </AlertDescription>
+    </Alert>
   );
 }

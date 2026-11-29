@@ -1,10 +1,23 @@
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+} from "@jongminchung/ui/components/alert";
+import {
+  Card as CardPrimitive,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@jongminchung/ui/components/card";
 import { cn } from "@jongminchung/ui/lib/utils";
-import CircleCheck from "@mui/icons-material/CheckCircleOutlined";
-import CircleX from "@mui/icons-material/HighlightOff";
-import Info from "@mui/icons-material/InfoOutlined";
-import Lightbulb from "@mui/icons-material/LightbulbOutlined";
-import TriangleAlert from "@mui/icons-material/WarningAmber";
-import CardPrimitive from "@mui/material/Card";
+import {
+  CircleCheck,
+  CircleX,
+  Info,
+  Lightbulb,
+  TriangleAlert,
+} from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import Link from "#navigation";
 
@@ -37,27 +50,20 @@ export function Callout({
     type === "tip" ? "info" : type === "warn" ? "warning" : type;
   const Icon = calloutIcons[normalizedType];
   return (
-    <div
+    <Alert
       aria-label={title}
-      className="my-6 grid grid-cols-[auto_1fr] gap-x-3 rounded-lg border bg-card p-4 text-card-foreground shadow-xs data-[callout-type=error]:border-destructive/35 data-[callout-type=warning]:border-primary/35 max-[480px]:gap-x-2.5 max-[480px]:p-3.5"
+      className="my-6 gap-x-3 p-4 shadow-xs max-[480px]:gap-x-2.5 max-[480px]:p-3.5"
       data-callout-type={normalizedType}
       data-docs-callout="true"
       role="note"
+      variant={normalizedType === "error" ? "destructive" : "default"}
     >
-      <Icon
-        aria-hidden="true"
-        className={cn(
-          "mt-0.5 size-4",
-          normalizedType === "error" ? "text-destructive" : "text-primary",
-        )}
-      />
-      <div className="min-w-0 [&>p:first-child]:mt-0 [&>p:last-child]:mb-0">
-        {title === undefined ? null : (
-          <p className="mb-1 font-medium text-foreground">{title}</p>
-        )}
+      <Icon aria-hidden="true" />
+      {title === undefined ? null : <AlertTitle>{title}</AlertTitle>}
+      <AlertDescription className="col-start-2 min-w-0 [&>p:first-child]:mt-0 [&>p:last-child]:mb-0">
         {children}
-      </div>
-    </div>
+      </AlertDescription>
+    </Alert>
   );
 }
 
@@ -99,7 +105,7 @@ export function Cards({
   );
 }
 
-/** Fumadocs Card 패턴을 MUI Card로 조합함 */
+/** Fumadocs Card 패턴을 공용 shadcn Card primitive로 조합함 */
 export function Card({
   children,
   description,
@@ -112,15 +118,17 @@ export function Card({
   readonly title: string;
 }) {
   const content = (
-    <CardPrimitive className="h-full rounded-lg border p-4 transition-colors group-hover:bg-muted group-focus-visible:bg-muted">
-      <h3 className="mt-0 mb-1 text-base font-medium text-foreground">
-        {title}
-      </h3>
-      {description === undefined ? null : (
-        <p className="my-0 text-sm text-muted-foreground">{description}</p>
-      )}
+    <CardPrimitive className="h-full gap-3 border p-4 ring-0 transition-colors group-hover:bg-muted group-focus-visible:bg-muted">
+      <CardHeader className="p-0">
+        <CardTitle>
+          <h3 className="m-0">{title}</h3>
+        </CardTitle>
+        {description === undefined ? null : (
+          <CardDescription>{description}</CardDescription>
+        )}
+      </CardHeader>
       {children === undefined ? null : (
-        <div className="mt-3 text-sm text-muted-foreground">{children}</div>
+        <CardContent className="p-0">{children}</CardContent>
       )}
     </CardPrimitive>
   );

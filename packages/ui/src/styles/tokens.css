@@ -28,6 +28,15 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-control: var(--control);
+  --color-control-disabled: var(--control-disabled);
+  --color-control-outline: var(--control-outline);
+  --color-control-hover: var(--control-hover);
+  --color-control-outline-border: var(--control-outline-border);
+  --color-destructive-surface: var(--destructive-surface);
+  --color-destructive-hover: var(--destructive-hover);
+  --color-invalid-border: var(--invalid-border);
+  --color-invalid-ring: var(--invalid-ring);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);

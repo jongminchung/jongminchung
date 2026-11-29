@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { access, glob, readFile } from "node:fs/promises";
+import { glob, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -19,34 +19,50 @@ async function sourceFiles(pattern: string): Promise<string[]> {
 }
 
 describe("공유 UI architecture 계약", () => {
-  it("MUI를 UI 의존성으로 사용함", async () => {
-    const [root, ui, web] = await Promise.all([
-      readJson("package.json"),
-      readJson("packages/ui/package.json"),
-      readJson("apps/web/package.json"),
-    ]);
-    expect(ui.dependencies).toHaveProperty("@mui/material");
-    expect(web.dependencies).toHaveProperty("@mui/material");
+  it("공유 UI가 Base UI 기반 shadcn 소스와 설정을 소유함", async () => {
+    const paths = [
+      "package.json",
+      "packages/ui/package.json",
+      "apps/web/package.json",
+    ];
+    const manifests = await Promise.all(paths.map(readJson));
+    expect(manifests[1]?.dependencies).toHaveProperty("@base-ui/react");
+    expect(manifests[1]?.dependencies).toHaveProperty("cmdk");
 
-    for (const manifest of [root, ui, web]) {
+    for (const manifest of manifests) {
       for (const group of [manifest.dependencies, manifest.devDependencies]) {
-        for (const dependency of [
-          "shadcn",
-          "@base-ui/react",
-          "cmdk",
-          "fumadocs-ui",
-        ]) {
-          expect(group ?? {}).not.toHaveProperty(dependency);
-        }
+        const names = Object.keys(group ?? {});
+        expect(
+          names.filter((name) => /^@(?:mui|material-ui|emotion)\//u.test(name)),
+        ).toEqual([]);
       }
     }
-    for (const path of [
-      "apps/web/components.json",
-      "packages/ui/components.json",
-    ]) {
-      await expect(
-        access(resolve(repositoryRoot, path)),
-      ).rejects.toHaveProperty("code", "ENOENT");
+
+    const [app, ui] = await Promise.all(
+      ["apps/web/components.json", "packages/ui/components.json"].map(readJson),
+    );
+    expect(app).toMatchObject({
+      style: "base-nova",
+      rsc: true,
+      aliases: { ui: "@jongminchung/ui/components" },
+    });
+    expect(ui).toMatchObject({
+      style: "base-nova",
+      rsc: true,
+      tailwind: { css: "src/styles/globals.css", cssVariables: true },
+    });
+  });
+
+  it("루트와 workspace는 ESM 패키지로 선언함", async () => {
+    const paths = [
+      "package.json",
+      ...(await sourceFiles("{apps,packages}/*/package.json")),
+    ];
+    for (const path of paths) {
+      const manifest = await readJson(path);
+      expect(manifest.type, path).toBe("module");
+      expect(manifest, path).not.toHaveProperty("main");
+      expect(manifest, path).not.toHaveProperty("module");
     }
   });
 
@@ -76,6 +92,11 @@ describe("공유 UI architecture 계약", () => {
         types: "./dist/lib/*.d.ts",
         import: "./dist/lib/*.js",
       },
+      "./components/*": {
+        source: "./src/components/*.tsx",
+        types: "./dist/components/*.d.ts",
+        import: "./dist/components/*.js",
+      },
       "./package.json": "./package.json",
     });
   });
@@ -84,9 +105,11 @@ describe("공유 UI architecture 계약", () => {
 // manifest와 편집기가 서로 다른 경로를 가리키는 변경을 막음.
 it("모든 UI 공개 source 경로를 TypeScript에서 해석함", async () => {
   const command = spawnSync(
-    "pnpm",
+    "vp",
     ["exec", "tsc", "--showConfig", "-p", "tsconfig.json"],
-    { cwd: repositoryRoot },
+    {
+      cwd: repositoryRoot,
+    },
   );
   expect(command.status, command.stderr.toString()).toBe(0);
   const config = JSON.parse(command.stdout.toString()) as {

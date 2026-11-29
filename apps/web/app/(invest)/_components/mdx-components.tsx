@@ -1,3 +1,12 @@
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@jongminchung/ui/components/table";
 import type { MDXComponents } from "mdx/types";
 import Image from "#image";
 
@@ -73,40 +82,41 @@ function ComparisonTable({
 }) {
   return (
     <figure className="my-8">
-      <div className="overflow-x-auto border">
-        <table className="w-full min-w-[620px] border-collapse text-left text-sm">
-          <caption className="border-b bg-muted/45 px-4 py-3 text-left font-medium">
-            {caption}
-          </caption>
-          <thead>
-            <tr className="border-b">
-              {headers.map((header) => (
-                <th
-                  className="px-4 py-3 font-mono text-[11px] font-semibold tracking-[.04em] text-muted-foreground uppercase"
-                  key={header}
-                  scope="col"
-                >
-                  {header}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr className="border-b last:border-0" key={row.join(":")}>
-                {row.map((cell, index) => (
-                  <td
-                    className="px-4 py-3 align-top first:font-medium"
-                    key={`${String(index)}:${cell}`}
-                  >
-                    {cell}
-                  </td>
-                ))}
-              </tr>
+      <Table
+        className="min-w-[620px] caption-top border-collapse text-left"
+        containerProps={{ className: "border" }}
+      >
+        <TableCaption className="mt-0 border-b bg-muted/45 px-4 py-3 text-left font-medium">
+          {caption}
+        </TableCaption>
+        <TableHeader>
+          <TableRow className="border-b">
+            {headers.map((header) => (
+              <TableHead
+                className="h-auto px-4 py-3 font-mono text-[11px] font-semibold tracking-[.04em] text-muted-foreground uppercase"
+                key={header}
+                scope="col"
+              >
+                {header}
+              </TableHead>
             ))}
-          </tbody>
-        </table>
-      </div>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {rows.map((row) => (
+            <TableRow className="border-b last:border-0" key={row.join(":")}>
+              {row.map((cell, index) => (
+                <TableCell
+                  className="px-4 py-3 align-top whitespace-normal first:font-medium"
+                  key={`${String(index)}:${cell}`}
+                >
+                  {cell}
+                </TableCell>
+              ))}
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
       {note === undefined ? null : (
         <figcaption className="mt-3 text-xs leading-5 text-muted-foreground">
           {note}

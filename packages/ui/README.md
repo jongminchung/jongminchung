@@ -1,8 +1,8 @@
 # @jongminchung/ui
 
-Shared Material UI theme, semantic CSS tokens, and Tailwind CSS entry point for the applications in this repository.
+Shared shadcn/ui components built on Base UI, semantic CSS tokens, and a Tailwind CSS v4 entry point.
 
-Use Material UI components directly in applications. The package exports `materialTheme` from `@jongminchung/ui/lib/material-theme` and `cn` from `@jongminchung/ui/lib/utils`.
+Import components from public subpaths such as `@jongminchung/ui/components/button`. Import `cn` from `@jongminchung/ui/lib/utils`. Components use the `base-nova` style and Lucide icons.
 
 The stylesheet entry point is `@jongminchung/ui/globals.css`. Register the consuming application's sources explicitly.
 
@@ -14,7 +14,7 @@ The stylesheet entry point is `@jongminchung/ui/globals.css`. Register the consu
 @source not "../**/*.{test,spec}.{ts,tsx}";
 ```
 
-The layer order is `theme, base, mui, components, utilities`. Set `data-theme="dark"` on the document root to apply dark tokens in both MUI and Tailwind. Applications may override the semantic CSS variables in their own stylesheets.
+Set `data-theme="dark"` on the document root to apply dark tokens to Tailwind utilities and components. Applications may override the semantic CSS variables in their own stylesheets.
 
 `@jongminchung/ui/theme.css` exports the light and dark values. `@jongminchung/ui/tokens.css` exports the Tailwind mappings. `@jongminchung/ui/root.css` is a compatibility entry point for the same global styles.
 

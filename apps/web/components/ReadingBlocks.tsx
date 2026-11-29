@@ -1,5 +1,5 @@
 import { cn } from "@jongminchung/ui/lib/utils";
-import CircleCheck from "@mui/icons-material/CheckCircleOutlined";
+import { CircleCheck } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 
 /** native details의 키보드·JavaScript 없는 환경 동작을 유지함. */

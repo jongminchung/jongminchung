@@ -7,7 +7,7 @@
 - **이 저장소는 pnpm 모노레포이며 `apps/web`, `packages/ui`의 두 workspace에서 Node.js와 Vite+ 검사를 사용함**
 - **Web은 React 19와 Next.js 16 App Router로 구현된 단일 배포물이며 요청 Host에 따라 Home·Tech Docs·Invest 사이트를 분리함**
 - **콘텐츠는 외부 CMS나 데이터베이스가 아니라 저장소의 MDX·Excalidraw 원본이며 Fumadocs와 Zod가 빌드 시 구조와 게시 계약을 검증함**
-- **스타일은 Tailwind CSS 4의 CSS-first 방식과 `@jongminchung/ui`의 semantic token과 Material UI 컴포넌트를 사용하며 제품 조합은 `apps/web`이 소유함**
+- **스타일은 Tailwind CSS 4의 CSS-first 방식과 `@jongminchung/ui`의 semantic token과 shadcn/ui 컴포넌트를 사용하며 제품 조합은 `apps/web`이 소유함**
 - **일상 변경은 가장 가까운 workspace 검사 후 `pnpm run check`로 닫고 route·UI·배포 변경은 build와 Playwright E2E까지 검증함**
 - **이 문서는 arc42의 12개 관점과 C4의 Context·Container·Component 관점을 연결하며 모든 다이어그램은 수정 가능한 PlantUML 원본을 가짐**
 
@@ -102,7 +102,7 @@ pnpm run check
 - **최상위 품질 목표는 변경 안전성, 콘텐츠 신뢰성, 접근성, 작은 client 경계, 소유권이 분명한 UI임**
     - 변경 안전성은 strict TypeScript, 정적 분석, coverage, build, Playwright로 확보함
     - 콘텐츠 신뢰성은 Zod schema, 언어 쌍과 inventory 검증, `verifiedAt`·`sourceUrl` metadata로 확보함
-    - 접근성은 semantic HTML, Material UI, JSX a11y lint, Playwright와 axe 검사로 확보함
+    - 접근성은 semantic HTML, Base UI, JSX a11y lint, Playwright와 axe 검사로 확보함
     - client JavaScript 절감은 App Router의 Server Component 기본값과 좁은 `use client` 경계로 확보함
     - UI 소유권은 공용 primitive·token을 `packages/ui`, 제품 조합·문구·상태를 `apps/web`에 두어 확보함
 
@@ -184,7 +184,7 @@ pnpm run check
     - HTTP parameter와 redirect·not-found는 route에 둠
     - 반복 계산과 validation·ranking은 `lib`의 순수 함수로 두고 Vite+ test runner로 검사함
     - 사용자 interaction과 시각 조합은 component에 두고 필요한 경우에만 client boundary로 만듦
-    - Material UI 컴포넌트를 사용하고 공용 스타일은 `packages/ui`의 테마에 정의함
+    - `packages/ui`의 shadcn/ui primitive와 Tailwind 토큰을 사용함
 
 ### arc42 6 · 문서 요청 런타임을 Server Component 관점으로 이해함
 
@@ -253,8 +253,8 @@ pnpm run check
     - `tokens.css`는 `--background`, `--primary` 같은 의미 변수를 Tailwind utility에 연결함
     - 앱의 `theme.css`는 제품별 override만 소유하며 primitive 내부에서 임의 색상값을 반복하지 않음
     - dark mode는 `html[data-theme="dark"]` 계약을 사용하며 `prefers-reduced-motion`을 존중함
-- **`@jongminchung/ui`는 공용 MUI 테마와 CSS 토큰을 제공함**
-    - 앱은 MUI의 Dialog, Menu, Select 등을 직접 사용함
+- **`@jongminchung/ui`는 공용 shadcn/ui 컴포넌트와 CSS 토큰을 제공함**
+    - 앱은 Dialog, DropdownMenu, Select 등을 `@jongminchung/ui/components/*`에서 직접 가져와 조합함
     - `clsx`와 `tailwind-merge`를 합친 `cn`은 조건부 클래스와 충돌 해소를 담당함
     - 설정은 [디자인 시스템](../DESIGN_SYSTEM.md)을 참조함
 
@@ -308,7 +308,7 @@ pnpm run check
     - 공개 TypeScript package build는 번들러 대신 `tsc`를 사용함
     - Web은 세 site를 단일 Next.js deployment로 제공함
     - 콘텐츠는 추적하는 원본과 build·runtime loader를 분리하며 별도 CMS를 두지 않음
-    - UI는 MUI 버전 갱신 시 키보드 동작과 시각 회귀를 함께 검사함
+    - UI는 공용 primitive 갱신 시 키보드 동작과 시각 회귀를 함께 검사함
     - package 게시의 mutable `1.0.0`은 제한된 개인 소비자만 전제로 함
 - **새 ADR이 필요한 변경은 비가역성·비용·논쟁 가능성이 큰 경계 변경임**
     - site를 별도 deployment로 분리하는 변경임

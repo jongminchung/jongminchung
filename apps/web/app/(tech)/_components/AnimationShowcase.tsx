@@ -1,6 +1,16 @@
 "use client";
 
-import Button from "@mui/material/Button";
+import { Button } from "@jongminchung/ui/components/button";
+import {
+  Field,
+  FieldGroup,
+  FieldLabel,
+} from "@jongminchung/ui/components/field";
+import {
+  NativeSelect,
+  NativeSelectOption,
+} from "@jongminchung/ui/components/native-select";
+import { Slider } from "@jongminchung/ui/components/slider";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "#lib/content-model";
 import { useHydrated } from "../../../components/useHydrated";
@@ -267,60 +277,69 @@ function InteractiveTimeline({ locale }: { readonly locale: Locale }) {
       </div>
 
       <div className="border-t p-5 sm:p-6">
-        <label className="mb-4 grid gap-2 font-mono text-[10px] tracking-[.06em] text-muted-foreground uppercase">
-          <span>{text.timeline}</span>
-          <input
-            aria-label={text.timeline}
-            className="w-full accent-primary"
-            disabled={!hydrated}
-            max="1000"
-            min="0"
-            onChange={(event) => {
-              const next = Number(event.target.value) / 1000;
-              progressRef.current = next;
-              setProgress(next);
-            }}
-            type="range"
-            value={Math.round(progress * 1000)}
-          />
-        </label>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button
-            className="border-foreground bg-foreground text-background hover:bg-foreground/90"
-            disabled={!hydrated}
-            onClick={() => setPlaying((value) => !value)}
-            size="small"
-            type="button"
-          >
-            {playing ? text.pause : text.play}
-          </Button>
-          <Button
-            disabled={!hydrated}
-            onClick={() => {
-              progressRef.current = 0;
-              setProgress(0);
-              setPlaying(false);
-            }}
-            size="small"
-            type="button"
-            variant="outlined"
-          >
-            {text.restart}
-          </Button>
-          <label className="ml-auto flex items-center gap-2 font-mono text-[10px] text-muted-foreground uppercase">
-            {text.speed}
-            <select
-              className="h-8 rounded-xs border bg-background px-2 text-foreground"
+        <FieldGroup>
+          <Field data-disabled={!hydrated || undefined}>
+            <p className="font-mono text-metadata tracking-metadata uppercase">
+              {text.timeline}
+            </p>
+            <Slider
+              getAriaLabel={() => text.timeline}
               disabled={!hydrated}
-              onChange={(event) => setSpeed(Number(event.target.value))}
-              value={speed}
+              max={1000}
+              onValueChange={(value) => {
+                const next = value / 1000;
+                progressRef.current = next;
+                setProgress(next);
+              }}
+              value={Math.round(progress * 1000)}
+            />
+          </Field>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              disabled={!hydrated}
+              onClick={() => setPlaying((value) => !value)}
+              size="sm"
+              type="button"
             >
-              <option value="0.5">0.5×</option>
-              <option value="1">1×</option>
-              <option value="2">2×</option>
-            </select>
-          </label>
-        </div>
+              {playing ? text.pause : text.play}
+            </Button>
+            <Button
+              disabled={!hydrated}
+              onClick={() => {
+                progressRef.current = 0;
+                setProgress(0);
+                setPlaying(false);
+              }}
+              size="sm"
+              type="button"
+              variant="outline"
+            >
+              {text.restart}
+            </Button>
+            <Field
+              className="ml-auto w-auto"
+              data-disabled={!hydrated || undefined}
+              orientation="horizontal"
+            >
+              <FieldLabel
+                htmlFor="animation-playback-speed"
+                className="font-mono text-metadata uppercase"
+              >
+                {text.speed}
+              </FieldLabel>
+              <NativeSelect
+                disabled={!hydrated}
+                id="animation-playback-speed"
+                onChange={(event) => setSpeed(Number(event.target.value))}
+                value={speed}
+              >
+                <NativeSelectOption value="0.5">0.5×</NativeSelectOption>
+                <NativeSelectOption value="1">1×</NativeSelectOption>
+                <NativeSelectOption value="2">2×</NativeSelectOption>
+              </NativeSelect>
+            </Field>
+          </div>
+        </FieldGroup>
       </div>
 
       <footer className="grid gap-2 border-t bg-muted/35 px-6 py-5 text-sm leading-6 sm:grid-cols-[110px_1fr]">

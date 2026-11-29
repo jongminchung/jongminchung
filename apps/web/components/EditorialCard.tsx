@@ -1,3 +1,10 @@
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@jongminchung/ui/components/card";
 import type { ReactNode } from "react";
 import type { EditorialItem } from "#lib/editorial";
 import { EditorialGraphic } from "./EditorialGraphic";
@@ -50,21 +57,21 @@ export function EditorialCard({
 }: EditorialCardProps): React.JSX.Element {
   return (
     <IntentLink
-      className="group block overflow-hidden rounded-lg border bg-card text-card-foreground transition-[border-color,background-color] hover:border-input hover:bg-muted/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      className="group block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       href={item.href}
     >
-      <span className="block">
+      <Card className="h-full gap-0 border p-0 ring-0 transition-[border-color,background-color] group-hover:border-input group-hover:bg-muted/35">
         <EditorialCardMedia item={item} eager={eager} />
-      </span>
-      <span className="block p-5">
-        <EditorialCardMetadata item={item} />
-        <span className="mt-3 block text-[20px] leading-[1.18] font-medium tracking-[-.025em] text-foreground">
-          {item.title}
-        </span>
-        <span className="mt-3 block text-sm leading-[1.5] text-muted-foreground">
-          {item.description}
-        </span>
-      </span>
+        <CardHeader className="gap-3 p-5 pb-0">
+          <EditorialCardMetadata item={item} />
+          <CardTitle className="text-[20px] leading-[1.18] tracking-[-.025em]">
+            {item.title}
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="p-5 pt-3">
+          <CardDescription>{item.description}</CardDescription>
+        </CardContent>
+      </Card>
     </IntentLink>
   );
 }

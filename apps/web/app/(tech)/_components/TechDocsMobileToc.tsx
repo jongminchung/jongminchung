@@ -1,6 +1,6 @@
 import { cn } from "@jongminchung/ui/lib/utils";
-import ChevronDownIcon from "@mui/icons-material/ExpandMore";
 import type { TOCItemType } from "fumadocs-core/toc";
+import { ChevronDownIcon } from "lucide-react";
 import type { Locale } from "#lib/content-model";
 import { getTechMessages } from "#lib/tech/copy";
 

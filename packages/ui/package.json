@@ -1,7 +1,7 @@
 {
   "name": "@jongminchung/ui",
   "version": "1.0.0",
-  "description": "Shared Material UI theme and Tailwind CSS design tokens",
+  "description": "Shared shadcn/ui components, semantic design tokens, and Tailwind CSS styles",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -10,6 +10,7 @@
   },
   "files": [
     "dist",
+    "src/components/*.tsx",
     "src/lib/*.ts",
     "src/styles/*.css",
     "LICENSE",
@@ -29,7 +30,12 @@
       "types": "./dist/lib/*.d.ts",
       "import": "./dist/lib/*.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./components/*": {
+      "source": "./src/components/*.tsx",
+      "types": "./dist/components/*.d.ts",
+      "import": "./dist/components/*.js"
+    }
   },
   "publishConfig": {
     "access": "public",
@@ -45,9 +51,13 @@
     "test:coverage": "vp test --coverage"
   },
   "dependencies": {
+    "@base-ui/react": "catalog:",
+    "class-variance-authority": "catalog:",
     "clsx": "catalog:",
+    "cmdk": "catalog:",
+    "lucide-react": "catalog:",
     "tailwind-merge": "catalog:",
-    "@mui/material": "catalog:"
+    "tw-animate-css": "catalog:"
   },
   "devDependencies": {
     "@types/node": "catalog:",
@@ -68,9 +78,15 @@
     "node": ">=24.0.0"
   },
   "//": [
+    "shadcn/ui 소스는 Base UI, class-variance-authority, cmdk, Lucide와 Tailwind CSS를 사용함.",
     "clsx는 조건부 클래스를 조합하고 tailwind-merge는 충돌하는 Tailwind 유틸리티를 정리함. src/lib/utils.ts의 cn에서 함께 사용함.",
     "react·react-dom·tailwindcss는 소비 앱과 공유할 peerDependencies이며 devDependencies는 패키지 자체 개발·검사용임.",
     "sideEffects의 CSS 목록은 번들러가 스타일 import를 불필요한 코드로 제거하지 않도록 유지함.",
     "exports의 types·import는 배포 dist를 가리킴. 저장소 개발에서는 tsconfig paths와 Vite의 source 조건도 함께 확인함."
-  ]
+  ],
+  "imports": {
+    "#components/*": "./src/components/*.tsx",
+    "#hooks/*": "./src/hooks/*.ts",
+    "#lib/*": "./src/lib/*.ts"
+  }
 }

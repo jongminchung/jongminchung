@@ -1,36 +1,57 @@
 "use client";
 
-import Search from "@mui/icons-material/Search";
-import Button from "@mui/material/Button";
-import Chip from "@mui/material/Chip";
-import Dialog from "@mui/material/Dialog";
-import DialogTitle from "@mui/material/DialogTitle";
-import InputBase from "@mui/material/InputBase";
-import List from "@mui/material/List";
-import ListItemButton from "@mui/material/ListItemButton";
-import useAutocomplete from "@mui/material/useAutocomplete";
+import { Alert, AlertDescription } from "@jongminchung/ui/components/alert";
+import { Badge } from "@jongminchung/ui/components/badge";
+import { Button } from "@jongminchung/ui/components/button";
+import {
+  Combobox,
+  ComboboxCollection,
+  ComboboxGroup,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from "@jongminchung/ui/components/combobox";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+} from "@jongminchung/ui/components/dialog";
+import {
+  Empty,
+  EmptyHeader,
+  EmptyTitle,
+} from "@jongminchung/ui/components/empty";
+import { InputGroupAddon } from "@jongminchung/ui/components/input-group";
+import { Kbd } from "@jongminchung/ui/components/kbd";
+import { Spinner } from "@jongminchung/ui/components/spinner";
 import type { SortedResult } from "fumadocs-core/search";
 import { useDocsSearch } from "fumadocs-core/search/client";
 import { fetchClient } from "fumadocs-core/search/client/fetch";
-import { useId, useMemo, useState } from "react";
+import { Search } from "lucide-react";
+import { useMemo, useRef, useState } from "react";
 import { useTranslations } from "use-intl";
 import type { Locale } from "#lib/content-contracts";
-import { toSearchItems } from "#lib/tech/search-results";
+import { toSearchItems, type SearchItem } from "#lib/tech/search-results";
 import { useRouter } from "#navigation";
 
 const emptyResults: readonly SortedResult[] = [];
+const emptyItems: readonly SearchItem[] = [];
 
 /** `SearchDialog` UI 컴포넌트를 렌더링함 */
 export function SearchDialog({
   locale,
   open,
   onOpenChange,
+  finalFocus,
 }: {
   readonly locale: Locale;
   readonly open: boolean;
   readonly onOpenChange: (open: boolean) => void;
+  readonly finalFocus?: () => HTMLElement | null;
 }) {
-  const titleId = useId();
+  "use memo";
+
+  const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
   const t = useTranslations("tech.search");
   const [retryNonce, setRetryNonce] = useState(0);
@@ -70,148 +91,121 @@ export function SearchDialog({
     [locale, resultLimit, results, t],
   );
 
+  const loading = search.query.isLoading;
+  const failed = search.query.error !== undefined;
+  const availableItems = loading || failed ? emptyItems : items;
+
   const changeOpen = (nextOpen: boolean): void => {
     if (!nextOpen) setQuery("");
     onOpenChange(nextOpen);
   };
 
-  const {
-    getRootProps,
-    getInputProps,
-    getListboxProps,
-    getOptionProps,
-    groupedOptions,
-  } = useAutocomplete({
-    options: items,
-    value: null,
-    inputValue: query,
-    open,
-    autoHighlight: true,
-    clearOnBlur: false,
-    filterOptions: (options) => options,
-    getOptionLabel: (item) => item.label,
-    getOptionKey: (item) => item.href,
-    onInputChange: (_event, value, reason) => {
-      if (reason === "input") setQuery(value);
-    },
-    onChange: (_event, item) => {
-      if (!item) return;
-      router.push(item.href);
-      changeOpen(false);
-    },
-    onClose: (_event, reason) => {
-      if (reason === "escape") changeOpen(false);
-    },
-  });
-  const { ref, ...inputProps } = getInputProps();
+  const select = (item: SearchItem | null): void => {
+    if (item === null) return;
+    router.push(item.href);
+    changeOpen(false);
+  };
 
   return (
-    <Dialog
+    <Combobox
+      autoHighlight
+      filter={null}
+      inline
+      inputValue={query}
+      itemToStringLabel={(item: SearchItem) => item.label}
+      itemToStringValue={(item: SearchItem) => item.href}
+      items={availableItems}
+      onInputValueChange={setQuery}
+      onOpenChange={changeOpen}
+      onValueChange={select}
       open={open}
-      onClose={() => changeOpen(false)}
-      aria-labelledby={titleId}
-      maxWidth={false}
-      slotProps={{
-        paper: {
-          className:
-            "m-0 w-full max-w-xl overflow-hidden rounded-xl border bg-popover text-popover-foreground sm:max-w-sm",
-        },
-      }}
+      value={null}
     >
-      <DialogTitle id={titleId} className="sr-only">
-        {t("dialogTitle")}
-      </DialogTitle>
-      <div {...getRootProps()}>
-        <div className="flex min-h-[54px] items-center gap-2.5 border-b px-4">
-          <Search className="size-4 shrink-0 text-muted-foreground" />
-          <InputBase
-            /* oxlint-disable-next-line jsx-a11y/no-autofocus -- Focus the search input when the user opens the dialog. */
-            autoFocus
-            className="min-w-0 flex-1 text-sm"
-            inputRef={ref}
-            slotProps={{
-              input: { ...inputProps, "aria-label": t("placeholder") },
-            }}
-            placeholder={t("placeholder")}
-          />
-          <kbd className="rounded-xs border px-1.5 py-0.5 text-[10px] text-muted-foreground">
-            Esc
-          </kbd>
-        </div>
-        {search.query.isLoading ? (
-          <p
-            className="m-0 px-4 py-[30px] text-center text-muted-foreground"
-            role="status"
-          >
-            {t("searching")}
-          </p>
-        ) : null}
-        {search.query.error !== undefined ? (
-          <div
-            className="m-0 px-4 py-[30px] text-center text-muted-foreground"
-            role="alert"
-          >
-            <p>{t("failed")}</p>
-            <Button
-              variant="outlined"
-              size="small"
-              onClick={() => setRetryNonce((value) => value + 1)}
+      <Dialog open={open} onOpenChange={changeOpen}>
+        <DialogContent
+          initialFocus={inputRef}
+          finalFocus={finalFocus}
+          className="w-full max-w-xl gap-0 overflow-hidden p-0 sm:max-w-sm"
+          aria-describedby={undefined}
+          showCloseButton={false}
+        >
+          <DialogTitle className="sr-only">{t("dialogTitle")}</DialogTitle>
+          <div className="flex min-h-[54px] items-center gap-2.5 border-b px-4">
+            <ComboboxInput
+              ref={inputRef}
+              aria-label={t("placeholder")}
+              className="min-w-0 flex-1"
+              placeholder={t("placeholder")}
             >
-              {t("retry")}
-            </Button>
+              <InputGroupAddon>
+                <Search aria-hidden="true" />
+              </InputGroupAddon>
+            </ComboboxInput>
+            <Kbd>Esc</Kbd>
           </div>
-        ) : null}
-        {!search.query.isLoading &&
-        search.query.error === undefined &&
-        groupedOptions.length === 0 ? (
-          <p className="m-0 px-4 py-[30px] text-center text-muted-foreground">
-            {t("noResults")}
-          </p>
-        ) : null}
-        {groupedOptions.length > 0 ? (
-          <List
-            {...getListboxProps()}
+          {loading ? (
+            <p
+              className="flex items-center justify-center gap-2 px-4 py-[30px] text-muted-foreground"
+              role="status"
+            >
+              <Spinner aria-hidden />
+              {t("searching")}
+            </p>
+          ) : null}
+          {failed ? (
+            <Alert className="justify-items-center gap-2" variant="destructive">
+              <AlertDescription>{t("failed")}</AlertDescription>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setRetryNonce((value) => value + 1)}
+              >
+                {t("retry")}
+              </Button>
+            </Alert>
+          ) : null}
+          {!loading && !failed && items.length === 0 ? (
+            <Empty className="border-0 p-2">
+              <EmptyHeader>
+                <EmptyTitle>{t("noResults")}</EmptyTitle>
+              </EmptyHeader>
+            </Empty>
+          ) : null}
+          <ComboboxList
+            className="max-h-[min(460px,60dvh)]"
             aria-label={t("results")}
-            className="grid max-h-[min(460px,60dvh)] gap-0.5 overflow-y-auto p-1.5"
           >
-            {groupedOptions.map((item, index) => {
-              const { key, ...optionProps } = getOptionProps({
-                option: item,
-                index,
-              });
-              return (
-                <ListItemButton
-                  {...optionProps}
-                  component="li"
-                  className="min-h-[58px] justify-between gap-3 rounded-md [&.Mui-focused]:bg-accent"
-                  data-href={item.href}
-                  key={key}
-                >
-                  <span className="grid min-w-0 gap-1">
-                    <span className="flex min-w-0 items-center gap-2">
-                      <Chip
-                        className="h-5 shrink-0 text-[10px]"
-                        size="small"
-                        label={item.badge}
-                      />
-                      <strong className="truncate text-sm">{item.label}</strong>
-                    </span>
-                    <span className="flex gap-1.5 truncate text-xs text-muted-foreground">
-                      <span className="shrink-0 font-semibold text-primary">
-                        {item.matchLabel}
+            <ComboboxGroup>
+              <ComboboxCollection>
+                {(item: SearchItem) => (
+                  <ComboboxItem
+                    className="min-h-[58px] justify-between gap-4 px-2"
+                    data-href={item.href}
+                    key={item.href}
+                    value={item}
+                  >
+                    <span className="grid min-w-0 gap-1">
+                      <span className="flex min-w-0 items-center gap-2">
+                        <Badge className="shrink-0" variant="secondary">
+                          {item.badge}
+                        </Badge>
+                        <strong className="truncate">{item.label}</strong>
                       </span>
-                      {item.matchText}
+                      <span className="flex gap-1.5 text-xs text-muted-foreground">
+                        <span className="shrink-0 font-semibold text-primary">
+                          {item.matchLabel}
+                        </span>
+                        <span className="truncate">{item.matchText}</span>
+                      </span>
                     </span>
-                  </span>
-                  <small className="shrink-0 text-xs text-muted-foreground">
-                    {item.group}
-                  </small>
-                </ListItemButton>
-              );
-            })}
-          </List>
-        ) : null}
-      </div>
-    </Dialog>
+                    <small className="shrink-0">{item.group}</small>
+                  </ComboboxItem>
+                )}
+              </ComboboxCollection>
+            </ComboboxGroup>
+          </ComboboxList>
+        </DialogContent>
+      </Dialog>
+    </Combobox>
   );
 }

@@ -1,4 +1,4 @@
-import ArrowDownIcon from "@mui/icons-material/ArrowDownward";
+import { ArrowDownIcon } from "lucide-react";
 import { getHomeContent } from "#lib/home/content";
 import type { Locale } from "#lib/site-routing";
 

@@ -4,8 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 /** CSS가 trigger를 숨기면 열린 헤더 메뉴를 닫고 보이는 브랜드 링크로 초점을 돌림. */
 export function useHeaderOverlay() {
-  const [openState, setOpen] = useState<boolean | null>(null);
-  const open = openState === true;
+  const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -20,17 +19,15 @@ export function useHeaderOverlay() {
     return () => observer.disconnect();
   }, [open]);
 
-  const restoreHiddenTriggerFocus = () => {
+  const finalFocus = () => {
     const trigger = triggerRef.current;
-    if (trigger?.getClientRects().length === 0)
-      trigger.closest("header")?.querySelector("a")?.focus();
+    if (!trigger) return null;
+    if (trigger.getClientRects().length > 0) return trigger;
+    return (
+      trigger.closest("header")?.querySelector<HTMLAnchorElement>("a[href]") ??
+      null
+    );
   };
 
-  return {
-    open,
-    hasOpened: openState !== null,
-    setOpen,
-    triggerRef,
-    restoreHiddenTriggerFocus,
-  };
+  return { open, setOpen, triggerRef, finalFocus };
 }

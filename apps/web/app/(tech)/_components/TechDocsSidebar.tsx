@@ -1,13 +1,17 @@
 "use client";
 
-import Close from "@mui/icons-material/Close";
-import ViewSidebarOutlined from "@mui/icons-material/ViewSidebarOutlined";
-import Drawer from "@mui/material/Drawer";
-import IconButton from "@mui/material/IconButton";
-import List from "@mui/material/List";
-import ListItemButton from "@mui/material/ListItemButton";
+import { Button } from "@jongminchung/ui/components/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@jongminchung/ui/components/sheet";
 import type { Node, Root } from "fumadocs-core/page-tree";
+import { PanelLeft } from "lucide-react";
 import { useState } from "react";
+import { useHydrated } from "#hooks/useHydrated";
 import type { Locale } from "#lib/content-model";
 import { getTechMessages } from "#lib/tech/copy";
 import Link from "#navigation";
@@ -23,17 +27,15 @@ function SidebarLink({
 }) {
   const active = node.url === current;
   return (
-    <ListItemButton
-      component={Link}
+    <Link
       href={node.url}
-      selected={active}
       aria-current={active ? "page" : undefined}
       data-active={active}
-      className="min-h-9 rounded-md px-3 py-1.5 text-sm text-muted-foreground aria-[current=page]:bg-secondary aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+      className="flex min-h-9 items-center rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:bg-accent aria-[current=page]:bg-secondary aria-[current=page]:font-medium aria-[current=page]:text-foreground"
       onClick={close}
     >
       {node.name}
-    </ListItemButton>
+    </Link>
   );
 }
 
@@ -47,7 +49,7 @@ function SidebarItems({
   readonly close?: (() => void) | undefined;
 }) {
   return (
-    <List disablePadding className="grid list-none gap-0.5">
+    <ul className="grid list-none gap-0.5">
       {nodes.map((node, index) => (
         <li key={node.$id ?? (node.type === "page" ? node.url : index)}>
           {node.type === "page" ? (
@@ -77,7 +79,7 @@ function SidebarItems({
           )}
         </li>
       ))}
-    </List>
+    </ul>
   );
 }
 
@@ -90,6 +92,7 @@ export function TechDocsSidebar({
   readonly tree: Root;
   readonly current: string;
 }) {
+  const hydrated = useHydrated();
   const [open, setOpen] = useState(false);
   const text = getTechMessages(locale).docs;
   const close = () => setOpen(false);
@@ -105,51 +108,50 @@ export function TechDocsSidebar({
           <SidebarItems nodes={tree.children} current={current} />
         </nav>
       </aside>
-      <nav
-        aria-label={text.mobileNavigation}
-        className="sticky top-16 z-30 flex h-14 items-center justify-between border-b bg-background/90 px-4 backdrop-blur-sm md:hidden"
-      >
-        <span className="text-sm font-semibold">
-          {text.mobileNavigationLabel}
-        </span>
-        <IconButton
-          aria-label="Open Sidebar"
-          aria-haspopup="dialog"
-          aria-expanded={open}
-          aria-controls={open ? "nd-sidebar-mobile" : undefined}
-          className="size-11"
-          onClick={() => setOpen(true)}
+      <Sheet open={open} onOpenChange={setOpen}>
+        <nav
+          aria-label={text.mobileNavigation}
+          className="sticky top-16 z-30 flex h-14 items-center justify-between border-b bg-background/90 px-4 backdrop-blur-sm md:hidden"
         >
-          <ViewSidebarOutlined className="size-5" />
-        </IconButton>
-      </nav>
-      <Drawer
-        open={open}
-        onClose={close}
-        slotProps={{
-          paper: {
-            id: "nd-sidebar-mobile",
-            "aria-labelledby": "docs-sidebar-title",
-            className: "w-[min(18rem,90vw)] border-r bg-popover p-3",
-          },
-        }}
-      >
-        <div className="mb-2 flex items-center justify-between gap-2 px-3">
-          <h2 id="docs-sidebar-title" className="text-sm font-semibold">
-            {tree.name}
-          </h2>
-          <IconButton
-            aria-label="Close Sidebar"
-            className="size-11"
-            onClick={close}
+          <span className="text-sm font-semibold">
+            {text.mobileNavigationLabel}
+          </span>
+          <SheetTrigger
+            disabled={!hydrated}
+            render={
+              <Button
+                aria-label="Open Sidebar"
+                className="size-11"
+                size="icon"
+                variant="ghost"
+              />
+            }
           >
-            <Close className="size-5" />
-          </IconButton>
-        </div>
-        <nav aria-label={text.mobileNavigationLabel}>
-          <SidebarItems nodes={tree.children} current={current} close={close} />
+            <PanelLeft aria-hidden="true" />
+          </SheetTrigger>
         </nav>
-      </Drawer>
+        <SheetContent
+          aria-describedby={undefined}
+          className="data-[side=left]:w-[min(18rem,90vw)]"
+          closeLabel="Close Sidebar"
+          id="nd-sidebar-mobile"
+          side="left"
+        >
+          <SheetHeader className="shrink-0 pr-16">
+            <SheetTitle>{tree.name}</SheetTitle>
+          </SheetHeader>
+          <nav
+            aria-label={text.mobileNavigationLabel}
+            className="min-h-0 overflow-y-auto overscroll-contain px-3 pb-3"
+          >
+            <SidebarItems
+              nodes={tree.children}
+              current={current}
+              close={close}
+            />
+          </nav>
+        </SheetContent>
+      </Sheet>
     </>
   );
 }
