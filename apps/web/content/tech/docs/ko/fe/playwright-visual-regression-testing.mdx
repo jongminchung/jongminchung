@@ -161,6 +161,10 @@ await expect(article).toHaveScreenshot("document-article.png");
 
     제품의 실제 timestamp, error state 또는 loading indicator가 검증 대상이라면 가리지 않고 입력을 고정함. 넓은 mask는 실제 회귀까지 숨길 수 있음
 
+    스크린샷에서 애니메이션을 끄면 캡처가 안정되지만 `prefers-reduced-motion` 미디어 쿼리 값은 그대로 유지됨. 동작 줄이기 설정에 대응하는 화면을 검증하려면 페이지를 열기 전에 테스트 context에 [`reducedMotion: "reduce"`](https://playwright.dev/docs/api/class-testoptions#test-options-reduced-motion)를 설정하고 캡처 전에 해당 화면을 확인함. 설정에 따라 화면이 달라져야 한다면 `"no-preference"`도 별도 사례로 검증함
+
+    첫 방문을 수동으로 확인할 때는 [새 브라우저 프로필](https://cloudbrowser.tv/browser-in-browser#browser-profiles)에서 저장된 테마나 계정 상태의 영향을 제거한 뒤 동작 줄이기 설정을 명시적으로 지정함
+
   </Step>
 </Steps>
 
