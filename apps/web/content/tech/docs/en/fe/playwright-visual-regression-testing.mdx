@@ -161,6 +161,10 @@ The [official visual comparison guide](https://playwright.dev/docs/test-snapshot
 
     If a real timestamp, error state, or loading indicator is under test, fix its input instead of hiding it. Broad masks can conceal real regressions.
 
+    Screenshot animation suppression stabilizes capture. It leaves the `prefers-reduced-motion` media query unchanged. To cover a reduced-motion fallback, set [`reducedMotion: "reduce"`](https://playwright.dev/docs/api/class-testoptions#test-options-reduced-motion) on the test context before navigation and assert the fallback before capture. Keep a separate `"no-preference"` case when the two settings should render differently.
+
+    For a manual first-visit check, use a [fresh browser profile](https://cloudbrowser.tv/browser-in-browser#browser-profiles) to exclude saved theme or account state, then set the motion preference explicitly.
+
   </Step>
 </Steps>
 
