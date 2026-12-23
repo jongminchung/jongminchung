@@ -4,8 +4,8 @@
 
 :where(:root) {
   --font-family-body:
-    var(--font-pretendard, ui-sans-serif), -apple-system, BlinkMacSystemFont,
-    "Segoe UI", system-ui, sans-serif;
+    var(--font-pretendard, ui-sans-serif), -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
+    sans-serif;
   --font-family-heading: var(--font-family-body);
 }
 
@@ -50,12 +50,10 @@
   font-weight: 45 920;
   src: url("/fonts/pretendard-latin.woff2") format("woff2");
   unicode-range:
-    U+0020-007E, U+00A0, U+00A3, U+00A5, U+00A9, U+00AE, U+00B0-00B1, U+00B7,
-    U+00D7, U+00F7, U+2010-2027, U+2030-203A, U+20A9, U+20AC, U+2122, U+2212,
-    U+2190-2199, U+AD6D, U+C5B4, U+D55C;
+    U+0020-007E, U+00A0, U+00A3, U+00A5, U+00A9, U+00AE, U+00B0-00B1, U+00B7, U+00D7, U+00F7,
+    U+2010-2027, U+2030-203A, U+20A9, U+20AC, U+2122, U+2212, U+2190-2199, U+AD6D, U+C5B4, U+D55C;
 }
 
 .font-pretendard-latin {
-  --font-pretendard:
-    "Jamie Latin", "Pretendard Variable", "Pretendard Variable Fallback";
+  --font-pretendard: "Jamie Latin", "Pretendard Variable", "Pretendard Variable Fallback";
 }

@@ -13,12 +13,9 @@ export interface ExcalidrawFence {
 }
 
 /** `findExcalidrawFences` 데이터를 조회함 */
-export function findExcalidrawFences(
-  markdown: string,
-): readonly ExcalidrawFence[] {
+export function findExcalidrawFences(markdown: string): readonly ExcalidrawFence[] {
   const fences: ExcalidrawFence[] = [];
-  const pattern =
-    /^ {0,3}```excalidraw[\t ]*\r?\n([\s\S]*?)^ {0,3}```[\t ]*$/gimu;
+  const pattern = /^ {0,3}```excalidraw[\t ]*\r?\n([\s\S]*?)^ {0,3}```[\t ]*$/gimu;
   for (const [index, match] of [...markdown.matchAll(pattern)].entries()) {
     const source = match[1];
     if (source !== undefined) fences.push(Object.freeze({ index, source }));
@@ -45,10 +42,7 @@ export async function checkExcalidrawContent(): Promise<{
       const markdown = await readFile(filePath, "utf8");
       const fences = findExcalidrawFences(markdown);
       for (const fence of fences) {
-        parseExcalidrawSource(
-          fence.source,
-          `${filePath}#excalidraw-${fence.index + 1}`,
-        );
+        parseExcalidrawSource(fence.source, `${filePath}#excalidraw-${fence.index + 1}`);
       }
       return fences.length;
     }),

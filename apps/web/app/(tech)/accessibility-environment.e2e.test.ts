@@ -1,9 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { expectNoHorizontalOverflow } from "../../e2e-assertions";
 
-test("[성공] 접근성 환경에서도 문서 탐색과 focus 계약을 유지함", async ({
-  page,
-}) => {
+test("[성공] 접근성 환경에서도 문서 탐색과 focus 계약을 유지함", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({
     forcedColors: "active",

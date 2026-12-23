@@ -33,7 +33,7 @@ sourceUrl: https://news.hada.io/topic?id=32073
 
     ```bash
     rg -n "export.*Card|buttonVariants" packages/ui/src/components
-    pnpm exec shadcn info --json -c apps/web
+    vp exec shadcn info --json -c apps/web
     ```
 
     이 단계의 목적은 기억에 의존해 새 wrapper나 존재하지 않는 variant를 만들지 않는 데 있음
@@ -112,10 +112,10 @@ sourceUrl: https://news.hada.io/topic?id=32073
     ### 가까운 검사부터 실행함
 
     ```bash
-    pnpm run fmt:check
-    pnpm --filter @jongminchung/web run typecheck
-    pnpm --filter @jongminchung/web run test
-    pnpm --filter @jongminchung/web run build
+    vp fmt --check
+    vp run @jongminchung/web#typecheck
+    vp run @jongminchung/web#test
+    vp run @jongminchung/web#build
     ```
 
     화면이 달라졌다면 light·dark와 mobile·wide viewport를 확인함. 공용 primitive 자체를 수정했다면 UI package test와 다른 consumer build까지 범위를 넓힘

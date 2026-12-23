@@ -128,8 +128,8 @@ const SearchDialog = lazy(() =>
 같은 navigation에서 decode한 초기 JavaScript는 Home `673,144 bytes`, Tech `1,024,160 bytes`, Invest `823,237 bytes`임. 네트워크 전송량은 각각 `212,202`, `336,306`, `263,502 bytes`임. `initial-transfer-budget.json`은 전송량과 decode 상한을 독립 관리해 압축된 네트워크 비용과 parsing 입력을 혼동하지 않게 함
 
 ```bash
-pnpm --filter @jongminchung/web run build
-pnpm --filter @jongminchung/web exec playwright test app/initial-transfer.e2e.test.ts --project tech-chromium
+vp run @jongminchung/web#build
+vp exec --filter @jongminchung/web playwright test app/initial-transfer.e2e.test.ts --project tech-chromium
 ```
 
 ## 완료 조건

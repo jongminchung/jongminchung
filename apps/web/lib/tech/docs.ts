@@ -11,13 +11,7 @@ import {
 } from "../content-model.ts";
 
 export const registeredDocsCategoryIds = docsAreas;
-export const docsCategoryIds = [
-  "rke2spray",
-  "fe",
-  "be",
-  "k8s",
-  "vscode",
-] as const;
+export const docsCategoryIds = ["rke2spray", "fe", "be", "k8s", "vscode"] as const;
 export type DocsCategoryId = DocsArea;
 
 const docsCategoryRegistry = {
@@ -93,10 +87,7 @@ export function isDocsCategoryId(value: string): value is DocsCategoryId {
 }
 
 /** 지역화된 문서 영역 정보를 반환함 */
-export function getDocsCategory(
-  id: DocsCategoryId,
-  locale: Locale,
-): LocalizedDocsCategory {
+export function getDocsCategory(id: DocsCategoryId, locale: Locale): LocalizedDocsCategory {
   const category = docsCategoryRegistry[id];
   return Object.freeze({
     id,
@@ -129,8 +120,7 @@ export function documentsForDocsCategory(
     )
     .toSorted(
       (left, right) =>
-        documentKinds.indexOf(left.documentKind) -
-          documentKinds.indexOf(right.documentKind) ||
+        documentKinds.indexOf(left.documentKind) - documentKinds.indexOf(right.documentKind) ||
         displayTitleFor(left).localeCompare(displayTitleFor(right)),
     );
 }

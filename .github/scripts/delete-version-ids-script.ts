@@ -7,9 +7,7 @@ if (
   packageName === undefined ||
   packageVersion === undefined
 ) {
-  console.error(
-    "Usage: delete-version-ids-script.ts OWNER PACKAGE_NAME VERSION",
-  );
+  console.error("Usage: delete-version-ids-script.ts OWNER PACKAGE_NAME VERSION");
   process.exit(1);
 }
 const endpoint = `/users/${owner}/packages/npm/${packageName}/versions`;
@@ -24,16 +22,12 @@ if (result.status !== 0 && !output.includes("HTTP 404")) {
   process.exit(1);
 }
 if (result.status !== 0 || !output.trim()) {
-  console.log(
-    `No package version ${packageVersion} for ${packageName}; skipping deletion.`,
-  );
+  console.log(`No package version ${packageVersion} for ${packageName}; skipping deletion.`);
 } else {
   for (const versionId of result.stdout.split("\n").filter(Boolean)) {
-    const deletion = spawnSync(
-      "gh",
-      ["api", "--method", "DELETE", `${endpoint}/${versionId}`],
-      { stdio: "inherit" },
-    );
+    const deletion = spawnSync("gh", ["api", "--method", "DELETE", `${endpoint}/${versionId}`], {
+      stdio: "inherit",
+    });
     if (deletion.error) throw deletion.error;
     if (deletion.status !== 0) process.exit(deletion.status ?? 1);
   }

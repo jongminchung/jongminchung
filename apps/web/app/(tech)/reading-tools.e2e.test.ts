@@ -1,8 +1,5 @@
 import { expect, test } from "@playwright/test";
-import {
-  expectNoAccessibilityViolations,
-  expectNoHorizontalOverflow,
-} from "../../e2e-assertions";
+import { expectNoAccessibilityViolations, expectNoHorizontalOverflow } from "../../e2e-assertions";
 
 for (const [locale, mode, theme, width, forcedColors] of [
   ["ko", "docs", "light", 390, "none"],
@@ -16,10 +13,7 @@ for (const [locale, mode, theme, width, forcedColors] of [
   }, testInfo) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ forcedColors });
-    await page.addInitScript(
-      (value) => localStorage.setItem("tech-theme", value),
-      theme,
-    );
+    await page.addInitScript((value) => localStorage.setItem("tech-theme", value), theme);
     await page.goto(`/fixtures/reading-tools?locale=${locale}&mode=${mode}`);
     const details = page.locator("details");
     await expect(details).not.toHaveAttribute("open");
@@ -28,9 +22,7 @@ for (const [locale, mode, theme, width, forcedColors] of [
     await expect(details).toHaveAttribute("open", "");
     await details.getByRole("link").click();
     await expect(page).toHaveURL(/#showcase-(ko|en)-glossary-idempotency$/u);
-    await expect(
-      page.locator('dt[id$="-glossary-idempotency"]'),
-    ).toBeInViewport();
+    await expect(page.locator('dt[id$="-glossary-idempotency"]')).toBeInViewport();
     await expect(page.locator(".line.highlighted")).toHaveCount(1);
     await expect(page.locator("[data-line-numbers]").first()).toBeVisible();
     const groups = page.getByRole("group", {
@@ -67,8 +59,6 @@ test.describe("JavaScript 없는 읽기", () => {
     await expect(details).toHaveAttribute("open", "");
     await details.getByRole("link").click();
     await expect(page).toHaveURL(/#showcase-(ko|en)-glossary-idempotency$/u);
-    await expect(
-      page.locator('dt[id$="-glossary-idempotency"]'),
-    ).toBeInViewport();
+    await expect(page.locator('dt[id$="-glossary-idempotency"]')).toBeInViewport();
   });
 });

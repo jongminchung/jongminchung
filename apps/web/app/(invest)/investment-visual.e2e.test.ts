@@ -1,8 +1,5 @@
 import { expect, test } from "@playwright/test";
-import {
-  expectNoHorizontalOverflow,
-  expectPageToMatchScreenshot,
-} from "../../e2e-assertions";
+import { expectNoHorizontalOverflow, expectPageToMatchScreenshot } from "../../e2e-assertions";
 
 const cases = [
   {
@@ -24,8 +21,7 @@ const cases = [
   {
     name: "investment-note-mobile-light",
     path: "/ko/notes/reading-the-13f-difference",
-    heading:
-      "같은 13F라도 버핏, 드러켄밀러, 브리지워터는 전혀 다르게 읽어야 함",
+    heading: "같은 13F라도 버핏, 드러켄밀러, 브리지워터는 전혀 다르게 읽어야 함",
     width: 390,
     height: 844,
     theme: "light",
@@ -45,13 +41,8 @@ test.describe("Invest 시각 회귀", () => {
       );
       await page.goto(visualCase.path);
 
-      await expect(page.locator("html")).toHaveAttribute(
-        "data-theme",
-        visualCase.theme,
-      );
-      await expect(
-        page.getByRole("heading", { level: 1, name: visualCase.heading }),
-      ).toBeVisible();
+      await expect(page.locator("html")).toHaveAttribute("data-theme", visualCase.theme);
+      await expect(page.getByRole("heading", { level: 1, name: visualCase.heading })).toBeVisible();
       await expect(page.getByRole("main")).toBeVisible();
       await expectNoHorizontalOverflow(page);
       await expectPageToMatchScreenshot(page, `${visualCase.name}.png`);

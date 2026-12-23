@@ -2,11 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vite-plus/test";
 import { articleProseClassName, docsProseClassName } from "#lib/mdx-styles";
-import {
-  articleMdxComponents,
-  docsMdxComponents,
-  sharedMdxComponents,
-} from "#mdx-components";
+import { articleMdxComponents, docsMdxComponents, sharedMdxComponents } from "#mdx-components";
 import { Callout, Card, Step, Steps } from "./DocsMdxPrimitives";
 import { SharedMdxTable } from "./mdx-components";
 
@@ -67,11 +63,7 @@ describe("Docs MDX composition", () => {
 
   it("[성공] MDX 요소의 기본 스타일과 전달 className을 함께 유지함", () => {
     const html = renderToStaticMarkup(
-      createElement(
-        docsMdxComponents.p,
-        { className: "content-override" },
-        "Body",
-      ),
+      createElement(docsMdxComponents.p, { className: "content-override" }, "Body"),
     );
 
     expect(html).toContain("mt-0 mb-4");
@@ -82,11 +74,7 @@ describe("Docs MDX composition", () => {
   it("[성공] 비순서 목록 marker를 옅은 semantic 색상으로 표시함", () => {
     for (const component of [docsMdxComponents.ul, articleMdxComponents.ul]) {
       const html = renderToStaticMarkup(
-        createElement(
-          component,
-          null,
-          createElement("li", null, "Read documentation"),
-        ),
+        createElement(component, null, createElement("li", null, "Read documentation")),
       );
 
       expect(html).toContain("list-disc");
@@ -129,18 +117,12 @@ describe("Docs MDX composition", () => {
   });
 
   it("[성공] 한글과 영어에 서로 다른 읽기 리듬을 제공함", () => {
-    for (const className of [
-      articleProseClassName("ko"),
-      docsProseClassName("ko"),
-    ]) {
+    for (const className of [articleProseClassName("ko"), docsProseClassName("ko")]) {
       expect(className).toContain("break-keep");
       expect(className).toContain("leading-7");
     }
 
-    for (const className of [
-      articleProseClassName("en"),
-      docsProseClassName("en"),
-    ]) {
+    for (const className of [articleProseClassName("en"), docsProseClassName("en")]) {
       expect(className).toContain("leading-[1.6]");
       expect(className).toContain("tracking-normal");
     }

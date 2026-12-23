@@ -208,7 +208,7 @@ Updating a reference image approves a new UI; it does not fix a test. Narrow the
     From the repository root, first confirm what the current baseline detects.
 
     ```bash
-    pnpm --filter @jongminchung/web exec playwright test \
+    vp exec --filter @jongminchung/web playwright test \
       visual.e2e.test.ts \
       --project=tech-chromium \
       --grep "visual: overview-wide-light"
@@ -229,7 +229,7 @@ Updating a reference image approves a new UI; it does not fix a test. Narrow the
     Generate Linux CI baselines with the same Playwright and Chromium versions in a Linux environment.
 
     ```bash
-    pnpm --filter @jongminchung/web exec playwright test \
+    vp exec --filter @jongminchung/web playwright test \
       visual.e2e.test.ts \
       --project=tech-chromium \
       --grep "visual: overview-wide-light" \
@@ -246,7 +246,7 @@ Updating a reference image approves a new UI; it does not fix a test. Narrow the
     Run the same command without `--update-snapshots`. Then run all Tech visual tests to confirm that one baseline update did not hide a regression in another screen.
 
     ```bash
-    pnpm --filter @jongminchung/web exec playwright test \
+    vp exec --filter @jongminchung/web playwright test \
       visual.e2e.test.ts \
       --project=tech-chromium
     ```

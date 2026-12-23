@@ -19,10 +19,8 @@ interface NodeCopy {
   readonly name: string;
 }
 
-const figureClassName =
-  "relative my-6! overflow-hidden rounded-md border bg-card";
-const figureHeaderClassName =
-  "flex items-center justify-between gap-4 border-b px-4 py-[.8rem]";
+const figureClassName = "relative my-6! overflow-hidden rounded-md border bg-card";
+const figureHeaderClassName = "flex items-center justify-between gap-4 border-b px-4 py-[.8rem]";
 const eyebrowClassName =
   "m-0! font-mono text-[.72rem] font-[650] tracking-[.08em] text-muted-foreground uppercase";
 const canvasClassName = "relative p-[clamp(1rem,3vw,1.75rem)]";
@@ -114,8 +112,7 @@ const copy = {
           name: "External systems",
           detail: "GitHub, DNS, TCP load balancer and managed NFS",
         },
-        legend:
-          "Arrows show control and reconciliation relationships, not runtime packet flow",
+        legend: "Arrows show control and reconciliation relationships, not runtime packet flow",
       },
       container: {
         eyebrow: "C4 · Level 2 · Containers and ownership",
@@ -128,8 +125,7 @@ const copy = {
           },
           {
             name: "rke2spray",
-            detail:
-              "Ansible playbooks, roles, validation and lifecycle adapters",
+            detail: "Ansible playbooks, roles, validation and lifecycle adapters",
           },
           {
             name: "RKE2 API",
@@ -144,8 +140,7 @@ const copy = {
             detail: "Platform, data, observability, storage and routes",
           },
         ],
-        legend:
-          "The ownership boundary changes at Kubernetes API readiness; it does not disappear",
+        legend: "The ownership boundary changes at Kubernetes API readiness; it does not disappear",
       },
     },
     flow: {
@@ -159,8 +154,7 @@ const copy = {
         { name: "Reconcile", detail: "Argo CD sync waves" },
         { name: "Verify", detail: "Health and disruption contracts" },
       ],
-      legend:
-        "Animation explains order only; each transition is gated by executable checks",
+      legend: "Animation explains order only; each transition is gated by executable checks",
     },
     observability: {
       pipeline: {
@@ -262,8 +256,7 @@ const copy = {
           name: "외부 시스템",
           detail: "GitHub, DNS, TCP load balancer와 관리형 NFS로 구성됨",
         },
-        legend:
-          "화살표는 runtime packet 경로가 아니라 제어와 수렴 관계를 나타냄",
+        legend: "화살표는 runtime packet 경로가 아니라 제어와 수렴 관계를 나타냄",
       },
       container: {
         eyebrow: "C4 · Level 2 · 컨테이너와 소유권",
@@ -291,8 +284,7 @@ const copy = {
             detail: "플랫폼, 데이터, 관측성, 스토리지와 공개 경로",
           },
         ],
-        legend:
-          "소유권 경계는 Kubernetes API Ready 시점에 전환되며 사라지지 않음",
+        legend: "소유권 경계는 Kubernetes API Ready 시점에 전환되며 사라지지 않음",
       },
     },
     flow: {
@@ -306,8 +298,7 @@ const copy = {
         { name: "조정", detail: "Argo CD sync wave" },
         { name: "검증", detail: "Health와 장애 계약" },
       ],
-      legend:
-        "애니메이션은 순서만 설명하며 각 전이는 실행 가능한 검사로 통제됨",
+      legend: "애니메이션은 순서만 설명하며 각 전이는 실행 가능한 검사로 통제됨",
     },
     observability: {
       pipeline: {
@@ -445,9 +436,7 @@ function ArchitectureNode({
           : ({ "--architecture-delay": `${containerIndex}s` } as CSSProperties)
       }
     >
-      <strong className="block text-[.86rem] [overflow-wrap:anywhere]">
-        {nodeCopy.name}
-      </strong>
+      <strong className="block text-[.86rem] [overflow-wrap:anywhere]">{nodeCopy.name}</strong>
       <span className="mt-[.28rem] block text-[.72rem] leading-[1.45] text-muted-foreground">
         {nodeCopy.detail}
       </span>
@@ -459,10 +448,7 @@ function ArchitectureTimeline({
   flow,
   stages,
 }: {
-  readonly flow:
-    | "convergence"
-    | "observability-pipeline"
-    | "telemetry-storage-lifecycle";
+  readonly flow: "convergence" | "observability-pipeline" | "telemetry-storage-lifecycle";
   readonly stages: readonly NodeCopy[];
 }): React.JSX.Element {
   return (
@@ -474,9 +460,7 @@ function ArchitectureTimeline({
           key={stage.name}
           style={{ "--architecture-delay": `${index * 2}s` } as CSSProperties}
         >
-          <strong className="block text-[.78rem] [overflow-wrap:anywhere]">
-            {stage.name}
-          </strong>
+          <strong className="block text-[.78rem] [overflow-wrap:anywhere]">{stage.name}</strong>
           <span className="mt-[.3rem] block text-[.68rem] leading-[1.4] text-muted-foreground">
             {stage.detail}
           </span>
@@ -487,10 +471,7 @@ function ArchitectureTimeline({
 }
 
 /** C4 System Context 또는 Container 수준의 플랫폼 소유권 지도를 렌더링함 */
-export function C4ArchitectureMap({
-  level,
-  locale,
-}: C4ArchitectureMapProps): React.JSX.Element {
+export function C4ArchitectureMap({ level, locale }: C4ArchitectureMapProps): React.JSX.Element {
   if (level === "context") {
     const view = copy[locale].c4.context;
     return (
@@ -543,9 +524,7 @@ export function C4ArchitectureMap({
 }
 
 /** Inventory 검토부터 배포 검증까지 두 수렴 엔진의 순서를 애니메이션으로 렌더링함 */
-export function PlatformConvergenceFlow({
-  locale,
-}: ArchitectureVisualProps): React.JSX.Element {
+export function PlatformConvergenceFlow({ locale }: ArchitectureVisualProps): React.JSX.Element {
   const view = copy[locale].flow;
   return (
     <ArchitectureFigure
@@ -560,9 +539,7 @@ export function PlatformConvergenceFlow({
 }
 
 /** OTel 수집 지점부터 ClickHouse와 S3까지 인증·영속 telemetry 경로를 렌더링함 */
-export function ObservabilityPipelineFlow({
-  locale,
-}: ArchitectureVisualProps): React.JSX.Element {
+export function ObservabilityPipelineFlow({ locale }: ArchitectureVisualProps): React.JSX.Element {
   const view = copy[locale].observability.pipeline;
   return (
     <ArchitectureFigure
@@ -571,18 +548,13 @@ export function ObservabilityPipelineFlow({
       legend={view.legend}
       locale={locale}
     >
-      <ArchitectureTimeline
-        flow="observability-pipeline"
-        stages={view.stages}
-      />
+      <ArchitectureTimeline flow="observability-pipeline" stages={view.stages} />
     </ArchitectureFigure>
   );
 }
 
 /** ClickHouse telemetry part의 hot·압축·S3 cold·삭제 lifecycle을 렌더링함 */
-export function TelemetryStorageLifecycle({
-  locale,
-}: ArchitectureVisualProps): React.JSX.Element {
+export function TelemetryStorageLifecycle({ locale }: ArchitectureVisualProps): React.JSX.Element {
   const view = copy[locale].observability.lifecycle;
   return (
     <ArchitectureFigure
@@ -591,25 +563,16 @@ export function TelemetryStorageLifecycle({
       legend={view.legend}
       locale={locale}
     >
-      <ArchitectureTimeline
-        flow="telemetry-storage-lifecycle"
-        stages={view.stages}
-      />
+      <ArchitectureTimeline flow="telemetry-storage-lifecycle" stages={view.stages} />
     </ArchitectureFigure>
   );
 }
 
 /** 문서가 다루는 arc42 장과 각 장의 현재 근거를 요약함 */
-export function Arc42CoverageMap({
-  locale,
-}: ArchitectureVisualProps): React.JSX.Element {
+export function Arc42CoverageMap({ locale }: ArchitectureVisualProps): React.JSX.Element {
   const view = copy[locale].arc42;
   return (
-    <figure
-      aria-label={view.ariaLabel}
-      className={figureClassName}
-      style={figureStyle}
-    >
+    <figure aria-label={view.ariaLabel} className={figureClassName} style={figureStyle}>
       <div className={figureHeaderClassName}>
         <p className={eyebrowClassName}>{view.eyebrow}</p>
       </div>

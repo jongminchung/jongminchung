@@ -23,29 +23,22 @@ describe("remarkKrokiUrl", () => {
       ],
     });
     const image = tree.children[0];
-    const attributes =
-      image?.type === "mdxJsxFlowElement" ? image.attributes : [];
+    const attributes = image?.type === "mdxJsxFlowElement" ? image.attributes : [];
     const attribute = (name: string) =>
-      attributes.find(
-        (item) => item.type === "mdxJsxAttribute" && item.name === name,
-      );
+      attributes.find((item) => item.type === "mdxJsxAttribute" && item.name === name);
     const url = attribute("src")?.value;
     if (typeof url !== "string") throw new Error("Kroki URL is missing");
     const encoded = url.split("/").at(-1);
 
     expect(encoded).toBeDefined();
-    expect(
-      inflateSync(Buffer.from(encoded ?? "", "base64url")).toString("utf8"),
-    ).toBe(diagram);
+    expect(inflateSync(Buffer.from(encoded ?? "", "base64url")).toString("utf8")).toBe(diagram);
     expect(image).toMatchObject({
       attributes: expect.arrayContaining([
         { name: "alt", type: "mdxJsxAttribute", value: "Request flow" },
         {
           name: "src",
           type: "mdxJsxAttribute",
-          value: expect.stringMatching(
-            /^https:\/\/example\.com\/plantuml\/svg\/[A-Za-z0-9_-]+$/u,
-          ),
+          value: expect.stringMatching(/^https:\/\/example\.com\/plantuml\/svg\/[A-Za-z0-9_-]+$/u),
         },
         { name: "loading", type: "mdxJsxAttribute", value: "lazy" },
       ]),

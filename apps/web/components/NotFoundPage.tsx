@@ -1,5 +1,5 @@
 import type { Locale } from "#lib/site-routing";
-import Link from "#navigation";
+import { Link } from "#navigation";
 
 export const notFoundCopy = {
   en: {
@@ -22,17 +22,11 @@ export const notFoundCopy = {
 >;
 
 /** `NotFoundPage` 페이지 UI를 렌더링함 */
-export function NotFoundPage({
-  locale,
-}: {
-  readonly locale: Locale;
-}): React.JSX.Element {
+export function NotFoundPage({ locale }: { readonly locale: Locale }): React.JSX.Element {
   const text = notFoundCopy[locale];
   return (
     <main className="grid min-h-dvh min-h-screen place-content-center justify-items-start p-8">
-      <p className="m-0 [font-family:var(--font-family-code)] text-lg text-muted-foreground">
-        404
-      </p>
+      <p className="m-0 [font-family:var(--font-family-code)] text-lg text-muted-foreground">404</p>
       <h1 className="my-3 [font-family:var(--font-family-heading)] text-[36px] leading-[1.1] font-medium tracking-[-.025em]">
         {text.heading}
       </h1>

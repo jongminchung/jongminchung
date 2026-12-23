@@ -29,8 +29,7 @@ export function LocaleSwitcher({
   const targetHref = preserveCurrentPath
     ? pathname.replace(/^\/(?:ko|en)(?=\/|$)/u, `/${nextLocale}`)
     : href;
-  const label =
-    nextLocale === "en" ? t("switchToEnglish") : t("switchToKorean");
+  const label = nextLocale === "en" ? t("switchToEnglish") : t("switchToKorean");
   return (
     <a
       aria-label={compact ? `${nextLocale.toUpperCase()} · ${label}` : label}

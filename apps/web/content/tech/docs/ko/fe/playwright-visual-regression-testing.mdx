@@ -208,7 +208,7 @@ Playwright는 screenshot assertion에서 연속된 두 캡처가 같아질 때�
     저장소 root에서 현재 기준선이 무엇을 검출하는지 먼저 확인함
 
     ```bash
-    pnpm --filter @jongminchung/web exec playwright test \
+    vp exec --filter @jongminchung/web playwright test \
       visual.e2e.test.ts \
       --project=tech-chromium \
       --grep "visual: overview-wide-light"
@@ -229,7 +229,7 @@ Playwright는 screenshot assertion에서 연속된 두 캡처가 같아질 때�
     Linux CI 기준선은 같은 Playwright·Chromium 버전과 Linux 환경에서 생성함
 
     ```bash
-    pnpm --filter @jongminchung/web exec playwright test \
+    vp exec --filter @jongminchung/web playwright test \
       visual.e2e.test.ts \
       --project=tech-chromium \
       --grep "visual: overview-wide-light" \
@@ -246,7 +246,7 @@ Playwright는 screenshot assertion에서 연속된 두 캡처가 같아질 때�
     같은 명령에서 `--update-snapshots`를 제거하고 재실행함. 이후 전체 기술 시각 테스트를 실행해 한 기준선 변경이 다른 화면의 회귀를 숨기지 않았는지 확인함
 
     ```bash
-    pnpm --filter @jongminchung/web exec playwright test \
+    vp exec --filter @jongminchung/web playwright test \
       visual.e2e.test.ts \
       --project=tech-chromium
     ```

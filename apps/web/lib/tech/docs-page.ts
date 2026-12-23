@@ -1,9 +1,5 @@
 import { cache } from "react";
-import {
-  isLocale,
-  type DocsPageManifestEntry,
-  type Locale,
-} from "../content-model.ts";
+import { isLocale, type DocsPageManifestEntry, type Locale } from "../content-model.ts";
 import {
   loadDocsContent,
   readPublishedTechContent,
@@ -55,17 +51,12 @@ function movedDestination(
 ): string | undefined {
   if (id === undefined) return undefined;
   return (
-    content.docsPages.find((page) => page.locale === locale && page.id === id)
-      ?.href ??
-    content.blogPosts.find((post) => post.locale === locale && post.id === id)
-      ?.href
+    content.docsPages.find((page) => page.locale === locale && page.id === id)?.href ??
+    content.blogPosts.find((post) => post.locale === locale && post.id === id)?.href
   );
 }
 
-function legacyDocsDestination(
-  locale: Locale,
-  slugs: readonly string[],
-): string | null {
+function legacyDocsDestination(locale: Locale, slugs: readonly string[]): string | null {
   const [area, ...rest] = slugs;
   if (area === "architecture")
     return `/${locale}/docs/be${rest.length === 0 ? "" : `/${rest.join("/")}`}`;
@@ -85,13 +76,9 @@ export function resolveTechDocsPageFromContent(
 ): ResolvedTechDocsPage {
   if (!isLocale(localeValue)) return Object.freeze({ kind: "not-found" });
   const locale = localeValue;
-  if (
-    ["architecture", "tooling", "practices"].includes(slugs[0] ?? "") &&
-    slugs.length === 2
-  ) {
+  if (["architecture", "tooling", "practices"].includes(slugs[0] ?? "") && slugs.length === 2) {
     const destination = movedDestination(content, locale, slugs[1]);
-    if (destination !== undefined)
-      return Object.freeze({ kind: "redirect", destination });
+    if (destination !== undefined) return Object.freeze({ kind: "redirect", destination });
   }
   const legacyDestination = legacyDocsDestination(locale, slugs);
   if (legacyDestination !== null)
@@ -107,11 +94,7 @@ export function resolveTechDocsPageFromContent(
       ? Object.freeze({ kind: "not-found" })
       : Object.freeze({ kind: "redirect", destination });
   }
-  const alternatePage = docsPageAt(
-    content.docsPages,
-    alternateLocale(locale),
-    slugs,
-  );
+  const alternatePage = docsPageAt(content.docsPages, alternateLocale(locale), slugs);
   if (alternatePage === undefined)
     throw new Error(`Missing localized Docs counterpart for ${page.href}.`);
   const base = Object.freeze({
@@ -127,8 +110,7 @@ export function resolveTechDocsPageFromContent(
       kind: "landing",
       documents: Object.freeze(
         content.docsPages.filter(
-          (candidate) =>
-            candidate.locale === locale && candidate.area !== undefined,
+          (candidate) => candidate.locale === locale && candidate.area !== undefined,
         ),
       ),
     });
@@ -140,10 +122,7 @@ export function resolveTechDocsPageFromContent(
     return Object.freeze({ kind: "not-found" });
   const publicUrls = new Set(
     content.docsPages
-      .filter(
-        (candidate) =>
-          candidate.locale === locale && candidate.area === page.area,
-      )
+      .filter((candidate) => candidate.locale === locale && candidate.area === page.area)
       .map((candidate) => candidate.href),
   );
   return Object.freeze({
@@ -177,9 +156,7 @@ export async function loadResolvedTechDocsPage(
 ): Promise<LoadedDocument> {
   const compiled = await loadDocsContent(model.locale, [...model.slugs]);
   if (compiled === null)
-    throw new Error(
-      `Missing compiled docs content for ${model.locale}/${model.slugs.join("/")}.`,
-    );
+    throw new Error(`Missing compiled docs content for ${model.locale}/${model.slugs.join("/")}.`);
   return Object.freeze({
     metadata: model.page,
     Content: compiled.body,

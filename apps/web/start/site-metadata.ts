@@ -57,7 +57,6 @@ export const siteMetadata = {
       default: "Engineering Notes",
       template: "%s · Engineering Notes",
     },
-    description:
-      "Bilingual engineering articles organized as Handbook and Deep Dive series.",
+    description: "Bilingual engineering articles organized as Handbook and Deep Dive series.",
   },
 } satisfies Record<SiteId, Metadata>;

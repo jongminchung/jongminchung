@@ -1,14 +1,7 @@
 import { InvestmentCollection } from "#invest-components/InvestmentCollection";
-import {
-  investmentSourceKinds,
-  type InvestmentSourceKind,
-} from "#lib/invest/content";
+import { investmentSourceKinds, type InvestmentSourceKind } from "#lib/invest/content";
 import { getNotesBySource } from "#lib/invest/notes";
-import {
-  createInvestmentSourceHref,
-  sourceDescription,
-  sourceTitle,
-} from "#lib/invest/routing";
+import { createInvestmentSourceHref, sourceDescription, sourceTitle } from "#lib/invest/routing";
 import { createInvestmentCollectionMetadata } from "#lib/invest/seo";
 import { alternateLocale } from "#lib/locale";
 import { isLocale, type Locale } from "#lib/site-routing";

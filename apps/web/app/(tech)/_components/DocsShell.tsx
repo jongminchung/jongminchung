@@ -95,13 +95,7 @@ export function DocsShell({
             },
           ]}
         />
-        <ViewTransition
-          enter="auto"
-          exit="auto"
-          name="page-content"
-          share="auto"
-          update="auto"
-        >
+        <ViewTransition enter="auto" exit="auto" name="page-content" share="auto" update="auto">
           <div className="min-w-0">{children}</div>
         </ViewTransition>
         <EditorialFooter

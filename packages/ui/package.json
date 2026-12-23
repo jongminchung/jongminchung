@@ -43,10 +43,10 @@
   },
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
-    "prepack": "pnpm run build",
-    "publish:dry-run": "pnpm publish --dry-run --access public",
+    "prepack": "vp run build",
+    "publish:dry-run": "vp pm publish --dry-run --access public",
     "test": "vp test",
-    "test:node": "pnpm run build && node scripts/verify-exports.ts && node --conditions=source scripts/verify-exports.ts source",
+    "test:node": "vp run build && node scripts/verify-exports.ts && node --conditions=source scripts/verify-exports.ts source",
     "typecheck": "tsc --noEmit",
     "test:coverage": "vp test --coverage"
   },

@@ -27,12 +27,7 @@ export function ArticleCopyButton({
     };
   }, []);
 
-  const label =
-    state === "copied"
-      ? copiedLabel
-      : state === "failed"
-        ? failedLabel
-        : copyLabel;
+  const label = state === "copied" ? copiedLabel : state === "failed" ? failedLabel : copyLabel;
 
   const copyArticle = async (button: HTMLButtonElement): Promise<void> => {
     const article = button.closest("main");

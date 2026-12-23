@@ -14,10 +14,7 @@ export function RelatedDocuments({
   if (documents.length === 0) return null;
   const title = getTechMessages(locale).article.related;
   return (
-    <section
-      aria-labelledby="related-documentation"
-      className="mt-16 border-t pt-7"
-    >
+    <section aria-labelledby="related-documentation" className="mt-16 border-t pt-7">
       <h2
         className="mt-0 mb-[18px] text-[22px] font-[550] tracking-[-.015em]"
         id="related-documentation"
@@ -26,10 +23,7 @@ export function RelatedDocuments({
       </h2>
       <div className="grid grid-cols-3 gap-[14px] max-[760px]:grid-cols-1">
         {documents.map((document) => (
-          <EngineeringCard
-            item={toTechEditorialItem(document, locale)}
-            key={document.id}
-          />
+          <EngineeringCard item={toTechEditorialItem(document, locale)} key={document.id} />
         ))}
       </div>
     </section>

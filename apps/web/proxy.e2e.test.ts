@@ -4,12 +4,7 @@ test("[실패] 내부 경로와 알 수 없는 Host의 spoofing 요청을 거부
   siteRequest,
   playwright,
 }) => {
-  for (const pathname of [
-    "/sites/tech/en",
-    "/home/en",
-    "/tech/en",
-    "/invest/en",
-  ]) {
+  for (const pathname of ["/sites/tech/en", "/home/en", "/tech/en", "/invest/en"]) {
     expect((await siteRequest.get(pathname)).status()).toBe(404);
   }
   const unknown = await playwright.request.newContext({
@@ -26,9 +21,7 @@ test("[실패] 내부 경로와 알 수 없는 Host의 spoofing 요청을 거부
   await unknown.dispose();
 });
 
-test("[성공] 호스트를 사용하고 X-Forwarded-Host를 무시함", async ({
-  playwright,
-}) => {
+test("[성공] 호스트를 사용하고 X-Forwarded-Host를 무시함", async ({ playwright }) => {
   const spoofed = await playwright.request.newContext({
     baseURL: "http://127.0.0.1:3100",
     extraHTTPHeaders: {
@@ -50,9 +43,7 @@ test("[성공] 호스트를 사용하고 X-Forwarded-Host를 무시함", async (
   await allowed.dispose();
 });
 
-test("[성공] 각 사이트의 로캘 쿠키를 Accept-Language보다 우선함", async ({
-  playwright,
-}) => {
+test("[성공] 각 사이트의 로캘 쿠키를 Accept-Language보다 우선함", async ({ playwright }) => {
   for (const [host, cookie] of [
     ["jamie.localhost:3100", "home-locale=en"],
     ["tech.jamie.localhost:3100", "tech-locale=en"],
@@ -80,15 +71,13 @@ test("[성공] 각 사이트의 로캘 쿠키를 Accept-Language보다 우선함
       Host: "tech.jamie.localhost:3100",
     },
   });
-  expect(
-    (await negotiated.get("/", { maxRedirects: 0 })).headers().location,
-  ).toBe("http://tech.jamie.localhost:3100/ko");
+  expect((await negotiated.get("/", { maxRedirects: 0 })).headers().location).toBe(
+    "http://tech.jamie.localhost:3100/ko",
+  );
   await negotiated.dispose();
 });
 
-test("[성공] 모든 사이트의 404 문서를 요청 로캘로 제공함", async ({
-  browser,
-}) => {
+test("[성공] 모든 사이트의 404 문서를 요청 로캘로 제공함", async ({ browser }) => {
   for (const host of [
     "jamie.localhost:3100",
     "tech.jamie.localhost:3100",
@@ -108,9 +97,7 @@ test("[성공] 모든 사이트의 404 문서를 요청 로캘로 제공함", as
   }
 });
 
-test("[성공] 알려지지 않은 Host에서도 health endpoint를 제공함", async ({
-  playwright,
-}) => {
+test("[성공] 알려지지 않은 Host에서도 health endpoint를 제공함", async ({ playwright }) => {
   const health = await playwright.request.newContext({
     baseURL: "http://127.0.0.1:3100",
     extraHTTPHeaders: { Host: "unknown.example" },

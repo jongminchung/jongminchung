@@ -39,10 +39,7 @@ const searchTerms = new Map(
               page.data.description,
               ...page.data.tags,
               ...(page.data.apiSymbols ?? []),
-            ].flatMap(
-              (value) =>
-                normalizeSearchText(value).match(/[\p{L}\p{N}]+/gu) ?? [],
-            ),
+            ].flatMap((value) => normalizeSearchText(value).match(/[\p{L}\p{N}]+/gu) ?? []),
           ),
       ),
     ),
@@ -90,10 +87,7 @@ const docsSearch = createFromSource(publicDocsSource, {
     const breadcrumbs =
       page.data.area === undefined || page.data.documentKind === undefined
         ? ["Docs"]
-        : [
-            page.data.documentKind,
-            getDocsCategory(page.data.area, page.data.locale).title,
-          ];
+        : [page.data.documentKind, getDocsCategory(page.data.area, page.data.locale).title];
     return {
       id: page.url,
       title: page.data.title,
@@ -126,10 +120,7 @@ function emptyQueryResults(locale: Locale): readonly SortedResult[] {
   const docs = docsCategoryIds
     .map((area) => {
       const page = snapshot.publishedTech.docsPages.find(
-        (page) =>
-          page.locale === locale &&
-          page.area === area &&
-          page.id === `${area}-overview`,
+        (page) => page.locale === locale && page.area === area && page.id === `${area}-overview`,
       );
       return page === undefined ? undefined : { area, page };
     })
@@ -139,10 +130,7 @@ function emptyQueryResults(locale: Locale): readonly SortedResult[] {
       url: page.href,
       type: "page",
       content: displayTitleFor(page),
-      breadcrumbs: [
-        page.documentKind ?? "Docs",
-        getDocsCategory(area, locale).title,
-      ],
+      breadcrumbs: [page.documentKind ?? "Docs", getDocsCategory(area, locale).title],
     }));
   return interleaveSearchResults(blog, docs, blog.length + docs.length);
 }
@@ -153,10 +141,7 @@ export async function searchTechDocuments(
   locale: Locale,
   limit = 32,
 ): Promise<readonly SortedResult[]> {
-  const effectiveQuery = segmentSearchQuery(
-    query,
-    searchTerms.get(locale) ?? [],
-  );
+  const effectiveQuery = segmentSearchQuery(query, searchTerms.get(locale) ?? []);
   if (effectiveQuery.length === 0) return emptyQueryResults(locale);
   const [blogResults, docsResults] = await Promise.all([
     blogSearch.search(effectiveQuery, { locale, limit }),

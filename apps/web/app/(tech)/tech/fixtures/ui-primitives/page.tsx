@@ -12,8 +12,7 @@ export default function PrimitiveInteractionFixturePage(): React.JSX.Element {
     href: "#card-composition-title",
     title:
       "긴 한국어 제목에서도 기술 문서와 투자 리서치 카드의 읽기 흐름과 줄바꿈이 유지되는지 확인합니다",
-    description:
-      "동일한 콘텐츠로 이미지 비율, 메타데이터와 설명의 표현을 확인합니다.",
+    description: "동일한 콘텐츠로 이미지 비율, 메타데이터와 설명의 표현을 확인합니다.",
     publishedAt: "2026-09-06",
     kind: "문서",
     mediaSeed: "composition-preview",

@@ -5,7 +5,7 @@ import { createInvestmentCollectionMetadata } from "#lib/invest/seo";
 import { getInvestmentSeriesGuide } from "#lib/invest/series";
 import { alternateLocale } from "#lib/locale";
 import { isLocale } from "#lib/site-routing";
-import Link from "#navigation";
+import { Link } from "#navigation";
 import type { Metadata } from "#start/metadata";
 import { notFound } from "#start/navigation.server";
 import type { PageProps } from "#start/page-props";
@@ -29,9 +29,7 @@ export async function generateMetadata({
 }
 
 /** 학습 목차와 현재 공개된 투자 시리즈를 안내함. */
-export default async function SeriesIndex({
-  params,
-}: PageProps<"/invest/[locale]/series">) {
+export default async function SeriesIndex({ params }: PageProps<"/invest/[locale]/series">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const copy = getInvestmentSeriesGuide(locale);
@@ -46,15 +44,11 @@ export default async function SeriesIndex({
   return (
     <main className="mx-auto w-full max-w-[1200px] px-6 pt-[clamp(56px,7vw,88px)] pb-24 max-[680px]:px-4 max-[680px]:pt-10">
       <header className="max-w-[760px]">
-        <p className="text-xs font-medium tracking-[.02em] text-muted-foreground">
-          SERIES
-        </p>
+        <p className="text-xs font-medium tracking-[.02em] text-muted-foreground">SERIES</p>
         <h1 className="mt-4 text-[clamp(40px,5vw,56px)] leading-[1.1] font-semibold tracking-[-.04em]">
           {copy.title}
         </h1>
-        <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-          {copy.description}
-        </p>
+        <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{copy.description}</p>
       </header>
       <section aria-labelledby="curriculum-title" className="mt-14">
         <div className="flex flex-wrap items-center gap-3">
@@ -68,10 +62,7 @@ export default async function SeriesIndex({
         <ol className="mt-8 grid gap-x-10 md:grid-cols-2">
           {copy.chapters.map((chapter, index) => (
             <li key={chapter.title} className="border-t py-7">
-              <p
-                aria-hidden="true"
-                className="mb-3 font-mono text-sm text-muted-foreground"
-              >
+              <p aria-hidden="true" className="mb-3 font-mono text-sm text-muted-foreground">
                 {String(index + 1).padStart(2, "0")}
               </p>
               <h3 className="text-xl font-semibold">
@@ -83,9 +74,7 @@ export default async function SeriesIndex({
                 </Link>
               </h3>
               <p className="mt-3 leading-relaxed">{chapter.question}</p>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {chapter.topics}
-              </p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{chapter.topics}</p>
               <p className="mt-5 text-sm leading-relaxed">
                 <span className="font-medium">{copy.exercise}: </span>
                 {chapter.exercise}
@@ -95,10 +84,7 @@ export default async function SeriesIndex({
         </ol>
       </section>
       {series.length > 0 && (
-        <section
-          aria-labelledby="published-series-title"
-          className="mt-14 border-t pt-10"
-        >
+        <section aria-labelledby="published-series-title" className="mt-14 border-t pt-10">
           <h2 id="published-series-title" className="text-2xl font-semibold">
             {copy.published}
           </h2>

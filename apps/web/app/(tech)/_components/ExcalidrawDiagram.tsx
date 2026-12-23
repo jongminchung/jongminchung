@@ -1,7 +1,4 @@
-import {
-  excalidrawSvgSrc,
-  parseExcalidrawSource,
-} from "#lib/tech/excalidraw-scene";
+import { excalidrawSvgSrc, parseExcalidrawSource } from "#lib/tech/excalidraw-scene";
 
 interface ExcalidrawDiagramBaseProps {
   readonly ariaLabel?: string;
@@ -15,9 +12,7 @@ export interface ExcalidrawDiagramProps extends ExcalidrawDiagramBaseProps {
 }
 
 /** 정적 SVG 기반 Excalidraw 다이어그램을 렌더링함 */
-export function ExcalidrawDiagram(
-  props: ExcalidrawDiagramProps,
-): React.JSX.Element {
+export function ExcalidrawDiagram(props: ExcalidrawDiagramProps): React.JSX.Element {
   const scene = parseExcalidrawSource(props.source, "inline scene");
   const variant = props.variant ?? "embedded";
   const ariaLabel = props.ariaLabel ?? "Excalidraw diagram";

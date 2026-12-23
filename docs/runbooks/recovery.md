@@ -7,30 +7,30 @@ pnpm·Node·Vite+ 버전, 발생 URL·Host·언어, 마지막 정상 시점을 �
 
 ## 설치·검사 실패
 
-| 증상                          | 확인과 조치                                                                                                                                        | 다시 확인                          |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
-| frozen lockfile 설치 실패     | pnpm pin, manifest·workspace·lockfile diff 확인. 일반 작업에서 lockfile을 지워 해결하지 않는다. 의도한 의존성 변경이면 `pnpm install` 후 diff 검토 | `pnpm install --frozen-lockfile`   |
-| `.source` 또는 새 MDX 누락    | MDX 경로·schema 확인 후 Web `postinstall` 실행                                                                                                     | Web `typecheck`, `build`           |
-| route 타입 불일치             | 실제 내부 App Router 경로와 `PageProps` 인자 확인                                                                                                  | Web `typecheck`로 Next 타입 재생성 |
-| 번역·metadata·내부 링크 오류  | 오류에 나온 파일과 한영 쌍, [콘텐츠 절차](content.md) 확인                                                                                         | Web `test`, `build`                |
-| Client에서 `server-only` 오류 | `use client`부터 import를 추적해 서버 콘텐츠 로더를 가져오는 지점 수정                                                                             | Web `typecheck`, `build`           |
-| Knip 오류                     | import·script·catalog 사용처 확인. 생성 entry나 CLI인지 조사 후 선언 또는 사용처 수정                                                              | `pnpm run deadcode`                |
-| 커버리지 실패                 | 해당 workspace `vite.config.ts`과 누락된 동작 확인. 한 파일 실행으로 전체 coverage를 판단하지 않는다                                               | 해당 workspace `test:coverage`     |
-| `links:check`의 Docker 오류   | Docker 설치·daemon 접근 확인. 첫 실행은 이미지 다운로드 필요                                                                                       | `pnpm run links:check`             |
-| 전체 format 검사 실패         | 보고된 파일이 자신의 변경인지 확인하고 필요한 파일만 formatter 적용                                                                                | `pnpm run check`                   |
+| 증상                          | 확인과 조치                                                                                                                                      | 다시 확인                          |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------- |
+| frozen lockfile 설치 실패     | pnpm pin, manifest·workspace·lockfile diff 확인. 일반 작업에서 lockfile을 지워 해결하지 않는다. 의도한 의존성 변경이면 `vp install` 후 diff 검토 | `vp install --frozen-lockfile`     |
+| `.source` 또는 새 MDX 누락    | MDX 경로·schema 확인 후 Web `postinstall` 실행                                                                                                   | Web `typecheck`, `build`           |
+| route 타입 불일치             | 실제 내부 App Router 경로와 `PageProps` 인자 확인                                                                                                | Web `typecheck`로 Next 타입 재생성 |
+| 번역·metadata·내부 링크 오류  | 오류에 나온 파일과 한영 쌍, [콘텐츠 절차](content.md) 확인                                                                                       | Web `test`, `build`                |
+| Client에서 `server-only` 오류 | `use client`부터 import를 추적해 서버 콘텐츠 로더를 가져오는 지점 수정                                                                           | Web `typecheck`, `build`           |
+| Knip 오류                     | import·script·catalog 사용처 확인. 생성 entry나 CLI인지 조사 후 선언 또는 사용처 수정                                                            | `vp run deadcode`                  |
+| 커버리지 실패                 | 해당 workspace `vite.config.ts`과 누락된 동작 확인. 한 파일 실행으로 전체 coverage를 판단하지 않는다                                             | 해당 workspace `test:coverage`     |
+| `links:check`의 Docker 오류   | Docker 설치·daemon 접근 확인. 첫 실행은 이미지 다운로드 필요                                                                                     | `vp run links:check`               |
+| 전체 format 검사 실패         | 보고된 파일이 자신의 변경인지 확인하고 필요한 파일만 formatter 적용                                                                              | `vp run check`                     |
 
 검사 명령의 workspace 필터는 [시작 안내](start.md)를 따른다. 자동 수정 전
 `git diff`를 확인하고 다른 작업의 변경을 덮어쓰지 않는다.
 
 ## 브라우저 테스트 실패
 
-1. Chromium이 없으면 `pnpm exec playwright install --with-deps chromium`을 실행한다.
+1. Chromium이 없으면 `vp exec playwright install --with-deps chromium`을 실행한다.
 2. 로컬 3100 서버를 자신이 실행했는지 확인한다. Playwright는 기존 서버를 재사용하므로
    자신의 오래된 서버를 종료한 뒤 다시 실행한다.
 3. 실패한 테스트만 이름으로 재현한다. 아래 `검색할 테스트 이름`은 실제 실패 이름으로 바꾼다.
 
 ```sh
-pnpm --filter @jongminchung/web run test:e2e --grep '검색할 테스트 이름' --workers=1 --retries=1
+vp run @jongminchung/web#test:e2e --grep '검색할 테스트 이름' --workers=1 --retries=1
 ```
 
 4. `apps/web/test-results`의 screenshot·video·trace를 본다. trace는 첫 재시도에서

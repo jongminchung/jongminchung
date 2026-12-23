@@ -24,9 +24,7 @@ describe("기술 문서 카테고리", () => {
     expect(documentsForDocsCategory(documents, "rke2spray")).toHaveLength(7);
     expect(documentsForDocsCategory(documents, "fe").length).toBeGreaterThan(4);
     expect(
-      documentsForDocsCategory(documents, "k8s").every(
-        (document) => document.area === "k8s",
-      ),
+      documentsForDocsCategory(documents, "k8s").every((document) => document.area === "k8s"),
     ).toBe(true);
   });
 
@@ -36,17 +34,13 @@ describe("기술 문서 카테고리", () => {
     const grouped = groupDocsDocuments(documents, "fe", "en").flatMap(
       ({ documents: entries }) => entries,
     );
-    expect(grouped.map(({ id }) => id).toSorted()).toEqual(
-      expected.map(({ id }) => id).toSorted(),
-    );
+    expect(grouped.map(({ id }) => id).toSorted()).toEqual(expected.map(({ id }) => id).toSorted());
     expect(new Set(grouped.map(({ id }) => id)).size).toBe(grouped.length);
   });
 
   it("[성공] Playwright 시각 회귀 안내서를 FE 문서로 분류함", async () => {
     const documents = await getLocalizedDocsPages("ko");
-    const testing = groupDocsDocuments(documents, "fe", "ko").find(
-      ({ id }) => id === "how-to",
-    );
+    const testing = groupDocsDocuments(documents, "fe", "ko").find(({ id }) => id === "how-to");
 
     expect(testing?.label).toBe("How-to · 작업");
     expect(testing?.documents.map(({ id }) => id)).toContain(
@@ -57,9 +51,7 @@ describe("기술 문서 카테고리", () => {
   it("[성공] 허브·카테고리·본문 URL을 한 계약으로 생성함", () => {
     expect(createDocsHref("ko")).toBe("/ko/docs");
     expect(createDocsHref("ko", "fe")).toBe("/ko/docs/fe");
-    expect(createDocsHref("ko", "fe", "nextjs-16")).toBe(
-      "/ko/docs/fe/nextjs-16",
-    );
+    expect(createDocsHref("ko", "fe", "nextjs-16")).toBe("/ko/docs/fe/nextjs-16");
     expect(isDocsCategoryId("k8s")).toBe(true);
     expect(isDocsCategoryId("ansible")).toBe(true);
     expect(isDocsCategoryId("backend")).toBe(false);

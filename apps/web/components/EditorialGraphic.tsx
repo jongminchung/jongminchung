@@ -1,9 +1,5 @@
 /** `EditorialGraphic` 항목 메타데이터로 결정되는 외부 자산 없는 추상 그래픽임 */
-export function EditorialGraphic({
-  seed,
-}: {
-  readonly seed: string;
-}): React.JSX.Element {
+export function EditorialGraphic({ seed }: { readonly seed: string }): React.JSX.Element {
   const value = Array.from(seed).reduce(
     (total, character) => (total * 31 + character.charCodeAt(0)) % 9973,
     17,
@@ -40,9 +36,7 @@ export function EditorialGraphic({
       {[offset, 160 - offset / 3, 310 - offset].map((x, index) => (
         <circle
           cx={x}
-          cy={
-            index === 0 ? 188 : index === 1 ? 35 + offset : 120 + (value % 30)
-          }
+          cy={index === 0 ? 188 : index === 1 ? 35 + offset : 120 + (value % 30)}
           fill="var(--card)"
           key={x}
           r="5"

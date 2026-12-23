@@ -2,7 +2,7 @@ import { cn } from "@jongminchung/ui/lib/utils";
 import { displayTitleFor, type Locale } from "#lib/content-model";
 import type { LoadedDocument } from "#lib/documents";
 import { getTechMessages } from "#lib/tech/copy";
-import Link from "#navigation";
+import { Link } from "#navigation";
 
 function PageLink({
   direction,
@@ -25,12 +25,7 @@ function PageLink({
       )}
       href={document.href}
     >
-      <span
-        className={cn(
-          "grid w-full gap-0.5",
-          isPrevious ? "text-left" : "text-right",
-        )}
-      >
+      <span className={cn("grid w-full gap-0.5", isPrevious ? "text-left" : "text-right")}>
         <small className="text-[10px] font-medium text-primary uppercase">
           {isPrevious ? text.previous : text.next}
         </small>

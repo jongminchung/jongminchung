@@ -12,11 +12,7 @@ export async function WritingSection({ locale }: { readonly locale: Locale }) {
     invest: getInvestmentNotes(locale).slice(0, 3),
   };
   return (
-    <section
-      className="home-container home-section"
-      id="writing"
-      aria-labelledby="writing-title"
-    >
+    <section className="home-container home-section" id="writing" aria-labelledby="writing-title">
       <div className="home-section-heading">
         <h2 id="writing-title">{writing.title}</h2>
         <p>{writing.description}</p>

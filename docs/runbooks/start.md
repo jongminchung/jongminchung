@@ -13,9 +13,9 @@ AI 대화 기록이나 에이전트 skill을 읽어야만 알 수 있는 작업 
 
 ```sh
 node --version
-pnpm --version
-pnpm install --frozen-lockfile
-pnpm --filter @jongminchung/web run dev:tech
+vp --version
+vp install --frozen-lockfile
+vp run @jongminchung/web#dev:tech
 ```
 
 브라우저에서 `http://localhost:3000/ko`와 `http://localhost:3000/en`을 확인한다.
@@ -43,23 +43,23 @@ pnpm --filter @jongminchung/web run dev:tech
 
 | 변경                   | 실행할 검사                                                                           | 성공 판단                                          |
 | ---------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| `docs` Markdown만 수정 | `pnpm run check`, `pnpm run links:check`                                              | 형식·정적 검사와 로컬 링크·anchor 오류 없음        |
+| `docs` Markdown만 수정 | `vp run check`, `vp run links:check`                                                  | 형식·정적 검사와 로컬 링크·anchor 오류 없음        |
 | MDX 원본 수정          | Web `typecheck`, `test`, `build`                                                      | 번역·schema·본문·경로 검증 통과, 두 언어 화면 확인 |
 | Web 코드 수정          | Web `typecheck`, `test`, `test:e2e`, 루트 `check`                                     | 규칙 검사와 해당 브라우저 시나리오 통과            |
 | 공용 UI 수정           | UI `typecheck`, `test:coverage`, `test:node`, Web `typecheck`, 관련 E2E, 루트 `check` | 소스와 배포 import, 소비 화면 확인                 |
 | Oxfmt·Oxlint 설정 수정 | 루트 `check`                                                                          | 로컬 설정과 전체 검사 통과                         |
-| 의존성 또는 배포 변경  | `pnpm run check:full`, `pnpm run audit`, 대상 배포 사전 검증                          | 전체 검사와 보안 점검, 배포 대상 확인              |
+| 의존성 또는 배포 변경  | `vp run check:full`, `vp run audit`, 대상 배포 사전 검증                              | 전체 검사와 보안 점검, 배포 대상 확인              |
 
-표에서 Web 명령은 `pnpm --filter @jongminchung/web run <script>`, UI는
-`@jongminchung/ui` 필터를 사용한다.
-`pnpm run check`는 형식·정적 검사 → 타입 검사 → Knip → 커버리지 테스트와 Node
+표에서 Web 명령은 `vp run @jongminchung/web#<script>`, UI 명령은
+`vp run @jongminchung/ui#<script>`로 실행한다.
+`vp run check`는 형식·정적 검사 → 타입 검사 → Knip → 커버리지 테스트와 Node
 패키지 검증을 실행한다. `check:full`은 여기에 E2E를 더한다.
 
 Playwright 최초 실행에는 Chromium과 시스템 의존성이 필요하다.
 
 ```sh
-pnpm exec playwright install --with-deps chromium
-pnpm --filter @jongminchung/web run test:e2e --workers=2
+vp exec playwright install --with-deps chromium
+vp run @jongminchung/web#test:e2e --workers=2
 ```
 
 Playwright는 3100 포트에 서버가 없으면 테스트용 production build와 서버 시작을

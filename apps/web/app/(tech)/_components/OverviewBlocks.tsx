@@ -10,7 +10,7 @@ import {
 import { cn } from "@jongminchung/ui/lib/utils";
 import { ChevronRight } from "lucide-react";
 import type { Locale } from "#lib/content-model";
-import Link from "#navigation";
+import { Link } from "#navigation";
 
 const copy = {
   ko: {
@@ -21,16 +21,8 @@ const copy = {
     deepDive: "유지보수 시리즈 보기",
     steps: [
       ["1", "원칙을 맞춥니다", "협업과 도메인 설계의 기준을 먼저 공유합니다."],
-      [
-        "2",
-        "경계를 설명합니다",
-        "설계 선택과 공개 계약이 만들어지는 이유를 글로 남깁니다.",
-      ],
-      [
-        "3",
-        "기반까지 추적합니다",
-        "버전별 선택과 실패 원인을 Deep Dive에서 검증합니다.",
-      ],
+      ["2", "경계를 설명합니다", "설계 선택과 공개 계약이 만들어지는 이유를 글로 남깁니다."],
+      ["3", "기반까지 추적합니다", "버전별 선택과 실패 원인을 Deep Dive에서 검증합니다."],
     ],
     cards: [
       [
@@ -60,33 +52,19 @@ const copy = {
     ],
     open: "문서 열기",
     ctaTitle: "문서도 공개 API처럼 검증합니다.",
-    ctaBody:
-      "언어 쌍, 링크, 시리즈 순서와 검색 데이터를 빌드마다 함께 검사합니다.",
+    ctaBody: "언어 쌍, 링크, 시리즈 순서와 검색 데이터를 빌드마다 함께 검사합니다.",
     edit: "GitHub에서 함께 다듬기",
   },
   en: {
     eyebrow: "ENGINEERING NOTES",
-    title:
-      "Understand the problem, shape the model, and connect it to working code.",
+    title: "Understand the problem, shape the model, and connect it to working code.",
     lead: "Move from collaboration principles to platform behavior and failure cases through two focused series.",
     start: "Start with domain design",
     deepDive: "Browse maintainability",
     steps: [
-      [
-        "1",
-        "Align the principles",
-        "Share the collaboration and domain-design baseline first.",
-      ],
-      [
-        "2",
-        "Explain the boundary",
-        "Record why a design choice or public contract exists.",
-      ],
-      [
-        "3",
-        "Trace the foundation",
-        "Verify version choices and failures in the Deep Dives.",
-      ],
+      ["1", "Align the principles", "Share the collaboration and domain-design baseline first."],
+      ["2", "Explain the boundary", "Record why a design choice or public contract exists."],
+      ["3", "Trace the foundation", "Verify version choices and failures in the Deep Dives."],
     ],
     cards: [
       [
@@ -149,19 +127,13 @@ export function OverviewHero({ locale }: { readonly locale: Locale }) {
         </p>
         <div className="mt-8 flex flex-wrap gap-2.5">
           <Link
-            className={cn(
-              buttonVariants({ variant: "default", size: "lg" }),
-              "h-11 px-5",
-            )}
+            className={cn(buttonVariants({ variant: "default", size: "lg" }), "h-11 px-5")}
             href={`/${locale}/series/domain-driven-design`}
           >
             {text.start}
           </Link>
           <Link
-            className={cn(
-              buttonVariants({ variant: "outline", size: "lg" }),
-              "h-11 px-5",
-            )}
+            className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-11 px-5")}
             href={`/${locale}/series/frontend-maintainability`}
           >
             {text.deepDive}
@@ -253,10 +225,7 @@ export function OverviewCta({ locale }: { readonly locale: Locale }) {
         </p>
       </div>
       <a
-        className={cn(
-          buttonVariants({ variant: "default", size: "lg" }),
-          "h-11 px-5",
-        )}
+        className={cn(buttonVariants({ variant: "default", size: "lg" }), "h-11 px-5")}
         href="https://github.com/jongminchung/jongminchung"
         rel="noreferrer"
         target="_blank"

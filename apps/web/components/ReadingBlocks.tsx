@@ -33,21 +33,13 @@ export function Glossary({ className, ...props }: ComponentProps<"dl">) {
   return (
     <dl
       {...props}
-      className={cn(
-        "my-6 min-w-0 border-y py-4 [overflow-wrap:anywhere]",
-        className,
-      )}
+      className={cn("my-6 min-w-0 border-y py-4 [overflow-wrap:anywhere]", className)}
     />
   );
 }
 
 export function Term({ className, ...props }: ComponentProps<"dt">) {
-  return (
-    <dt
-      {...props}
-      className={cn("mt-5 scroll-mt-24 font-semibold first:mt-0", className)}
-    />
-  );
+  return <dt {...props} className={cn("mt-5 scroll-mt-24 font-semibold first:mt-0", className)} />;
 }
 
 export function Definition({ className, ...props }: ComponentProps<"dd">) {
@@ -85,9 +77,7 @@ export function CodeNote({
   return (
     <li className="min-w-0 pl-1 [overflow-wrap:anywhere]">
       <p className="m-0 mb-1 font-mono text-sm font-medium">{lines}</p>
-      <div className="[&>:first-child]:mt-0 [&>:last-child]:mb-0">
-        {children}
-      </div>
+      <div className="[&>:first-child]:mt-0 [&>:last-child]:mb-0">{children}</div>
     </li>
   );
 }
@@ -122,9 +112,7 @@ export function ComparisonItem({
       className="reading-code min-w-0 rounded-lg border bg-card p-4 [overflow-wrap:anywhere] text-card-foreground"
     >
       <p className="m-0 mb-3 border-b pb-2 font-medium">{title}</p>
-      <div className="min-w-0 [&>:first-child]:mt-0 [&>:last-child]:mb-0">
-        {children}
-      </div>
+      <div className="min-w-0 [&>:first-child]:mt-0 [&>:last-child]:mb-0">{children}</div>
     </div>
   );
 }
@@ -146,9 +134,7 @@ export function ExpectedResult({
         <CircleCheck aria-hidden="true" className="size-4 shrink-0" />
         {title}
       </p>
-      <div className="min-w-0 [&>:first-child]:mt-0 [&>:last-child]:mb-0">
-        {children}
-      </div>
+      <div className="min-w-0 [&>:first-child]:mt-0 [&>:last-child]:mb-0">{children}</div>
     </section>
   );
 }

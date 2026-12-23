@@ -22,21 +22,8 @@ const documentStatusSchema = z.enum(["stable", "deprecated", "experimental"]);
 
 const documentKindSchema = z.enum(documentKinds);
 
-export const docsAreas = [
-  "rke2spray",
-  "fe",
-  "be",
-  "k8s",
-  "vscode",
-  "ansible",
-] as const;
-export const publicDocsAreas = [
-  "rke2spray",
-  "fe",
-  "be",
-  "k8s",
-  "vscode",
-] as const;
+export const docsAreas = ["rke2spray", "fe", "be", "k8s", "vscode", "ansible"] as const;
+export const publicDocsAreas = ["rke2spray", "fe", "be", "k8s", "vscode"] as const;
 export const docsAreaSchema = z.enum(docsAreas);
 export type DocsArea = z.infer<typeof docsAreaSchema>;
 
@@ -144,8 +131,7 @@ function validateBlogMetadata(
     context.addIssue({
       code: "custom",
       path: value.series === undefined ? ["seriesOrder"] : ["series"],
-      message:
-        'metadata fields "series" and "seriesOrder" must be used together.',
+      message: 'metadata fields "series" and "seriesOrder" must be used together.',
     });
   }
   if (value.series !== undefined && !isSeriesId(value.series)) {
@@ -162,9 +148,7 @@ export const blogPostMetadataSchema = z
   .superRefine(validateBlogMetadata)
   .readonly();
 
-export const blogPostFrontmatterSchema = z
-  .strictObject(blogPostFrontmatterShape)
-  .readonly();
+export const blogPostFrontmatterSchema = z.strictObject(blogPostFrontmatterShape).readonly();
 
 export const docsPageFrontmatterSchema = z
   .strictObject({
@@ -208,9 +192,7 @@ export type DocsPageManifestEntry = DocsPageMetadata &
     slugs: readonly string[];
   }>;
 
-export type ContentManifestEntry =
-  | BlogPostManifestEntry
-  | DocsPageManifestEntry;
+export type ContentManifestEntry = BlogPostManifestEntry | DocsPageManifestEntry;
 
 function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -226,17 +208,10 @@ function parseMetadata<Output>(
 ): Output {
   if (isRecord(value)) {
     const supported = new Set(Object.keys(fields));
-    const unknownFields = Object.keys(value).filter(
-      (key) => !supported.has(key),
-    );
+    const unknownFields = Object.keys(value).filter((key) => !supported.has(key));
     if (unknownFields.length > 0)
-      throw new Error(
-        `${source}: unsupported metadata fields: ${unknownFields.join(", ")}.`,
-      );
-    if (
-      typeof value.locale === "string" &&
-      !localeSchema.safeParse(value.locale).success
-    ) {
+      throw new Error(`${source}: unsupported metadata fields: ${unknownFields.join(", ")}.`);
+    if (typeof value.locale === "string" && !localeSchema.safeParse(value.locale).success) {
       throw new Error(`${source}: unsupported locale "${value.locale}".`);
     }
   }
@@ -247,23 +222,12 @@ function parseMetadata<Output>(
 }
 
 /** Blog frontmatter를 검증된 공개 모델로 파싱함 */
-export function parseBlogPostMetadata(
-  value: unknown,
-  source = "blog post",
-): BlogPostMetadata {
-  return parseMetadata(
-    blogPostMetadataSchema,
-    blogPostMetadataShape,
-    value,
-    source,
-  );
+export function parseBlogPostMetadata(value: unknown, source = "blog post"): BlogPostMetadata {
+  return parseMetadata(blogPostMetadataSchema, blogPostMetadataShape, value, source);
 }
 
 /** Docs frontmatter를 검증된 공개 모델로 파싱함 */
-export function parseDocsPageMetadata(
-  value: unknown,
-  source = "docs page",
-): DocsPageMetadata {
+export function parseDocsPageMetadata(value: unknown, source = "docs page"): DocsPageMetadata {
   return parseMetadata(
     docsPageMetadataSchema,
     { ...docsOverviewMetadataShape, ...docsContentMetadataShape },
@@ -273,9 +237,7 @@ export function parseDocsPageMetadata(
 }
 
 /** 문서의 표시 제목을 반환함 */
-export function displayTitleFor(
-  document: Pick<DocMetadata, "displayTitle" | "title">,
-): string {
+export function displayTitleFor(document: Pick<DocMetadata, "displayTitle" | "title">): string {
   return document.displayTitle ?? document.title;
 }
 
@@ -285,11 +247,7 @@ export function createBlogPostHref(locale: Locale, id: string): string {
 }
 
 /** Docs canonical 경로를 생성함 */
-export function createDocsPageHref(
-  locale: Locale,
-  area?: DocsArea,
-  id?: string,
-): string {
+export function createDocsPageHref(locale: Locale, area?: DocsArea, id?: string): string {
   if (area === undefined) return `/${locale}/docs`;
   if (id === undefined) return `/${locale}/docs/${area}`;
   return `/${locale}/docs/${area}/${id}`;

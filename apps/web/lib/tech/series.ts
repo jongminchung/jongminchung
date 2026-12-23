@@ -1,9 +1,5 @@
 import { z } from "zod";
-import {
-  localeSchema,
-  nonEmptyTrimmedStringSchema,
-  type Locale,
-} from "../content-contracts.ts";
+import { localeSchema, nonEmptyTrimmedStringSchema, type Locale } from "../content-contracts.ts";
 
 const seriesIdSchema = z
   .string()

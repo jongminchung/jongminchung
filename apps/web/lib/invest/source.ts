@@ -87,17 +87,14 @@ export function readInvestmentNoteCollection(): readonly InvestmentNoteManifestE
 
 /** Fumadocs가 색인한 투자 노트 본문을 locale과 공개 ID로 조회함 */
 export async function loadInvestmentContent(locale: Locale, id: string) {
-  return (
-    (await investmentSource.getPage(["notes", id], locale)?.data.load()) ?? null
-  );
+  return (await investmentSource.getPage(["notes", id], locale)?.data.load()) ?? null;
 }
 
 let productionNotes: readonly InvestmentNoteManifestEntry[] | undefined;
 
 /** Invest 메타데이터만 검증하고 production에서 재사용함. 개발 중에는 콘텐츠 변경을 반영함. */
 export function readInvestmentNotes(): readonly InvestmentNoteManifestEntry[] {
-  if (process.env.NODE_ENV === "development")
-    return readInvestmentNoteCollection();
+  if (process.env.NODE_ENV === "development") return readInvestmentNoteCollection();
   productionNotes ??= readInvestmentNoteCollection();
   return productionNotes;
 }

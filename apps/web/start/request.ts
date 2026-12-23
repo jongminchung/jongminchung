@@ -8,17 +8,10 @@ import {
 } from "#lib/site-routing";
 
 export function requestSite(request: Request) {
-  const host = normalizeHost(
-    request.headers.get("host") ?? new URL(request.url).host,
-  );
+  const host = normalizeHost(request.headers.get("host") ?? new URL(request.url).host);
   return (
-    resolveSite(
-      host,
-      parseLocalSiteOverride(
-        process.env.NODE_ENV,
-        process.env.JAMIE_LOCAL_SITE,
-      ),
-    ) ?? (isVercelDeploymentHost(host) ? "tech" : null)
+    resolveSite(host, parseLocalSiteOverride(process.env.NODE_ENV, process.env.JAMIE_LOCAL_SITE)) ??
+    (isVercelDeploymentHost(host) ? "tech" : null)
   );
 }
 

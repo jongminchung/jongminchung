@@ -18,11 +18,7 @@ const modeIcon = {
 };
 
 /** `ThemeControl` UI 컴포넌트를 렌더링함 */
-export function ThemeControl({
-  labelTemplate,
-}: {
-  readonly labelTemplate: string;
-}) {
+export function ThemeControl({ labelTemplate }: { readonly labelTemplate: string }) {
   const { mode, setMode } = useTheme();
   const ModeIcon = modeIcon[mode];
   const label = labelTemplate.replace("{mode}", mode);

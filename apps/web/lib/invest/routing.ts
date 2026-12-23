@@ -19,18 +19,12 @@ const sourceLabels = {
 } as const;
 
 /** `sourceTitle` 투자 원자료 유형의 지역화된 제목을 반환함 */
-export function sourceTitle(
-  locale: Locale,
-  kind: InvestmentSourceKind,
-): string {
+export function sourceTitle(locale: Locale, kind: InvestmentSourceKind): string {
   return sourceLabels[locale][kind];
 }
 
 /** `sourceDescription` 원자료별 collection의 검색 설명을 반환함 */
-export function sourceDescription(
-  locale: Locale,
-  kind: InvestmentSourceKind,
-): string {
+export function sourceDescription(locale: Locale, kind: InvestmentSourceKind): string {
   const title = sourceTitle(locale, kind);
   return locale === "ko"
     ? `${title}을 바탕으로 투자 아이디어와 시장 구조를 분석한 글 모음`
@@ -54,10 +48,7 @@ export function investmentSeriesSlug(series: string): string {
 }
 
 /** `createInvestmentSeriesHref` 투자 series URL을 생성함 */
-export function createInvestmentSeriesHref(
-  locale: Locale,
-  series: string,
-): string {
+export function createInvestmentSeriesHref(locale: Locale, series: string): string {
   return `/${locale}/series/${encodeURIComponent(investmentSeriesSlug(series))}`;
 }
 
@@ -67,9 +58,6 @@ export function createInvestmentTagHref(locale: Locale, tag: string): string {
 }
 
 /** `createInvestmentSourceHref` 투자 source URL을 생성함 */
-export function createInvestmentSourceHref(
-  locale: Locale,
-  kind: InvestmentSourceKind,
-): string {
+export function createInvestmentSourceHref(locale: Locale, kind: InvestmentSourceKind): string {
   return `/${locale}/sources/${kind}`;
 }

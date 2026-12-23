@@ -31,9 +31,7 @@ for (const { site, path } of cases) {
     // 스크롤은 URL hash를 바꾸지 않아도 현재 읽는 제목을 갱신해야 한다.
     await page
       .locator(secondHref)
-      .evaluate((heading) =>
-        heading.scrollIntoView({ behavior: "instant", block: "start" }),
-      );
+      .evaluate((heading) => heading.scrollIntoView({ behavior: "instant", block: "start" }));
     // 한 화면에 여러 제목이 보일 수 있으므로 기존 Fumadocs 강조와의 일치를 검사한다.
     await expect(first).toHaveAttribute("data-active", "false");
     await expect(active).toHaveCount(1);

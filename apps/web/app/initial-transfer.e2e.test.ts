@@ -20,16 +20,11 @@ interface InitialTransferBudget {
 }
 
 const budget = JSON.parse(
-  await readFile(
-    resolve(import.meta.dirname, "../initial-transfer-budget.json"),
-    "utf8",
-  ),
+  await readFile(resolve(import.meta.dirname, "../initial-transfer-budget.json"), "utf8"),
 ) as InitialTransferBudget;
 
 for (const route of budget.routes) {
-  test(`initial transfer budget: ${route.site}/${route.locale}`, async ({
-    page,
-  }, testInfo) => {
+  test(`initial transfer budget: ${route.site}/${route.locale}`, async ({ page }, testInfo) => {
     // 측정 대상인 font·CSS·JS만 기다려 지연 이미지와 라우트 prefetch의 영향을 제외함.
     const pendingAssets = new Set<Request>();
     let lastAssetActivity = Date.now();
@@ -48,24 +43,16 @@ for (const route of budget.routes) {
     expect(response?.ok()).toBe(true);
     await page.evaluate(() => document.fonts.ready);
     await expect
-      .poll(
-        () => pendingAssets.size === 0 && Date.now() - lastAssetActivity >= 500,
-      )
+      .poll(() => pendingAssets.size === 0 && Date.now() - lastAssetActivity >= 500)
       .toBe(true);
     const measurement = await page.evaluate(() => {
-      const resources = performance.getEntriesByType(
-        "resource",
-      ) as PerformanceResourceTiming[];
+      const resources = performance.getEntriesByType("resource") as PerformanceResourceTiming[];
       const sum = (
         entries: readonly PerformanceResourceTiming[],
         field: "transferSize" | "decodedBodySize",
       ): number => entries.reduce((total, entry) => total + entry[field], 0);
-      const fonts = resources.filter((entry) =>
-        new URL(entry.name).pathname.endsWith(".woff2"),
-      );
-      const scripts = resources.filter((entry) =>
-        new URL(entry.name).pathname.endsWith(".js"),
-      );
+      const fonts = resources.filter((entry) => new URL(entry.name).pathname.endsWith(".woff2"));
+      const scripts = resources.filter((entry) => new URL(entry.name).pathname.endsWith(".js"));
       const stylesheets = resources.filter((entry) =>
         new URL(entry.name).pathname.endsWith(".css"),
       );
@@ -99,9 +86,7 @@ for (const route of budget.routes) {
     expect
       .soft(measurement.fontTransferBytes)
       .toBeLessThanOrEqual(route.maxInitialFontTransferBytes);
-    expect
-      .soft(measurement.fontDecodedBytes)
-      .toBeLessThanOrEqual(route.maxInitialFontDecodedBytes);
+    expect.soft(measurement.fontDecodedBytes).toBeLessThanOrEqual(route.maxInitialFontDecodedBytes);
     expect.soft(measurement.stylesheetRequests).toBeGreaterThan(0);
     expect
       .soft(measurement.stylesheetTransferBytes)

@@ -43,13 +43,8 @@ export function SearchProvider({
 
   useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
-      if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== "k")
-        return;
-      if (
-        event.defaultPrevented ||
-        document.querySelector('[aria-modal="true"]')
-      )
-        return;
+      if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== "k") return;
+      if (event.defaultPrevented || document.querySelector('[aria-modal="true"]')) return;
       event.preventDefault();
       findVisibleTrigger()?.focus();
       setOpen(true);

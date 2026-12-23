@@ -25,7 +25,7 @@ sourceUrl: https://news.hada.io/topic?id=32073
     ### live context를 수집함
 
     ```bash
-    pnpm exec shadcn info --json -c apps/web
+    vp exec shadcn info --json -c apps/web
     rg -n "@theme|@source|@custom-variant" packages/ui apps/web
     rg -n "@base-ui/react|#[0-9a-fA-F]{3,8}|(?:bg|text|border)-(?:slate|gray|zinc|neutral)-" apps/web
     ```
@@ -73,9 +73,9 @@ sourceUrl: https://news.hada.io/topic?id=32073
     ### shadcn source 변경을 preview함
 
     ```bash
-    pnpm exec shadcn docs button -c apps/web
-    pnpm exec shadcn add button --dry-run -c apps/web
-    pnpm exec shadcn add button --diff button.tsx -c apps/web
+    vp exec shadcn docs button -c apps/web
+    vp exec shadcn add button --dry-run -c apps/web
+    vp exec shadcn add button --diff button.tsx -c apps/web
     ```
 
     upstream 접근성·API 변화와 local variant를 구분해 필요한 부분만 병합함. local 수정이 있는 계층에는 `--overwrite`를 기본값으로 사용하지 않음
@@ -86,11 +86,11 @@ sourceUrl: https://news.hada.io/topic?id=32073
     ### owner에 비례해 검증함
 
     ```bash
-    pnpm run fmt:check
-    pnpm run lint
-    pnpm --filter @jongminchung/web run typecheck
-    pnpm --filter @jongminchung/web run test
-    pnpm --filter @jongminchung/web run build
+    vp fmt --check
+    vp lint
+    vp run @jongminchung/web#typecheck
+    vp run @jongminchung/web#test
+    vp run @jongminchung/web#build
     ```
 
     primitive 동작이 바뀌면 keyboard, focus, accessible name과 dismissal을 확인하고, token이 바뀌면 모든 consumer의 light·dark 결과를 확인함

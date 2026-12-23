@@ -1,11 +1,6 @@
 import type { Locale } from "../content-contracts.ts";
 
-export const documentKinds = [
-  "tutorial",
-  "how-to",
-  "reference",
-  "explanation",
-] as const;
+export const documentKinds = ["tutorial", "how-to", "reference", "explanation"] as const;
 
 export type DocumentKind = (typeof documentKinds)[number];
 

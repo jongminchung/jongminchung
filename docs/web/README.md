@@ -10,8 +10,8 @@
 ## 먼저 실행하기
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm --filter @jongminchung/web run dev:tech
+vp install --frozen-lockfile
+vp run @jongminchung/web#dev:tech
 ```
 
 `http://localhost:3000/en` 또는 `/ko`에서 확인한다. Home과 Invest는 각각
@@ -88,12 +88,12 @@ content/**/*.mdx + source.config.ts
 
 ## 생성물을 직접 수정하지 않기
 
-| 생성물                                    | 원본                                        | 다시 만드는 명령                                  |
-| ----------------------------------------- | ------------------------------------------- | ------------------------------------------------- |
-| `.source/`                                | MDX와 `source.config.ts`                    | `pnpm --filter @jongminchung/web run postinstall` |
-| `.next/types/`                            | `app/`의 route                              | `pnpm --filter @jongminchung/web run typecheck`   |
-| `generated/`, `public/excalidraw-assets/` | `public/diagrams/`와 MDX의 Excalidraw scene | Web `dev` 또는 `build`                            |
-| Playwright 기준 이미지                    | 브라우저 렌더링                             | 의도한 디자인 변경에서만 diff 검토 후 갱신        |
+| 생성물                                    | 원본                                        | 다시 만드는 명령                           |
+| ----------------------------------------- | ------------------------------------------- | ------------------------------------------ |
+| `.source/`                                | MDX와 `source.config.ts`                    | `vp run @jongminchung/web#postinstall`     |
+| `.next/types/`                            | `app/`의 route                              | `vp run @jongminchung/web#typecheck`       |
+| `generated/`, `public/excalidraw-assets/` | `public/diagrams/`와 MDX의 Excalidraw scene | Web `dev` 또는 `build`                     |
+| Playwright 기준 이미지                    | 브라우저 렌더링                             | 의도한 디자인 변경에서만 diff 검토 후 갱신 |
 
 새 MDX 파일이 조회되지 않으면 `.source/`를 재생성한다. Excalidraw는 build 전에 SVG를
 생성한다. 검색은 별도 JSON 파일을 편집하지 않고 locale별 검색 route에서 제공한다.
@@ -103,14 +103,14 @@ content/**/*.mdx + source.config.ts
 
 ```sh
 # Web 타입과 규칙부터 확인
-pnpm --filter @jongminchung/web run typecheck
-pnpm --filter @jongminchung/web run test
+vp run @jongminchung/web#typecheck
+vp run @jongminchung/web#test
 
 # 저장소 공통 검사
-pnpm run check
+vp run check
 
 # production build와 세 사이트의 브라우저·시각 회귀 검사
-pnpm --filter @jongminchung/web run test:e2e --workers=2
+vp run @jongminchung/web#test:e2e --workers=2
 ```
 
 Playwright는 3100 포트에 테스트 서버가 없으면 fixture를 포함한 production build 후

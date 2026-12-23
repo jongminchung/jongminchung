@@ -1,9 +1,5 @@
 import { EditorialIndex } from "#components/EditorialIndex";
-import {
-  documentKinds,
-  type ContentManifestEntry,
-  type Locale,
-} from "#lib/content-model";
+import { documentKinds, type ContentManifestEntry, type Locale } from "#lib/content-model";
 import {
   parseEditorialQuery,
   type EditorialCopy,
@@ -38,8 +34,7 @@ const copy: Record<Locale, EditorialCopy> = {
   en: {
     eyebrow: "ENGINEERING NOTES",
     title: "Engineering",
-    description:
-      "Stories about the technology and people building understandable software.",
+    description: "Stories about the technology and people building understandable software.",
     all: "All articles",
     newest: "Newest",
     oldest: "Oldest",
@@ -68,9 +63,7 @@ export function BlogIndex({
   readonly documents: readonly ContentManifestEntry[];
   readonly searchParams: EditorialSearchParams;
 }): React.JSX.Element {
-  const items = documents.map((document) =>
-    toTechEditorialItem(document, locale),
-  );
+  const items = documents.map((document) => toTechEditorialItem(document, locale));
   return (
     <EditorialIndex
       copy={copy[locale]}

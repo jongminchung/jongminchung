@@ -1,10 +1,7 @@
 import { InvestmentCollection } from "#invest-components/InvestmentCollection";
 import { investmentSeriesDescription } from "#lib/invest/copy";
 import { getNotesBySeriesSlug } from "#lib/invest/notes";
-import {
-  createInvestmentSeriesHref,
-  investmentSeriesSlug,
-} from "#lib/invest/routing";
+import { createInvestmentSeriesHref, investmentSeriesSlug } from "#lib/invest/routing";
 import { createInvestmentCollectionMetadata } from "#lib/invest/seo";
 import { alternateLocale } from "#lib/locale";
 import { isLocale, type Locale } from "#lib/site-routing";
@@ -45,10 +42,7 @@ export async function generateMetadata({
     ...(alternateNotes.length < 2
       ? {}
       : {
-          alternatePathname: createInvestmentSeriesHref(
-            otherLocale,
-            collection.title,
-          ),
+          alternatePathname: createInvestmentSeriesHref(otherLocale, collection.title),
         }),
     index: collection.notes.length >= 2,
   });

@@ -15,7 +15,7 @@
 
 - **Playwright는 production build에서 실제 HTTP 응답, hydration, browser API, 사용자 흐름을 검증하는 데 사용함**
   - 근거: Next.js는 실제 Next.js application을 대상으로 하는 Playwright E2E에는 서버가 필요하며, production code 대상으로 실행할 것을 권장함
-  - 사례: `apps/web/playwright.config.ts`의 `pnpm run build` 후 `pnpm run start` 구성은 이 경계에 부합함
+  - 사례: `apps/web/playwright.config.ts`의 `vp run build` 후 `vp run start` 구성은 이 경계에 부합함
   - 참고: [Next.js Playwright 가이드](https://nextjs.org/docs/pages/guides/testing/playwright)
 
 - **UI assertion은 role·label·visible result를 우선하고 implementation selector는 최후 수단으로 사용함**
@@ -116,15 +116,15 @@
 ## 실행 원칙
 
 - **문서·라우팅·query rule 변경은 Vite+ test 관련 범위를 먼저 실행함**
-  - 명령: `pnpm --filter @jongminchung/web run test`
+  - 명령: `vp run @jongminchung/web#test`
   - 근거: 빠른 규칙 검증으로 오류 위치를 콘텐츠 schema·routing·생성물 중 하나로 좁힐 수 있음
 
 - **route, Client Component, browser storage, MDX rendering 변경은 E2E를 추가 실행함**
-  - 명령: `pnpm --filter @jongminchung/web run test:e2e`
+  - 명령: `vp run @jongminchung/web#test:e2e`
   - 근거: Next.js 공식 가이드의 production server 기반 E2E 경계와 일치함
 
 - **의도한 UI 변경에서만 visual snapshot을 검토·갱신함**
-  - 명령: `pnpm --filter @jongminchung/web run test:e2e -- visual.e2e.test.ts` 또는 `pnpm --filter @jongminchung/web run test:e2e -- --update-snapshots`
+  - 명령: `vp run @jongminchung/web#test:e2e visual.e2e.test.ts` 또는 `vp run @jongminchung/web#test:e2e --update-snapshots`
   - 근거: snapshot은 기능 계약의 대체물이 아니라 시각 변경의 검토 보조 수단임
   - 기준: `*-actual.png`, `*-expected.png`, `*-diff.png`을 검토한 뒤 의도한 변경만 갱신함
 
@@ -135,7 +135,7 @@
 
 - **실패 분석에는 Playwright 산출물을 사용함**
   - CI: 첫 재시도에서 trace를 기록하고, 실패한 test의 screenshot·video와 HTML report를 생성함
-  - 로컬: `pnpm exec playwright test --config apps/web/playwright.config.ts --debug` 또는 `pnpm exec playwright show-report apps/web/playwright-report`로 재현·분석함
+  - 로컬: `vp exec playwright test --config apps/web/playwright.config.ts --debug` 또는 `vp exec playwright show-report apps/web/playwright-report`로 재현·분석함
 
 ## 공식 참고 문서
 

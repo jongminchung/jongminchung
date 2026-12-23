@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  AnchorProvider,
-  TOCItem,
-  type TOCItemType,
-  useActiveAnchor,
-} from "fumadocs-core/toc";
+import { AnchorProvider, TOCItem, type TOCItemType, useActiveAnchor } from "fumadocs-core/toc";
 import { BackToTopButton } from "./BackToTopButton";
 
 function OutlineItems({ items }: { readonly items: readonly TOCItemType[] }) {
@@ -49,9 +44,7 @@ export function DocumentOutline({
     readonly onThisPage: string;
   };
 }): React.JSX.Element {
-  const outlineItems = items.filter(
-    ({ depth }) => depth >= 2 && depth <= maxDepth,
-  );
+  const outlineItems = items.filter(({ depth }) => depth >= 2 && depth <= maxDepth);
 
   return (
     <AnchorProvider toc={outlineItems} single>

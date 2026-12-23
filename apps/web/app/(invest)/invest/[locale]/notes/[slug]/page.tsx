@@ -1,9 +1,5 @@
 import { InvestmentNotePage } from "#invest-components/InvestmentNotePage";
-import {
-  findInvestmentNote,
-  getInvestmentNotes,
-  loadInvestmentNote,
-} from "#lib/invest/notes";
+import { findInvestmentNote, getInvestmentNotes, loadInvestmentNote } from "#lib/invest/notes";
 import { alternateLocale, getLocaleProtocol } from "#lib/locale";
 import { isLocale, siteOrigins } from "#lib/site-routing";
 import { articleMdxComponents } from "#mdx-components";

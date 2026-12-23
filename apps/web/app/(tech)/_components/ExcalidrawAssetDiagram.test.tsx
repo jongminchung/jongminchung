@@ -3,10 +3,7 @@ import { resolve } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vite-plus/test";
 import { excalidrawSceneId } from "#lib/tech/excalidraw-scene";
-import {
-  ExcalidrawAssetDiagram,
-  preparedExcalidrawAssetId,
-} from "./ExcalidrawAssetDiagram";
+import { ExcalidrawAssetDiagram, preparedExcalidrawAssetId } from "./ExcalidrawAssetDiagram";
 
 const appRoot = process.cwd().endsWith("/apps/web")
   ? process.cwd()
@@ -18,10 +15,7 @@ describe("MDX standalone Excalidraw asset", () => {
     "생성 SVG ID가 %s 원본 hash와 일치함",
     async (slug) => {
       const src = `/diagrams/${slug}.excalidraw`;
-      const source = await readFile(
-        resolve(diagramsRoot, `${slug}.excalidraw`),
-        "utf8",
-      );
+      const source = await readFile(resolve(diagramsRoot, `${slug}.excalidraw`), "utf8");
 
       expect(preparedExcalidrawAssetId(src)).toBe(excalidrawSceneId(source));
     },

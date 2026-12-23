@@ -120,8 +120,7 @@ const messages = {
     docs: {
       eyebrow: "ENGINEERING DOCUMENTATION",
       title: "Docs",
-      description:
-        "업무 중 다시 찾을 기술 지식을 주제와 학습 순서에 따라 탐색할 수 있는 문서 모음",
+      description: "업무 중 다시 찾을 기술 지식을 주제와 학습 순서에 따라 탐색할 수 있는 문서 모음",
       categories: "문서 분야",
       allCategories: "모든 문서 분야",
       explore: "문서 살펴보기",
@@ -220,8 +219,7 @@ const messages = {
     },
     metadata: {
       blogTitle: "Engineering Blog",
-      blogDescription:
-        "Technical articles about building understandable software.",
+      blogDescription: "Technical articles about building understandable software.",
       seriesTitle: "Blog Series",
       seriesDescription: "Ordered collections of engineering blog articles.",
       showcaseTitle: "Animation & MDX Showcase",

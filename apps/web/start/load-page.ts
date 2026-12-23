@@ -11,12 +11,7 @@ export const getPage = createServerFn()
   .handler(async ({ data }) => {
     const site = requestSite(getRequest());
     if (!site) throw notFound();
-    const { content, ...page } = await loadPage(
-      site,
-      data.pathname,
-      data.search,
-    );
-    if (page.missing && !getRequest().headers.has("x-tsr-serverFn"))
-      setResponseStatus(404);
+    const { content, ...page } = await loadPage(site, data.pathname, data.search);
+    if (page.missing && !getRequest().headers.has("x-tsr-serverFn")) setResponseStatus(404);
     return { ...page, content: await renderServerComponent(content) };
   });

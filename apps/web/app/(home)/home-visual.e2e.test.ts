@@ -1,8 +1,5 @@
 import { expect, test } from "@playwright/test";
-import {
-  expectNoHorizontalOverflow,
-  expectPageToMatchScreenshot,
-} from "../../e2e-assertions";
+import { expectNoHorizontalOverflow, expectPageToMatchScreenshot } from "../../e2e-assertions";
 
 const cases = [
   {
@@ -48,10 +45,7 @@ test.describe("Home 시각 회귀", () => {
       );
       await page.goto(`/${visualCase.locale}`);
 
-      await expect(page.locator("html")).toHaveAttribute(
-        "data-theme",
-        visualCase.theme,
-      );
+      await expect(page.locator("html")).toHaveAttribute("data-theme", visualCase.theme);
       await expect(
         page.getByRole("button", {
           name: `${visualCase.locale === "ko" ? "테마" : "Theme"}: ${visualCase.theme}`,

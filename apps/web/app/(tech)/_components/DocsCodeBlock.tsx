@@ -27,9 +27,7 @@ export function DocsCodeBlock({
   const regionId = useId();
   const pre = useRef<HTMLPreElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">(
-    "idle",
-  );
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
   useEffect(
     () => () => {
       if (timer.current !== null) clearTimeout(timer.current);
@@ -40,9 +38,7 @@ export function DocsCodeBlock({
   const copy = async () => {
     try {
       const source = pre.current?.cloneNode(true) as HTMLPreElement | undefined;
-      source
-        ?.querySelectorAll(".nd-copy-ignore")
-        .forEach((node) => node.replaceWith("\n"));
+      source?.querySelectorAll(".nd-copy-ignore").forEach((node) => node.replaceWith("\n"));
       await navigator.clipboard.writeText(source?.textContent ?? "");
       setCopyState("copied");
     } catch {
@@ -61,11 +57,7 @@ export function DocsCodeBlock({
         onClick={() => void copy()}
         aria-live="polite"
       >
-        {copyState === "copied" ? (
-          <Check aria-hidden="true" />
-        ) : (
-          <Copy aria-hidden="true" />
-        )}
+        {copyState === "copied" ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
         <span className="sr-only">
           {copyState === "copied"
             ? "Copied Text"
@@ -102,19 +94,13 @@ export function DocsCodeBlock({
           {copyButton}
         </div>
       ) : copyButton ? (
-        <div className="absolute top-1 right-1 z-10 rounded-md bg-card/90">
-          {copyButton}
-        </div>
+        <div className="absolute top-1 right-1 z-10 rounded-md bg-card/90">{copyButton}</div>
       ) : null}
       <div
         /* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Make horizontal code scrolling available to the keyboard. */
         tabIndex={0}
         role="region"
-        aria-label={
-          title
-            ? `Code block: ${title} (${regionId})`
-            : `Code block ${regionId}`
-        }
+        aria-label={title ? `Code block: ${title} (${regionId})` : `Code block ${regionId}`}
         {...viewportProps}
         className={cn(
           "max-h-[600px] overflow-auto py-3.5 focus-visible:outline-2 focus-visible:-outline-offset-2",

@@ -9,13 +9,9 @@ describe("standalone Excalidraw assets", () => {
     const assets = await listStandaloneExcalidrawAssets();
     const filenames = assets.map(({ filename }) => filename);
     expect(filenames).toContain("operating-system.excalidraw");
-    expect(filenames).toEqual(
-      [...filenames].sort((a, b) => a.localeCompare(b)),
-    );
+    expect(filenames).toEqual([...filenames].sort((a, b) => a.localeCompare(b)));
     expect(Object.isFrozen(assets)).toBe(true);
-    expect(
-      await findStandaloneExcalidrawAsset("operating-system"),
-    ).toMatchObject({
+    expect(await findStandaloneExcalidrawAsset("operating-system")).toMatchObject({
       filename: "operating-system.excalidraw",
       src: "/diagrams/operating-system.excalidraw",
     });

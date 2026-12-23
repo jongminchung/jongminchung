@@ -11,5 +11,4 @@ export function localeFontClassName(locale: Locale): string {
 }
 
 /** locale route가 공유하는 dynamic subset stylesheet 경로임 */
-export const pretendardStylesheetHref =
-  "/fonts/pretendard-variable/dynamic-subset.css";
+export const pretendardStylesheetHref = "/fonts/pretendard-variable/dynamic-subset.css";

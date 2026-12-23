@@ -1,23 +1,13 @@
 import { Table, TableCell, TableHead } from "@jongminchung/ui/components/table";
 import { cn } from "@jongminchung/ui/lib/utils";
 import type { MDXComponents } from "mdx/types";
-import {
-  isValidElement,
-  type ComponentProps,
-  type HTMLAttributes,
-  type ReactNode,
-} from "react";
+import { isValidElement, type ComponentProps, type HTMLAttributes, type ReactNode } from "react";
 import { classifyMdxCodeBlock } from "#lib/mdx-code";
 import { DocsCodeBlock } from "./DocsCodeBlock";
 import { Callout, Card, Cards, Step, Steps } from "./DocsMdxPrimitives";
 import { ExcalidrawAssetDiagram } from "./ExcalidrawAssetDiagram";
 import { ExcalidrawDiagram } from "./ExcalidrawDiagram";
-import {
-  OverviewCards,
-  OverviewCta,
-  OverviewHero,
-  QuickStart,
-} from "./OverviewBlocks";
+import { OverviewCards, OverviewCta, OverviewHero, QuickStart } from "./OverviewBlocks";
 
 /* oxlint-disable jsx-a11y/no-noninteractive-tabindex -- Horizontal table scrollers need Safari keyboard access. */
 
@@ -27,16 +17,9 @@ interface CodeElementProps {
 }
 
 /** Blog와 Docs에서 사용하는 코드 블록을 렌더링함 */
-function SharedMdxPre({
-  ref: _ref,
-  children,
-  ...props
-}: ComponentProps<"pre">) {
+function SharedMdxPre({ ref: _ref, children, ...props }: ComponentProps<"pre">) {
   if (isValidElement<CodeElementProps>(children)) {
-    const block = classifyMdxCodeBlock(
-      children.props.className,
-      children.props.children,
-    );
+    const block = classifyMdxCodeBlock(children.props.className, children.props.children);
     if (block.kind === "excalidraw") {
       return <ExcalidrawDiagram source={block.source} />;
     }
@@ -44,11 +27,7 @@ function SharedMdxPre({
   return <DocsCodeBlock {...props}>{children}</DocsCodeBlock>;
 }
 
-function DocsMdxHeading2({
-  children,
-  className,
-  ...props
-}: ComponentProps<"h2">) {
+function DocsMdxHeading2({ children, className, ...props }: ComponentProps<"h2">) {
   return (
     <h2
       {...props}
@@ -62,11 +41,7 @@ function DocsMdxHeading2({
   );
 }
 
-function DocsMdxHeading3({
-  children,
-  className,
-  ...props
-}: ComponentProps<"h3">) {
+function DocsMdxHeading3({ children, className, ...props }: ComponentProps<"h3">) {
   return (
     <h3
       {...props}
@@ -108,10 +83,7 @@ function SharedMdxOrderedList({ className, ...props }: ComponentProps<"ol">) {
   );
 }
 
-function SharedMdxBlockquote({
-  className,
-  ...props
-}: ComponentProps<"blockquote">) {
+function SharedMdxBlockquote({ className, ...props }: ComponentProps<"blockquote">) {
   return (
     <blockquote
       {...props}
@@ -123,19 +95,11 @@ function SharedMdxBlockquote({
   );
 }
 
-function DocsMdxBlockquote({
-  className,
-  ...props
-}: ComponentProps<"blockquote">) {
-  return (
-    <SharedMdxBlockquote {...props} className={cn("my-[1.6em]", className)} />
-  );
+function DocsMdxBlockquote({ className, ...props }: ComponentProps<"blockquote">) {
+  return <SharedMdxBlockquote {...props} className={cn("my-[1.6em]", className)} />;
 }
 
-export function SharedMdxTable({
-  className,
-  ...props
-}: ComponentProps<"table">) {
+export function SharedMdxTable({ className, ...props }: ComponentProps<"table">) {
   return (
     <Table
       {...props}
@@ -156,10 +120,7 @@ function SharedMdxDataCell({ className, ...props }: ComponentProps<"td">) {
   return (
     <TableCell
       {...props}
-      className={cn(
-        "border px-3 py-2.5 text-left align-baseline whitespace-normal",
-        className,
-      )}
+      className={cn("border px-3 py-2.5 text-left align-baseline whitespace-normal", className)}
     />
   );
 }
@@ -168,10 +129,7 @@ function SharedMdxHeaderCell({ className, ...props }: ComponentProps<"th">) {
   return (
     <TableHead
       {...props}
-      className={cn(
-        "h-auto border bg-muted px-3 py-2.5 align-baseline font-semibold",
-        className,
-      )}
+      className={cn("h-auto border bg-muted px-3 py-2.5 align-baseline font-semibold", className)}
     />
   );
 }

@@ -23,10 +23,7 @@ export function useHeaderOverlay() {
     const trigger = triggerRef.current;
     if (!trigger) return null;
     if (trigger.getClientRects().length > 0) return trigger;
-    return (
-      trigger.closest("header")?.querySelector<HTMLAnchorElement>("a[href]") ??
-      null
-    );
+    return trigger.closest("header")?.querySelector<HTMLAnchorElement>("a[href]") ?? null;
   };
 
   return { open, setOpen, triggerRef, finalFocus };

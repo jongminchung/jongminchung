@@ -23,9 +23,7 @@ export function GET(): ImageResponse {
           alignItems: "center",
         }}
       >
-        <span style={{ fontSize: 30, fontWeight: 700, letterSpacing: -1.5 }}>
-          jongminchung
-        </span>
+        <span style={{ fontSize: 30, fontWeight: 700, letterSpacing: -1.5 }}>jongminchung</span>
         <span style={{ fontSize: 16, color: "#5d5d5d" }}>Personal space</span>
       </div>
       <div

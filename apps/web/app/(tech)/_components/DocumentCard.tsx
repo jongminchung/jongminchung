@@ -1,14 +1,11 @@
 import { cn } from "@jongminchung/ui/lib/utils";
 import { EditorialImage } from "#components/EditorialImage";
-import Image from "#image";
+import { Image } from "#image";
 import type { ContentManifestEntry, Locale } from "#lib/content-model";
-import {
-  createTechArticleImageHref,
-  displayTitleFor,
-} from "#lib/content-model";
+import { createTechArticleImageHref, displayTitleFor } from "#lib/content-model";
 import { getTechMessages } from "#lib/tech/copy";
 import { documentKindLabel } from "#lib/tech/document-kind";
-import Link from "#navigation";
+import { Link } from "#navigation";
 
 export type DocumentCardVariant = "featured" | "list" | "related";
 

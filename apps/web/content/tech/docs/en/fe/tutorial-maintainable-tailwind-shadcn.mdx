@@ -33,7 +33,7 @@ This tutorial assumes you are creating a read-only status panel in the `jongminc
 
     ```bash
     rg -n "export.*Card|buttonVariants" packages/ui/src/components
-    pnpm exec shadcn info --json -c apps/web
+    vp exec shadcn info --json -c apps/web
     ```
 
     This prevents a remembered API from creating an unnecessary wrapper or a variant that does not exist.
@@ -112,10 +112,10 @@ This tutorial assumes you are creating a read-only status panel in the `jongminc
     ### Run the nearest verification
 
     ```bash
-    pnpm run fmt:check
-    pnpm --filter @jongminchung/web run typecheck
-    pnpm --filter @jongminchung/web run test
-    pnpm --filter @jongminchung/web run build
+    vp fmt --check
+    vp run @jongminchung/web#typecheck
+    vp run @jongminchung/web#test
+    vp run @jongminchung/web#build
     ```
 
     Review light and dark modes at mobile and wide viewports when visuals change. If you edited a shared primitive, expand verification to the UI package and its other consumers.

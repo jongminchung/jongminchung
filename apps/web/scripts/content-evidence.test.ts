@@ -1,9 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import {
-  assessFreshness,
-  checkSource,
-  freshnessPolicyFor,
-} from "./content-evidence.ts";
+import { assessFreshness, checkSource, freshnessPolicyFor } from "./content-evidence.ts";
 
 const base = {
   section: "deep-dive" as const,
@@ -12,18 +8,14 @@ const base = {
 
 describe("content evidence", () => {
   it("[성공] 문서 성격별 freshness policy를 선택함", () => {
-    expect(freshnessPolicyFor({ ...base, packageName: "typescript" })).toBe(
-      "versioned-technology",
+    expect(freshnessPolicyFor({ ...base, packageName: "typescript" })).toBe("versioned-technology");
+    expect(freshnessPolicyFor({ ...base, packageName: undefined })).toBe("upstream-api");
+    expect(freshnessPolicyFor({ sourceUrl: "https://kciter.so/posts/example" })).toBe(
+      "imported-source",
     );
-    expect(freshnessPolicyFor({ ...base, packageName: undefined })).toBe(
-      "upstream-api",
+    expect(freshnessPolicyFor({ sourceUrl: "https://example.com/concepts" })).toBe(
+      "evergreen-concept",
     );
-    expect(
-      freshnessPolicyFor({ sourceUrl: "https://kciter.so/posts/example" }),
-    ).toBe("imported-source");
-    expect(
-      freshnessPolicyFor({ sourceUrl: "https://example.com/concepts" }),
-    ).toBe("evergreen-concept");
   });
 
   it("[성공] threshold 경계와 미검증 문서를 구분함", () => {
@@ -49,10 +41,7 @@ describe("content evidence", () => {
       ).stale,
     ).toBe(true);
     expect(
-      assessFreshness(
-        { ...base, packageName: undefined, verifiedAt: undefined },
-        now,
-      ),
+      assessFreshness({ ...base, packageName: undefined, verifiedAt: undefined }, now),
     ).toMatchObject({ ageDays: null, stale: true });
   });
 });
@@ -77,14 +66,11 @@ describe("출처 HTTP 상태 분류", () => {
   ] as const;
   for (const [status, state] of cases) {
     it(`${status} 응답을 ${state}로 분류함`, async () => {
-      const result = await checkSource(
-        "https://example.com/docs",
-        async (_url, init) => {
-          expect(init.method).toBe("HEAD");
-          expect(init.redirect).toBe("manual");
-          return new Response(null, { status, headers: { location: "/new" } });
-        },
-      );
+      const result = await checkSource("https://example.com/docs", async (_url, init) => {
+        expect(init.method).toBe("HEAD");
+        expect(init.redirect).toBe("manual");
+        return new Response(null, { status, headers: { location: "/new" } });
+      });
       expect(result).toMatchObject({ state, status });
       if (state === "redirect") expect(result.destination).toBe("/new");
     });

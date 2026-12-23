@@ -1,10 +1,7 @@
 import { readdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import {
-  parseExcalidrawFilename,
-  type ExcalidrawAsset,
-} from "./excalidraw-scene.ts";
+import { parseExcalidrawFilename, type ExcalidrawAsset } from "./excalidraw-scene.ts";
 
 export interface StandaloneExcalidrawAsset extends ExcalidrawAsset {
   readonly filePath: string;
@@ -14,12 +11,7 @@ const appRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const standaloneExcalidrawRoot = resolve(appRoot, "public/diagrams");
 
 function hasErrorCode(error: unknown, code: string): boolean {
-  return (
-    typeof error === "object" &&
-    error !== null &&
-    "code" in error &&
-    error.code === code
-  );
+  return typeof error === "object" && error !== null && "code" in error && error.code === code;
 }
 
 /** `listStandaloneExcalidrawAssets` 데이터를 조회함 */

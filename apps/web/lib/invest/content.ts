@@ -8,13 +8,7 @@ import {
   type Locale,
 } from "../content-contracts.ts";
 
-export const investmentSourceKinds = [
-  "book",
-  "social",
-  "video",
-  "interview",
-  "article",
-] as const;
+export const investmentSourceKinds = ["book", "social", "video", "interview", "article"] as const;
 
 const investmentSourceKindSchema = z.enum(investmentSourceKinds);
 export type InvestmentSourceKind = z.infer<typeof investmentSourceKindSchema>;
@@ -85,11 +79,8 @@ export const investmentNoteMetadataSchema = z
   .superRefine(validateInvestmentNote)
   .readonly();
 
-export type InvestmentNoteMetadata = z.infer<
-  typeof investmentNoteMetadataSchema
->;
-export type InvestmentNoteManifestEntry = InvestmentNoteMetadata &
-  Readonly<{ href: string }>;
+export type InvestmentNoteMetadata = z.infer<typeof investmentNoteMetadataSchema>;
+export type InvestmentNoteManifestEntry = InvestmentNoteMetadata & Readonly<{ href: string }>;
 
 /** `createInvestmentNoteHref` 결과를 생성함 */
 export function createInvestmentNoteHref(locale: Locale, id: string): string {
@@ -111,8 +102,6 @@ export function parseInvestmentNoteMetadata(
 export function validateInvestmentNoteBody(body: string, source: string): void {
   for (const component of ["SourceSummary", "JamieNotes"] as const) {
     if (new RegExp(`<${component}(?:\\s|>)`, "u").test(body))
-      throw new Error(
-        `${source} must use ordinary Markdown instead of <${component}>.`,
-      );
+      throw new Error(`${source} must use ordinary Markdown instead of <${component}>.`);
   }
 }

@@ -31,7 +31,7 @@ CLI 경로를 사용한다. 아래 절차는 현재 채택 근거와 다음 comp
 패키지까지 추적한다.
 
 ```sh
-pnpm list --depth Infinity
+vp pm list -- --depth Infinity
 rg '"typescript"' package.json pnpm-workspace.yaml pnpm-lock.yaml apps packages
 rg 'typescript/lib/typescript|require\\(.typescript.|from .typescript.' node_modules
 ```
@@ -96,7 +96,7 @@ build, packaging과 smoke test를 근거로 판단한다.
 - [TypeScript declaration 생성](https://www.typescriptlang.org/tsconfig/declaration.html)은 공개
   패키지의 JavaScript emit과 같은 compiler 경계에서 실행한다.
 - [Playwright](https://playwright.dev/docs/test-typescript)와 [Vite+ test](https://github.com/voidzero-dev/vite-plus/blob/main/docs/guide/test.md)는
-  TypeScript 실행과 타입 검사를 분리하므로 저장소 `pnpm run check`에 명시적 타입 검사 단계를 둔다.
+  TypeScript 실행과 타입 검사를 분리하므로 저장소 `vp run check`에 명시적 타입 검사 단계를 둔다.
 
 공식 전환 경로가 없다는 사실을 미지원으로 단정하지 않는다. 반대로 React, CodeMirror,
 Tailwind처럼 선언만 소비하는 패키지도 실제 application build를 통과하기 전에는 지원 확인으로
@@ -110,8 +110,8 @@ production 경계 중 하나라도 현재 compiler가 제공하지 않는 Compil
 커밋하지 않는다.
 
 ```sh
-pnpm run tsc --version
-pnpm list --depth Infinity | rg typescript
+vp exec tsc --version
+vp pm list -- --depth Infinity | rg typescript
 ```
 
 compiler 버전, `typescript`로 import되는 패키지, 프레임워크 자체 타입 검사가 모두 같은
@@ -129,8 +129,8 @@ TypeScript 6에서 임시 `ignoreDeprecations`를 제거하고 TS 7의 기본값
 `noUncheckedSideEffectImports`, `libReplacement`을 실제 `--showConfig` 결과로 비교한다.
 
 ```sh
-pnpm run tsc --showConfig -p tsconfig.json
-pnpm run tsc --noEmit --incremental false -p tsconfig.json
+vp exec tsc --showConfig -p tsconfig.json
+vp exec tsc --noEmit --incremental false -p tsconfig.json
 ```
 
 모든 tsconfig를 개별 실행한다. 루트 검사 하나가 앱, 패키지 build config를 포함한다고 가정하지

@@ -22,13 +22,9 @@ describe("검색 runtime", () => {
   });
 
   it("공백 없는 질의를 metadata 사전으로 분해함", () => {
-    expect(
-      segmentSearchQuery("pnpmworkspacecatalog", [
-        "pnpm",
-        "workspace",
-        "catalog",
-      ]),
-    ).toBe("pnpm workspace catalog");
+    expect(segmentSearchQuery("pnpmworkspacecatalog", ["pnpm", "workspace", "catalog"])).toBe(
+      "pnpm workspace catalog",
+    );
   });
 
   it("연속 단어와 원문을 검색 별칭으로 생성함", () => {
@@ -47,11 +43,9 @@ describe("검색 runtime", () => {
       result("other", "page", "Cache only"),
     ];
 
-    expect(
-      filterSearchResults(results, "cache invalidation strategy").map(
-        ({ id }) => id,
-      ),
-    ).toEqual(["cache", "cache-heading"]);
+    expect(filterSearchResults(results, "cache invalidation strategy").map(({ id }) => id)).toEqual(
+      ["cache", "cache-heading"],
+    );
   });
 
   it("서로 다른 source의 page group을 번갈아 유지함", () => {
@@ -65,9 +59,12 @@ describe("검색 runtime", () => {
       result("duplicate", "page", "Duplicate", "/blog-2"),
     ];
 
-    expect(interleaveSearchResults(left, right, 8).map(({ id }) => id)).toEqual(
-      ["blog-1", "blog-heading", "docs-1", "blog-2"],
-    );
+    expect(interleaveSearchResults(left, right, 8).map(({ id }) => id)).toEqual([
+      "blog-1",
+      "blog-heading",
+      "docs-1",
+      "blog-2",
+    ]);
   });
 
   it("빈 검색 추천에는 공개 rke2spray·FE·BE·K8s·VS Code landing만 포함함", async () => {

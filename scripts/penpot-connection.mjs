@@ -29,17 +29,7 @@ export function readKubernetesSecret(config, name) {
     const secret = JSON.parse(
       execFileSync(
         "kubectl",
-        [
-          "--context",
-          context,
-          "-n",
-          namespace,
-          "get",
-          "secret",
-          name,
-          "-o",
-          "json",
-        ],
+        ["--context", context, "-n", namespace, "get", "secret", name, "-o", "json"],
         {
           encoding: "utf8",
           timeout: 15_000,
@@ -63,19 +53,14 @@ export function readKubernetesSecret(config, name) {
 export function redactCredentials(message, token = "") {
   let safe = String(message);
   if (token)
-    safe = safe
-      .replaceAll(token, "[REDACTED]")
-      .replaceAll(encodeURIComponent(token), "[REDACTED]");
+    safe = safe.replaceAll(token, "[REDACTED]").replaceAll(encodeURIComponent(token), "[REDACTED]");
   return safe.replace(/([?&]userToken=)[^\s&#"']*/gi, "$1[REDACTED]");
 }
 
 export async function connectPenpot(config) {
   const { tokenSecret, tokenKey } = config.mcp.kubernetes;
   const token = readKubernetesSecret(config, tokenSecret)[tokenKey]?.trim();
-  if (!token)
-    throw new Error(
-      "Penpot MCP token is missing from the configured Kubernetes Secret.",
-    );
+  if (!token) throw new Error("Penpot MCP token is missing from the configured Kubernetes Secret.");
   const endpoint = new URL(config.mcp.url);
   endpoint.searchParams.set("userToken", token);
   const client = new Client({ name: "jongminchung-penpot", version: "1.0.0" });
@@ -123,13 +108,7 @@ export async function inspectPenpot(client, config) {
   } catch {
     /* Report a safe, stable error instead of raw transport data. */
   }
-  if (
-    response.isError ||
-    !result?.file ||
-    result.file.id !== config.designSystem.penpotFileId
-  )
-    throw new Error(
-      "Penpot file session is unavailable or does not match penpot.json.",
-    );
+  if (response.isError || !result?.file || result.file.id !== config.designSystem.penpotFileId)
+    throw new Error("Penpot file session is unavailable or does not match penpot.json.");
   return result;
 }

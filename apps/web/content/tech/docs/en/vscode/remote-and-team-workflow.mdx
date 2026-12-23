@@ -15,7 +15,7 @@ sourceUrl: "https://code.visualstudio.com/docs/remote/remote-overview"
 
 Tasks execute builds, checks, and other commands. Launch configurations start or attach a debugger. preLaunchTask connects them by label; distinguish a finite build from a long-running server. [Tasks](https://code.visualstudio.com/docs/debugtest/tasks)
 
-This example specifically targets the jongminchung repository, with pnpm and Node.js available on PATH. For the independent format-lab project, use its [check task](/en/docs/vscode/tasks-ci) instead.
+This example specifically targets the jongminchung repository, with Vite+ and Node.js available on PATH. For the independent format-lab project, use its [check task](/en/docs/vscode/tasks-ci) instead.
 
 ```json
 {
@@ -24,7 +24,7 @@ This example specifically targets the jongminchung repository, with pnpm and Nod
     {
       "label": "repo: check",
       "type": "process",
-      "command": "pnpm",
+      "command": "vp",
       "args": ["run", "check"],
       "options": { "cwd": "${workspaceFolder}" },
       "problemMatcher": []

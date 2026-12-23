@@ -8,19 +8,14 @@ import { BlogIndex } from "#tech-components/BlogIndex";
 import { DocsShell } from "#tech-components/DocsShell";
 
 /** Blog index 메타데이터를 생성함 */
-export async function generateMetadata({
-  params,
-}: PageProps<"/tech/[locale]">) {
+export async function generateMetadata({ params }: PageProps<"/tech/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   return blogIndexMetadata(locale);
 }
 
 /** 독립 Blog index를 렌더링함 */
-export default async function BlogPage({
-  params,
-  searchParams,
-}: PageProps<"/tech/[locale]">) {
+export default async function BlogPage({ params, searchParams }: PageProps<"/tech/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const alternate = alternateLocale(locale);

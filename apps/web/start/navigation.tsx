@@ -8,7 +8,7 @@ import {
 } from "@tanstack/react-router";
 import type { ComponentProps } from "react";
 
-export default function Link({
+export function Link({
   children,
   href,
   prefetch,

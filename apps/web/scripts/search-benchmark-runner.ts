@@ -28,10 +28,7 @@ export async function evaluateServerSearchBenchmark(
   let unexpectedNoResults = 0;
 
   for (const benchmark of cases) {
-    const results = await searchTechDocuments(
-      benchmark.query,
-      benchmark.locale,
-    );
+    const results = await searchTechDocuments(benchmark.query, benchmark.locale);
     const ids = results
       .filter(({ type }) => type === "page")
       .map(({ url }) => url.split("/").at(-1) ?? "");

@@ -1,9 +1,4 @@
-import {
-  applyMdxPreset,
-  defineCollections,
-  defineConfig,
-  defineDocs,
-} from "fumadocs-mdx/config";
+import { applyMdxPreset, defineCollections, defineConfig, defineDocs } from "fumadocs-mdx/config";
 import { z, type RefinementCtx } from "zod";
 import {
   blogPostFrontmatterSchema,
@@ -19,20 +14,14 @@ import {
   validateInvestmentNoteEntry,
   type ContentEntry,
 } from "./lib/content-validation.ts";
-import {
-  investmentNoteMetadataSchema,
-  type InvestmentNoteMetadata,
-} from "./lib/invest/content.ts";
+import { investmentNoteMetadataSchema, type InvestmentNoteMetadata } from "./lib/invest/content.ts";
 import { remarkKrokiUrl } from "./lib/remark-kroki-url.ts";
 import {
   remarkReadingAnnotations,
   readingStructureOptions,
 } from "./lib/remark-reading-annotations.ts";
 import { remarkReadingSource } from "./lib/remark-reading-source.ts";
-import {
-  parseBlogContentPath,
-  parseDocsContentPath,
-} from "./lib/tech/content-path.ts";
+import { parseBlogContentPath, parseDocsContentPath } from "./lib/tech/content-path.ts";
 
 function collectionPath(path: string, collectionRoot: string): string {
   const normalized = path.replaceAll("\\", "/");

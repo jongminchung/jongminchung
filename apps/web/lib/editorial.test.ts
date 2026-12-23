@@ -43,27 +43,16 @@ const items: readonly EditorialItem[] = [
 describe("editorial 목록 상태", () => {
   it("[성공] 유효한 URL 상태만 유지하고 잘못된 값은 기본값으로 정규화함", () => {
     expect(
-      parseEditorialQuery(
-        { tag: "react", sort: "oldest", view: "list", page: "2" },
-        ["react"],
-      ),
+      parseEditorialQuery({ tag: "react", sort: "oldest", view: "list", page: "2" }, ["react"]),
     ).toEqual({ tag: "react", sort: "oldest", view: "list", page: 2 });
     expect(
-      parseEditorialQuery(
-        { tag: "missing", sort: "recent", view: "cards", page: "0" },
-        ["react"],
-      ),
+      parseEditorialQuery({ tag: "missing", sort: "recent", view: "cards", page: "0" }, ["react"]),
     ).toEqual({ tag: undefined, sort: "newest", view: "grid", page: 1 });
   });
 
   it("[성공] 태그·정렬·페이지 경계를 함께 적용함", () => {
-    const query = parseEditorialQuery({ tag: "react", sort: "oldest" }, [
-      "react",
-    ]);
-    expect(filterEditorialItems(items, query).map(({ id }) => id)).toEqual([
-      "b",
-      "a",
-    ]);
+    const query = parseEditorialQuery({ tag: "react", sort: "oldest" }, ["react"]);
+    expect(filterEditorialItems(items, query).map(({ id }) => id)).toEqual(["b", "a"]);
     expect(paginateEditorialItems(items, 1, 2)).toMatchObject({
       hasMore: true,
       items: [items[0], items[1]],
@@ -90,8 +79,6 @@ describe("editorial 목록 상태", () => {
   });
 
   it("[성공] 현재 항목을 제외하고 공통 태그가 많은 항목을 우선함", () => {
-    expect(
-      rankRelatedEditorialItems(items[0]!, items).map(({ id }) => id),
-    ).toEqual(["b"]);
+    expect(rankRelatedEditorialItems(items[0]!, items).map(({ id }) => id)).toEqual(["b"]);
   });
 });

@@ -19,10 +19,8 @@ export function freshnessPolicyFor(
   metadata: Pick<DocMetadata, "packageName" | "sourceUrl">,
 ): FreshnessPolicy {
   if (metadata.packageName !== undefined) return "versioned-technology";
-  if (/github\.com\/kciter\/|kciter\.so\//u.test(metadata.sourceUrl))
-    return "imported-source";
-  if (/\/(docs?|api)(?:\/|$)/u.test(new URL(metadata.sourceUrl).pathname))
-    return "upstream-api";
+  if (/github\.com\/kciter\/|kciter\.so\//u.test(metadata.sourceUrl)) return "imported-source";
+  if (/\/(docs?|api)(?:\/|$)/u.test(new URL(metadata.sourceUrl).pathname)) return "upstream-api";
   return "evergreen-concept";
 }
 
@@ -43,9 +41,7 @@ export function assessFreshness(
     metadata.verifiedAt === undefined
       ? null
       : Math.floor(
-          (now.getTime() -
-            new Date(`${metadata.verifiedAt}T00:00:00Z`).getTime()) /
-            86_400_000,
+          (now.getTime() - new Date(`${metadata.verifiedAt}T00:00:00Z`).getTime()) / 86_400_000,
         );
   return Object.freeze({
     ageDays,
@@ -108,10 +104,7 @@ export async function checkSource(
   }
 }
 
-export async function createEvidenceReport(
-  now = new Date(),
-  network = false,
-): Promise<unknown> {
+export async function createEvidenceReport(now = new Date(), network = false): Promise<unknown> {
   const { getSourceDocuments } = await import("../lib/documents.ts");
   const documents = await getSourceDocuments();
   const sourceResults = new Map<string, SourceResult>();
@@ -120,9 +113,7 @@ export async function createEvidenceReport(
     for (let index = 0; index < urls.length; index += 5) {
       const batch = urls.slice(index, index + 5);
       const results = await Promise.all(batch.map((url) => checkSource(url)));
-      batch.forEach((url, resultIndex) =>
-        sourceResults.set(url, results[resultIndex]!),
-      );
+      batch.forEach((url, resultIndex) => sourceResults.set(url, results[resultIndex]!));
     }
   }
   const items = documents.map((metadata) => {
@@ -133,8 +124,7 @@ export async function createEvidenceReport(
     const severity =
       source.state === "missing"
         ? "review-required"
-        : freshness.stale ||
-            (source.state !== "ok" && source.state !== "not-checked")
+        : freshness.stale || (source.state !== "ok" && source.state !== "not-checked")
           ? "warning"
           : "none";
     return {
@@ -154,9 +144,7 @@ export async function createEvidenceReport(
     summary: {
       documents: items.length,
       warnings: items.filter((item) => item.severity === "warning").length,
-      reviewRequired: items.filter(
-        (item) => item.severity === "review-required",
-      ).length,
+      reviewRequired: items.filter((item) => item.severity === "review-required").length,
     },
     items,
   });

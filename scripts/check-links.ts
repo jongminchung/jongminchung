@@ -2,8 +2,7 @@ import { spawnSync } from "node:child_process";
 import { resolve } from "node:path";
 
 const repositoryRoot = resolve(import.meta.dirname, "..");
-const lycheeImage =
-  process.env.LYCHEE_IMAGE || "docker.io/lycheeverse/lychee:0.24.2";
+const lycheeImage = process.env.LYCHEE_IMAGE || "docker.io/lycheeverse/lychee:0.24.2";
 const containerRuntime = ["podman", "docker"].find(
   (name) => spawnSync("which", [name], { stdio: "ignore" }).status === 0,
 );

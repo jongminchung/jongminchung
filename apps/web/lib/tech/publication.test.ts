@@ -1,10 +1,6 @@
 import type { Root } from "fumadocs-core/page-tree";
 import { describe, expect, it } from "vite-plus/test";
-import {
-  publicPageTree,
-  publicPageTreeForArea,
-  publishedContentOnly,
-} from "./publication.ts";
+import { publicPageTree, publicPageTreeForArea, publishedContentOnly } from "./publication.ts";
 
 const source = [
   {
@@ -43,9 +39,9 @@ describe("Tech publication boundary", () => {
       ],
     };
 
-    expect(
-      publicPageTree(tree, new Set(["/en/docs/published"])).children,
-    ).toEqual([{ type: "page", name: "Published", url: "/en/docs/published" }]);
+    expect(publicPageTree(tree, new Set(["/en/docs/published"])).children).toEqual([
+      { type: "page", name: "Published", url: "/en/docs/published" },
+    ]);
   });
 });
 
@@ -55,22 +51,16 @@ it("비공개 folder index를 제거하고 원본과 공개 fallback을 보존�
   const draft = { type: "page", name: "Draft", url: "/draft" } as const;
   const tree: Root = {
     name: "Docs",
-    children: [
-      { type: "folder", name: "Mixed", index: draft, children: [published] },
-    ],
+    children: [{ type: "folder", name: "Mixed", index: draft, children: [published] }],
     fallback: { name: "Fallback", children: [draft, published] },
   };
   const result = publicPageTree(tree, new Set([published.url]));
-  expect(result.children).toEqual([
-    { type: "folder", name: "Mixed", children: [published] },
-  ]);
+  expect(result.children).toEqual([{ type: "folder", name: "Mixed", children: [published] }]);
   expect(result.children[0]).not.toHaveProperty("index");
   expect(result.fallback?.children).toEqual([published]);
   expect(tree.children[0]).toHaveProperty("index", draft);
   expect(tree.fallback?.children).toEqual([draft, published]);
-  expect(
-    publicPageTree({ name: "Empty", children: [] }, new Set()),
-  ).not.toHaveProperty("fallback");
+  expect(publicPageTree({ name: "Empty", children: [] }, new Set())).not.toHaveProperty("fallback");
 });
 
 it("영역별 tree에서 중첩 draft를 제거하고 공개 index만 있는 폴더를 유지함", () => {
@@ -110,7 +100,7 @@ it("영역별 tree에서 중첩 draft를 제거하고 공개 index만 있는 폴
     { type: "folder", name: "Index only", index: published, children: [] },
   ]);
   expect(JSON.stringify(area)).not.toContain(draft.url);
-  expect(() =>
-    publicPageTreeForArea(tree, "be", new Set([published.url])),
-  ).toThrow("Missing Fumadocs page tree root");
+  expect(() => publicPageTreeForArea(tree, "be", new Set([published.url]))).toThrow(
+    "Missing Fumadocs page tree root",
+  );
 });

@@ -18,9 +18,7 @@ describe("멀티사이트 요청 라우팅", () => {
     expect(requestSite(request("jamie.kr"))).toBe("home");
     expect(requestSite(request("tech.jamie.localhost:3000"))).toBe("tech");
     expect(requestSite(request("invest.jamie.kr"))).toBe("invest");
-    expect(requestSite(request("jongminchung-web-git-docs.vercel.app"))).toBe(
-      "tech",
-    );
+    expect(requestSite(request("jongminchung-web-git-docs.vercel.app"))).toBe("tech");
   });
 
   it("개발 loopback에서 사이트 선택을 적용함", () => {
@@ -42,12 +40,7 @@ describe("멀티사이트 요청 라우팅", () => {
   });
 
   it("이전 내부 경로를 차단하고 공개 이미지를 허용함", () => {
-    for (const pathname of [
-      "/sites/tech/ko",
-      "/home/en",
-      "/tech/ko",
-      "/invest/en",
-    ]) {
+    for (const pathname of ["/sites/tech/ko", "/home/en", "/tech/ko", "/invest/en"]) {
       expect(isInternalPath(pathname)).toBe(true);
     }
     expect(isInternalPath("/tech/articles/ddd.png")).toBe(false);

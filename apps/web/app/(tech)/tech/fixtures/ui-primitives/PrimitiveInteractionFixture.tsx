@@ -62,9 +62,7 @@ export function PrimitiveInteractionFixture({
           Dialog
         </h2>
         <Dialog>
-          <DialogTrigger render={<Button className="w-fit" />}>
-            Open dialog
-          </DialogTrigger>
+          <DialogTrigger render={<Button className="w-fit" />}>Open dialog</DialogTrigger>
           <DialogContent closeLabel="Close dialog">
             <DialogHeader>
               <DialogTitle>Shared dialog</DialogTitle>

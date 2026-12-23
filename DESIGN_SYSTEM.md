@@ -33,14 +33,14 @@ pnpm dlx shadcn@latest add @shadcn/button --diff -c packages/ui
 ## 검증
 
 ```sh
-pnpm --filter @jongminchung/ui run typecheck
-pnpm --filter @jongminchung/web run build
-pnpm run check
-pnpm --filter @jongminchung/web run test:e2e
+vp run @jongminchung/ui#typecheck
+vp run @jongminchung/web#build
+vp run check
+vp run @jongminchung/web#test:e2e
 ```
 
 Playwright로 라이트·다크, 모바일 레이아웃, 키보드 탐색과 오버레이의 초점 복원을 확인한다. 디자인 변경으로 달라진 스크린샷을 검토한 뒤 기준 이미지를 갱신한다.
 
 ## Penpot
 
-`penpot.json`은 Penpot 파일과 공용 색상 토큰 소스를 연결한다. `pnpm --silent run penpot:tokens`로 라이트·다크 토큰을 내보낸다. 지정된 Penpot 파일을 열고 MCP를 활성화한 뒤 `pnpm run penpot:check`로 색상 값을 확인한다. `pnpm run penpot:sync-tokens`는 지정된 파일의 기존 토큰 세트에 CSS 색상을 반영한다.
+`penpot.json`은 Penpot 파일과 공용 색상 토큰 소스를 연결한다. `vp exec -- node scripts/penpot-tokens.mjs`로 라이트·다크 토큰을 내보낸다. 지정된 Penpot 파일을 열고 MCP를 활성화한 뒤 `vp run penpot:check`로 색상 값을 확인한다. `vp run penpot:sync-tokens`는 지정된 파일의 기존 토큰 세트에 CSS 색상을 반영한다.

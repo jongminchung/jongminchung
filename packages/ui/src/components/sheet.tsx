@@ -7,10 +7,7 @@ import { XIcon } from "lucide-react";
 import * as React from "react";
 
 type SheetContentProps = SheetPrimitive.Popup.Props &
-  (
-    | { closeLabel: string; showCloseButton?: true }
-    | { closeLabel?: never; showCloseButton: false }
-  );
+  ({ closeLabel: string; showCloseButton?: true } | { closeLabel?: never; showCloseButton: false });
 
 /** `Sheet` UI 컴포넌트를 렌더링함 */
 function Sheet({ ...props }: SheetPrimitive.Root.Props) {
@@ -72,11 +69,7 @@ function SheetContent({
           <SheetPrimitive.Close
             data-slot="sheet-close"
             render={
-              <Button
-                variant="ghost"
-                className="absolute top-2 right-2 size-11"
-                size="icon"
-              />
+              <Button variant="ghost" className="absolute top-2 right-2 size-11" size="icon" />
             }
           >
             <XIcon />
@@ -122,10 +115,7 @@ function SheetTitle({ className, ...props }: SheetPrimitive.Title.Props) {
 }
 
 /** `SheetDescription` UI 컴포넌트를 렌더링함 */
-function SheetDescription({
-  className,
-  ...props
-}: SheetPrimitive.Description.Props) {
+function SheetDescription({ className, ...props }: SheetPrimitive.Description.Props) {
   return (
     <SheetPrimitive.Description
       data-slot="sheet-description"

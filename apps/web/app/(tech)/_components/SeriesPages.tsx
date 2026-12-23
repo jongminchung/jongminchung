@@ -1,10 +1,6 @@
-import {
-  createSeriesHref,
-  type BlogPostManifestEntry,
-  type Locale,
-} from "#lib/content-model";
+import { createSeriesHref, type BlogPostManifestEntry, type Locale } from "#lib/content-model";
 import { type SeriesId, seriesRegistry } from "#lib/tech/series";
-import Link from "#navigation";
+import { Link } from "#navigation";
 import { DocumentCard } from "./DocumentCard";
 
 const copy = {
@@ -32,12 +28,7 @@ export function SeriesIndex({
         </h1>
       </header>
       <div className="grid gap-4">
-        {(
-          Object.entries(seriesRegistry) as [
-            SeriesId,
-            (typeof seriesRegistry)[SeriesId],
-          ][]
-        )
+        {(Object.entries(seriesRegistry) as [SeriesId, (typeof seriesRegistry)[SeriesId]][])
           .sort(([, left], [, right]) => left.order - right.order)
           .map(([id, series]) => (
             <Link
@@ -51,9 +42,7 @@ export function SeriesIndex({
               <h2 className="mt-3 mb-2 text-2xl font-medium tracking-[-.02em]">
                 {series.title[locale]}
               </h2>
-              <p className="m-0 text-muted-foreground">
-                {series.description[locale]}
-              </p>
+              <p className="m-0 text-muted-foreground">{series.description[locale]}</p>
             </Link>
           ))}
       </div>

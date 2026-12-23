@@ -20,8 +20,7 @@ function graphNode(
       candidate !== null &&
       (candidate as Record<string, unknown>)["@type"] === type,
   );
-  if (typeof node !== "object" || node === null)
-    throw new Error(`Missing ${type} graph node.`);
+  if (typeof node !== "object" || node === null) throw new Error(`Missing ${type} graph node.`);
   return node as Readonly<Record<string, unknown>>;
 }
 
@@ -47,18 +46,14 @@ describe("구조화 데이터", () => {
     const schema = createTechArticleStructuredData(document);
     const article = graphNode(schema, "BlogPosting");
 
-    expect(article.mainEntityOfPage).toBe(
-      "https://tech.jamie.kr/ko/seo-contract",
-    );
+    expect(article.mainEntityOfPage).toBe("https://tech.jamie.kr/ko/seo-contract");
     expect(article.dateModified).toBe("2026-08-02");
     expect(graphNode(schema, "Person")).toMatchObject({
       "@type": "Person",
       name: "Jongmin Chung",
     });
     expect(article.citation).toBe("https://developers.google.com/search/docs");
-    expect(article.image).toBe(
-      "https://tech.jamie.kr/tech/articles/seo-contract.png",
-    );
+    expect(article.image).toBe("https://tech.jamie.kr/tech/articles/seo-contract.png");
     expect(graphNode(schema, "BreadcrumbList")).toBeDefined();
   });
 
@@ -106,9 +101,7 @@ describe("구조화 데이터", () => {
     } as const satisfies InvestmentNoteManifestEntry;
 
     const schema = createInvestmentArticleStructuredData(note);
-    expect(graphNode(schema, "Article").citation).toEqual([
-      "https://example.com/source",
-    ]);
+    expect(graphNode(schema, "Article").citation).toEqual(["https://example.com/source"]);
     expect(graphNode(schema, "Article").image).toBe(
       "https://invest.jamie.kr/invest/source-note.png",
     );

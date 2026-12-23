@@ -1,12 +1,5 @@
 import assert from "node:assert/strict";
-import {
-  mkdir,
-  mkdtemp,
-  readFile,
-  readdir,
-  rm,
-  writeFile,
-} from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { register } from "fumadocs-mdx/node";
@@ -34,16 +27,12 @@ const components = Object.fromEntries(
     "ExpectedResult",
   ].map((name) => [name, `reading-${name.toLowerCase()}`]),
 ) as MDXComponents;
-const directory = await mkdtemp(
-  join(import.meta.dirname, "../.tmp-reading-roundtrip-"),
-);
+const directory = await mkdtemp(join(import.meta.dirname, "../.tmp-reading-roundtrip-"));
 try {
   for (const locale of ["ko", "en"]) {
     await mkdir(join(directory, locale));
     const fixtureDir = join(import.meta.dirname, "../fixtures/reading", locale);
-    const files = (await readdir(fixtureDir)).filter((file) =>
-      file.endsWith(".mdx"),
-    );
+    const files = (await readdir(fixtureDir)).filter((file) => file.endsWith(".mdx"));
     assert.equal(files.length, 8);
     for (const file of files) {
       const originalPath = join(fixtureDir, file);
@@ -58,20 +47,13 @@ try {
       assert.equal(module.readingSource, original.slice(end));
       const copiedPath = join(directory, locale, file);
       // Document metadata is supplied independently of the copied MDX body.
-      await writeFile(
-        copiedPath,
-        original.slice(0, end) + module.readingSource,
-      );
+      await writeFile(copiedPath, original.slice(0, end) + module.readingSource);
       const copied = (await import(
         `${pathToFileURL(copiedPath).href}?collection=readingSamples`
       )) as typeof module;
       const render = (Content: typeof module.default) =>
         renderToStaticMarkup(createElement(Content, { components }));
-      assert.equal(
-        render(copied.default),
-        render(module.default),
-        `${locale}/${file}`,
-      );
+      assert.equal(render(copied.default), render(module.default), `${locale}/${file}`);
     }
   }
   console.log("Verified all 16 MDX source exports and recompilations.");

@@ -31,10 +31,10 @@ for (const site of sites) {
       test(`${site.id}/${locale}/${theme}: shared header dimensions and breakpoints`, async ({
         page,
       }) => {
-        await page.addInitScript(
-          ({ key, theme }) => localStorage.setItem(key, theme),
-          { key: `${site.id}-theme`, theme },
-        );
+        await page.addInitScript(({ key, theme }) => localStorage.setItem(key, theme), {
+          key: `${site.id}-theme`,
+          theme,
+        });
         await page.goto(`${site.origin}/${locale}`);
         await page.evaluate(() => document.fonts.ready);
         await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
@@ -45,15 +45,10 @@ for (const site of sites) {
         for (const width of [320, 390, 767, 768, 1024, 1440]) {
           await page.setViewportSize({ width, height: 1000 });
           await expect(header).toHaveCSS("height", "64px");
-          await expect(brand.locator(":scope > span").first()).toHaveCSS(
-            "font-size",
-            "20px",
-          );
+          await expect(brand.locator(":scope > span").first()).toHaveCSS("font-size", "20px");
           const brandBox = await brand.boundingBox();
           expect(brandBox?.x).toBe(width < 768 ? 16 : 32);
-          expect((brandBox?.y ?? 0) + (brandBox?.height ?? 0) / 2).toBeCloseTo(
-            31.5,
-          );
+          expect((brandBox?.y ?? 0) + (brandBox?.height ?? 0) / 2).toBeCloseTo(31.5);
           const nav = header.getByRole("navigation");
           if (width < 768) await expect(nav).toBeHidden();
           else {
@@ -61,28 +56,19 @@ for (const site of sites) {
             const navBox = await nav.boundingBox();
             const headerBox = await header.boundingBox();
             expect(
-              Math.abs(
-                (navBox?.x ?? 0) +
-                  (navBox?.width ?? 0) / 2 -
-                  (headerBox?.width ?? 0) / 2,
-              ),
+              Math.abs((navBox?.x ?? 0) + (navBox?.width ?? 0) / 2 - (headerBox?.width ?? 0) / 2),
             ).toBeLessThan(0.1);
           }
-          const boxes = await header
-            .locator("a:visible, button:visible")
-            .evaluateAll((elements) =>
-              elements.map((element) => {
-                const { x, y, width, height, right } =
-                  element.getBoundingClientRect();
-                return { x, y, width, height, right };
-              }),
-            );
+          const boxes = await header.locator("a:visible, button:visible").evaluateAll((elements) =>
+            elements.map((element) => {
+              const { x, y, width, height, right } = element.getBoundingClientRect();
+              return { x, y, width, height, right };
+            }),
+          );
           for (const box of boxes) {
             expect(box.height).toBeGreaterThanOrEqual(44);
             expect(box.width).toBeGreaterThanOrEqual(44);
-            expect(box.right).toBeLessThanOrEqual(
-              width - (width < 768 ? 16 : 32),
-            );
+            expect(box.right).toBeLessThanOrEqual(width - (width < 768 ? 16 : 32));
           }
           const sorted = boxes.toSorted((a, b) => a.x - b.x);
           for (const [index, box] of sorted.entries()) {
@@ -100,18 +86,11 @@ for (const site of sites) {
     }
   }
 
-  test(`${site.id}: mobile keyboard, close, focus return and language path`, async ({
-    page,
-  }) => {
+  test(`${site.id}: mobile keyboard, close, focus return and language path`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 720 });
-    await page.addInitScript(
-      (key) => localStorage.setItem(key, "light"),
-      `${site.id}-theme`,
-    );
+    await page.addInitScript((key) => localStorage.setItem(key, "light"), `${site.id}-theme`);
     await page.goto(`${site.origin}/en${site.path}`);
-    await expect(
-      page.getByRole("button", { name: "Theme: light" }),
-    ).toBeVisible();
+    await expect(page.getByRole("button", { name: "Theme: light" })).toBeVisible();
     const trigger = page.getByRole("button", { name: site.menu, exact: true });
     const dialog = page.getByRole("dialog", { name: site.menu });
     await trigger.click();
@@ -120,19 +99,13 @@ for (const site of sites) {
     await expect(trigger).toBeFocused();
     await trigger.press("Enter");
     await expect(dialog).toBeVisible();
-    await expect(
-      dialog.getByRole("link", { name: site.link, exact: true }),
-    ).toBeVisible();
+    await expect(dialog.getByRole("link", { name: site.link, exact: true })).toBeVisible();
     // 정방향과 역방향 모두 메뉴 밖으로 focus가 빠져나가지 않아야 함.
     for (const key of ["Tab", "Shift+Tab"]) {
       for (let i = 0; i < 15; i++) {
         await page.keyboard.press(key);
         await expect
-          .poll(() =>
-            dialog.evaluate((element) =>
-              element.contains(document.activeElement),
-            ),
-          )
+          .poll(() => dialog.evaluate((element) => element.contains(document.activeElement)))
           .toBe(true);
       }
     }
@@ -146,9 +119,7 @@ for (const site of sites) {
     await trigger.click();
     const language = dialog.getByRole("link", { name: "한국어로 읽기" });
     await expect(language).toHaveAttribute("href", `/ko${site.path}`);
-    await expect
-      .poll(async () => (await language.boundingBox())?.width)
-      .toBeGreaterThanOrEqual(44);
+    await expect.poll(async () => (await language.boundingBox())?.width).toBeGreaterThanOrEqual(44);
     await expect
       .poll(async () => (await language.boundingBox())?.height)
       .toBeGreaterThanOrEqual(44);
@@ -158,9 +129,7 @@ for (const site of sites) {
     await expect(page.getByRole("dialog")).toBeHidden();
   });
 
-  test(`${site.id}: mobile navigation without JavaScript`, async ({
-    browser,
-  }) => {
+  test(`${site.id}: mobile navigation without JavaScript`, async ({ browser }) => {
     const context = await browser.newContext({
       javaScriptEnabled: false,
       viewport: { width: 320, height: 720 },
@@ -169,9 +138,7 @@ for (const site of sites) {
       const page = await context.newPage();
       await page.goto(`${site.origin}/en${site.path}`);
       const fallback = page.locator("noscript nav");
-      await expect(
-        fallback.getByRole("link", { name: site.link, exact: true }),
-      ).toBeVisible();
+      await expect(fallback.getByRole("link", { name: site.link, exact: true })).toBeVisible();
       const language = fallback.getByRole("link", { name: "한국어로 읽기" });
       await expect(language).toHaveAttribute("href", `/ko${site.path}`);
       await language.click();
@@ -183,9 +150,7 @@ for (const site of sites) {
   });
 }
 
-test("Home menu anchors close the menu and clear the sticky header", async ({
-  page,
-}) => {
+test("Home menu anchors close the menu and clear the sticky header", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("http://jamie.localhost:3100/en");
   for (const [name, id] of [
@@ -198,24 +163,17 @@ test("Home menu anchors close the menu and clear the sticky header", async ({
     await expect(dialog).toBeHidden();
     await expect(page).toHaveURL(new RegExp(`#${id}$`, "u"));
     await expect(page.locator(`#${id}-title`)).toBeInViewport();
-    expect(
-      (await page.locator(`#${id}`).boundingBox())?.y,
-    ).toBeGreaterThanOrEqual(64);
+    expect((await page.locator(`#${id}`).boundingBox())?.y).toBeGreaterThanOrEqual(64);
   }
 });
 
-test("Site themes persist independently across navigation and reload", async ({
-  page,
-}) => {
+test("Site themes persist independently across navigation and reload", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   for (const site of sites) {
     await page.goto(`${site.origin}/en`);
-    await expect(
-      page.getByRole("button", { name: "Theme: system" }),
-    ).toBeVisible();
+    await expect(page.getByRole("button", { name: "Theme: system" })).toBeVisible();
     await page.getByRole("button", { name: "Theme: system" }).click();
-    if (site.id !== "tech")
-      await page.getByRole("button", { name: "Theme: light" }).click();
+    if (site.id !== "tech") await page.getByRole("button", { name: "Theme: light" }).click();
   }
   for (const site of sites) {
     await page.goto(`${site.origin}/en${site.path}`);
@@ -224,12 +182,9 @@ test("Site themes persist independently across navigation and reload", async ({
       "data-theme",
       site.id === "tech" ? "light" : "dark",
     );
-    expect(
-      await page.evaluate(
-        (key) => localStorage.getItem(key),
-        `${site.id}-theme`,
-      ),
-    ).toBe(site.id === "tech" ? "light" : "dark");
+    expect(await page.evaluate((key) => localStorage.getItem(key), `${site.id}-theme`)).toBe(
+      site.id === "tech" ? "light" : "dark",
+    );
   }
 });
 
@@ -238,28 +193,19 @@ for (const site of sites) {
     page,
   }) => {
     await page.setViewportSize({ width: 767, height: 720 });
-    await page.addInitScript(
-      (key) => localStorage.setItem(key, "light"),
-      `${site.id}-theme`,
-    );
+    await page.addInitScript((key) => localStorage.setItem(key, "light"), `${site.id}-theme`);
     await page.goto(`${site.origin}/en`);
-    await expect(
-      page.getByRole("button", { name: "Theme: light" }),
-    ).toBeVisible();
+    await expect(page.getByRole("button", { name: "Theme: light" })).toBeVisible();
     const trigger = page.getByRole("button", { name: site.menu, exact: true });
     await trigger.click();
     await expect(page.getByRole("dialog")).toBeVisible();
     await page.setViewportSize({ width: 768, height: 720 });
     await expect(page.getByRole("dialog")).toBeHidden();
     await expect(
-      page
-        .locator("header")
-        .getByRole("link", { name: `jongminchung ${site.id}` }),
+      page.locator("header").getByRole("link", { name: `jongminchung ${site.id}` }),
     ).toBeFocused();
     await page.mouse.wheel(0, 300);
-    await expect
-      .poll(() => page.evaluate(() => window.scrollY))
-      .toBeGreaterThan(0);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
     await page.setViewportSize({ width: 767, height: 720 });
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
     await trigger.click();
@@ -311,9 +257,7 @@ test("The desktop Docs menu has touch-sized options and closes when switching to
   await page.setViewportSize({ width: 768, height: 720 });
   await page.addInitScript(() => localStorage.setItem("tech-theme", "light"));
   await page.goto("http://tech.jamie.localhost:3100/en");
-  await expect(
-    page.getByRole("button", { name: "Theme: light" }),
-  ).toBeVisible();
+  await expect(page.getByRole("button", { name: "Theme: light" })).toBeVisible();
   const trigger = page.getByRole("button", { name: /^Docs:/u });
   await trigger.click();
   await expect(page.getByRole("menu")).toBeVisible();

@@ -1,9 +1,6 @@
 "use client";
 
-import {
-  ThemeProvider as NextThemeProvider,
-  useTheme as useNextTheme,
-} from "next-themes";
+import { ThemeProvider as NextThemeProvider, useTheme as useNextTheme } from "next-themes";
 import { useSyncExternalStore, type ReactNode } from "react";
 import { isThemeMode, type ThemeMode } from "#lib/theme";
 

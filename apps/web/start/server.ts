@@ -24,10 +24,7 @@ export default createServerEntry({
     const site = requestSite(request);
     const locale = localeFromPath(pathname);
     const headers = new Headers(securityHeaders);
-    const legacy =
-      /^(\/(?:tech\/articles|invest)\/[^/]+)\.(?:light|dark)\.png$/u.exec(
-        pathname,
-      );
+    const legacy = /^(\/(?:tech\/articles|invest)\/[^/]+)\.(?:light|dark)\.png$/u.exec(pathname);
     if (legacy) {
       headers.set("Location", `${legacy[1]}.png${url.search}`);
       return new Response(null, { status: 308, headers });
@@ -74,10 +71,7 @@ export default createServerEntry({
         `${localeCookieName(site)}=${locale}; Max-Age=31536000; Path=/; HttpOnly; SameSite=Lax${local ? "" : "; Secure"}`,
       );
     }
-    const result = new Response(
-      request.method === "HEAD" ? null : response.body,
-      response,
-    );
+    const result = new Response(request.method === "HEAD" ? null : response.body, response);
     headers.forEach((value, name) => {
       if (name === "set-cookie") result.headers.append(name, value);
       else result.headers.set(name, value);

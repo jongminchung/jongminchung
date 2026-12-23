@@ -11,9 +11,6 @@ export function EngineeringInfiniteResults(
   props: EditorialInfiniteResultsProps,
 ): React.JSX.Element {
   return (
-    <EditorialInfiniteResults
-      {...props}
-      renderItem={(item) => <EngineeringCard item={item} />}
-    />
+    <EditorialInfiniteResults {...props} renderItem={(item) => <EngineeringCard item={item} />} />
   );
 }

@@ -7,9 +7,7 @@ import {
   parseExcalidrawSource,
 } from "./excalidraw-scene";
 
-function createScene(
-  overrides: Readonly<Record<string, unknown>> = {},
-): string {
+function createScene(overrides: Readonly<Record<string, unknown>> = {}): string {
   return JSON.stringify({
     type: "excalidraw",
     version: 2,
@@ -50,12 +48,8 @@ describe("Excalidraw source 파싱", () => {
     expect(() => parseExcalidrawSource("{", "broken.excalidraw")).toThrow(
       /broken\.excalidraw: invalid JSON/u,
     );
-    expect(() =>
-      parseExcalidrawSource(JSON.stringify({ type: "other" })),
-    ).toThrow(/field "type"/u);
-    expect(() => parseExcalidrawSource(createScene({ elements: [] }))).toThrow(
-      /non-empty array/u,
-    );
+    expect(() => parseExcalidrawSource(JSON.stringify({ type: "other" }))).toThrow(/field "type"/u);
+    expect(() => parseExcalidrawSource(createScene({ elements: [] }))).toThrow(/non-empty array/u);
   });
 
   it("[실패] 중복 요소 ID와 비어 있는 경계를 거부함", () => {
@@ -67,9 +61,9 @@ describe("Excalidraw source 파싱", () => {
       width: 10,
       height: 10,
     };
-    expect(() =>
-      parseExcalidrawSource(createScene({ elements: [duplicate, duplicate] })),
-    ).toThrow(/duplicate element ID "same"/u);
+    expect(() => parseExcalidrawSource(createScene({ elements: [duplicate, duplicate] }))).toThrow(
+      /duplicate element ID "same"/u,
+    );
     expect(() =>
       parseExcalidrawSource(
         createScene({
@@ -107,18 +101,16 @@ describe("Excalidraw asset 경로", () => {
       slug: "operating-system",
       src: "/diagrams/operating-system.excalidraw",
     });
-    expect(
-      parseExcalidrawAssetSrc("/diagrams/operating-system.excalidraw").slug,
-    ).toBe("operating-system");
+    expect(parseExcalidrawAssetSrc("/diagrams/operating-system.excalidraw").slug).toBe(
+      "operating-system",
+    );
   });
 
   it("[실패] 외부 URL과 상위 디렉터리 접근을 거부함", () => {
-    expect(() =>
-      parseExcalidrawAssetSrc("https://example.com/diagram.excalidraw"),
-    ).toThrow(/must use \/diagrams\//u);
-    expect(() =>
-      parseExcalidrawAssetSrc("/diagrams/../secret.excalidraw"),
-    ).toThrow(/stay inside/u);
+    expect(() => parseExcalidrawAssetSrc("https://example.com/diagram.excalidraw")).toThrow(
+      /must use \/diagrams\//u,
+    );
+    expect(() => parseExcalidrawAssetSrc("/diagrams/../secret.excalidraw")).toThrow(/stay inside/u);
   });
 });
 
@@ -128,11 +120,7 @@ describe("정적 Excalidraw SVG 경로", () => {
     const id = excalidrawSceneId(source);
 
     expect(id).toMatch(/^[0-9a-f]{8}$/u);
-    expect(excalidrawSvgSrc(source, "light")).toBe(
-      `/excalidraw-assets/diagrams/${id}.light.svg`,
-    );
-    expect(excalidrawSvgSrc(source, "dark")).toBe(
-      `/excalidraw-assets/diagrams/${id}.dark.svg`,
-    );
+    expect(excalidrawSvgSrc(source, "light")).toBe(`/excalidraw-assets/diagrams/${id}.light.svg`);
+    expect(excalidrawSvgSrc(source, "dark")).toBe(`/excalidraw-assets/diagrams/${id}.dark.svg`);
   });
 });

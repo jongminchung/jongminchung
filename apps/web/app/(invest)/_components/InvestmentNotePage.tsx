@@ -10,14 +10,11 @@ import { toInvestmentEditorialItem } from "#lib/editorial-adapters";
 import { documentOutlineLabelsFor } from "#lib/i18n-messages";
 import type { InvestmentNoteManifestEntry } from "#lib/invest/content";
 import { getInvestmentMessages } from "#lib/invest/copy";
-import {
-  createInvestmentSeriesHref,
-  createInvestmentTagHref,
-} from "#lib/invest/routing";
+import { createInvestmentSeriesHref, createInvestmentTagHref } from "#lib/invest/routing";
 import { articleProseClassName } from "#lib/mdx-styles";
 import type { Locale } from "#lib/site-routing";
 import { createInvestmentArticleStructuredData } from "#lib/structured-data";
-import Link from "#navigation";
+import { Link } from "#navigation";
 import { DocumentOutline } from "#tech-components/DocumentOutline";
 
 /** 출처가 있으면 외부 링크, 없으면 동일한 정적 card로 렌더링함 */
@@ -69,34 +66,19 @@ export function InvestmentNotePage({
       <EditorialArticle
         footer={
           <>
-            <section
-              aria-labelledby="investment-sources"
-              className="mt-16 border-t pt-7"
-            >
-              <h2
-                className="mt-0 mb-5 text-[22px] font-medium"
-                id="investment-sources"
-              >
+            <section aria-labelledby="investment-sources" className="mt-16 border-t pt-7">
+              <h2 className="mt-0 mb-5 text-[22px] font-medium" id="investment-sources">
                 {text.sources}
               </h2>
               <div className="grid gap-3 sm:grid-cols-2">
                 {note.sources.map((source) => (
-                  <SourceCard
-                    key={`${source.kind}:${source.title}`}
-                    source={source}
-                  />
+                  <SourceCard key={`${source.kind}:${source.title}`} source={source} />
                 ))}
               </div>
             </section>
             {relatedItems.length === 0 ? null : (
-              <section
-                aria-labelledby="related-notes"
-                className="mt-16 border-t pt-7"
-              >
-                <h2
-                  className="mt-0 mb-5 text-[22px] font-medium"
-                  id="related-notes"
-                >
+              <section aria-labelledby="related-notes" className="mt-16 border-t pt-7">
+                <h2 className="mt-0 mb-5 text-[22px] font-medium" id="related-notes">
                   {text.related}
                 </h2>
                 <div className="grid grid-cols-3 gap-4 max-[760px]:grid-cols-1">
@@ -106,9 +88,7 @@ export function InvestmentNotePage({
                 </div>
               </section>
             )}
-            <p className="mt-10 border-t pt-6 text-xs text-muted-foreground">
-              {text.disclaimer}
-            </p>
+            <p className="mt-10 border-t pt-6 text-xs text-muted-foreground">{text.disclaimer}</p>
           </>
         }
         header={
@@ -150,12 +130,7 @@ export function InvestmentNotePage({
             </nav>
           </>
         }
-        rail={
-          <DocumentOutline
-            items={toc}
-            labels={documentOutlineLabelsFor(locale)}
-          />
-        }
+        rail={<DocumentOutline items={toc} labels={documentOutlineLabelsFor(locale)} />}
       >
         <figure className="mt-0 mb-10">
           <EditorialImage
@@ -173,10 +148,7 @@ export function InvestmentNotePage({
           </figcaption>
         </figure>
         <div
-          className={cn(
-            articleProseClassName(locale),
-            locale === "ko" && "break-keep",
-          )}
+          className={cn(articleProseClassName(locale), locale === "ko" && "break-keep")}
           data-docs-prose="true"
           lang={locale}
         >

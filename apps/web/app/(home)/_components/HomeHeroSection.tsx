@@ -5,11 +5,7 @@ import type { Locale } from "#lib/site-routing";
 export function HeroSection({ locale }: { readonly locale: Locale }) {
   const { hero } = getHomeContent(locale);
   return (
-    <section
-      className="home-container home-hero"
-      id="top"
-      aria-labelledby="hero-title"
-    >
+    <section className="home-container home-hero" id="top" aria-labelledby="hero-title">
       <p className="home-eyebrow">
         Jongmin Chung <span aria-hidden="true">/</span> Personal space
       </p>

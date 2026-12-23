@@ -67,11 +67,11 @@ sourceUrl: https://news.hada.io/topic?id=32073
 ## shadcn commands
 
 ```bash
-pnpm exec shadcn info --json -c apps/web
-pnpm exec shadcn docs <component> -c apps/web
-pnpm exec shadcn search @shadcn -q "<need>" -c apps/web
-pnpm exec shadcn add <component> --dry-run -c apps/web
-pnpm exec shadcn add <component> --diff <file> -c apps/web
+vp exec shadcn info --json -c apps/web
+vp exec shadcn docs <component> -c apps/web
+vp exec shadcn search @shadcn -q "<need>" -c apps/web
+vp exec shadcn add <component> --dry-run -c apps/web
+vp exec shadcn add <component> --diff <file> -c apps/web
 ```
 
 - Use `--overwrite` only for an unmodified generated-only layer or an explicit decision to discard local changes.
@@ -107,11 +107,11 @@ pnpm exec shadcn add <component> --diff <file> -c apps/web
 ## Repository commands
 
 ```bash
-pnpm run fmt:check
-pnpm run lint
-pnpm run typecheck
-pnpm run test
-pnpm --filter @jongminchung/web run build
+vp fmt --check
+vp lint
+vp run --filter './apps/*' --filter './packages/*' typecheck
+vp run test
+vp run @jongminchung/web#build
 ```
 
 ## Related documents

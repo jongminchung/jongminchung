@@ -50,9 +50,7 @@ export type EditorialSearchParams = Readonly<
   Record<string, string | readonly string[] | undefined>
 >;
 
-function first(
-  value: string | readonly string[] | undefined,
-): string | undefined {
+function first(value: string | readonly string[] | undefined): string | undefined {
   return typeof value === "string" ? value : value?.[0];
 }
 
@@ -66,16 +64,10 @@ export function parseEditorialQuery(
   const view = first(searchParams.view) === "list" ? "list" : "grid";
   const requestedPage = Number.parseInt(first(searchParams.page) ?? "1", 10);
   return Object.freeze({
-    tag:
-      requestedTag !== undefined && validTags.includes(requestedTag)
-        ? requestedTag
-        : undefined,
+    tag: requestedTag !== undefined && validTags.includes(requestedTag) ? requestedTag : undefined,
     sort,
     view,
-    page:
-      Number.isSafeInteger(requestedPage) && requestedPage > 0
-        ? requestedPage
-        : 1,
+    page: Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1,
   });
 }
 
@@ -89,10 +81,7 @@ export function getEditorialTags(
   }
   return [...counts]
     .map(([tag, count]) => Object.freeze({ tag, count }))
-    .toSorted(
-      (left, right) =>
-        right.count - left.count || left.tag.localeCompare(right.tag),
-    );
+    .toSorted((left, right) => right.count - left.count || left.tag.localeCompare(right.tag));
 }
 
 /** `filterEditorialItems` 필터와 날짜 정렬을 적용함 */
@@ -104,10 +93,7 @@ export function filterEditorialItems(
     .filter((item) => query.tag === undefined || item.tags.includes(query.tag))
     .toSorted((left, right) => {
       const dateOrder = left.publishedAt.localeCompare(right.publishedAt);
-      return (
-        (query.sort === "newest" ? -dateOrder : dateOrder) ||
-        left.id.localeCompare(right.id)
-      );
+      return (query.sort === "newest" ? -dateOrder : dateOrder) || left.id.localeCompare(right.id);
     });
 }
 
@@ -143,9 +129,7 @@ export function rankRelatedEditorialItems(
   return candidates
     .flatMap((candidate) => {
       if (candidate.id === current.id) return [];
-      const sharedTags = candidate.tags.filter((tag) =>
-        currentTags.has(tag),
-      ).length;
+      const sharedTags = candidate.tags.filter((tag) => currentTags.has(tag)).length;
       return sharedTags === 0 ? [] : [{ candidate, sharedTags }];
     })
     .toSorted(

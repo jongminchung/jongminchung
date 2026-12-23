@@ -2,16 +2,14 @@ import { foundationTokens } from "./penpot-tokens.mjs";
 
 export function readDesignTokens(config) {
   return Object.fromEntries(
-    Object.entries(foundationTokens({ designSystem: config })).map(
-      ([set, values]) => [
-        set,
-        Object.entries(values).map(([name, { $type, $value }]) => ({
-          name,
-          type: $type,
-          value: $value,
-        })),
-      ],
-    ),
+    Object.entries(foundationTokens({ designSystem: config })).map(([set, values]) => [
+      set,
+      Object.entries(values).map(([name, { $type, $value }]) => ({
+        name,
+        type: $type,
+        value: $value,
+      })),
+    ]),
   );
 }
 
@@ -20,23 +18,16 @@ export function designDifferences(config, design, tokens) {
   const mismatchedColors = [];
   for (const [set, values] of Object.entries(tokens)) {
     const actual = new Map(
-      design.tokenSets
-        .find(({ name }) => name === set)
-        ?.tokens.map((token) => [token.name, token]),
+      design.tokenSets.find(({ name }) => name === set)?.tokens.map((token) => [token.name, token]),
     );
     for (const { name, value, type } of values) {
       const token = actual.get(name);
       if (!token) missingColors.push(`${set}/${name}`);
-      else if (
-        token.type !== type ||
-        token.value.toLowerCase() !== value.toLowerCase()
-      )
+      else if (token.type !== type || token.value.toLowerCase() !== value.toLowerCase())
         mismatchedColors.push(`${set}/${name}`);
     }
   }
-  const missingFoundationPage = !design.pages.some(
-    ({ id }) => id === config.penpotPageId,
-  );
+  const missingFoundationPage = !design.pages.some(({ id }) => id === config.penpotPageId);
   return {
     missingColors,
     mismatchedColors,
@@ -74,14 +65,11 @@ export async function syncDesignTokens(client, config, tokens) {
       `,
     },
   });
-  if (response.isError)
-    throw new Error("Penpot could not synchronize the foundation colors.");
+  if (response.isError) throw new Error("Penpot could not synchronize the foundation colors.");
   const result = JSON.parse(
     response.content.find((item) => item.type === "text")?.text ?? "{}",
   ).result;
   if (!Array.isArray(result))
-    throw new Error(
-      "Penpot did not confirm synchronization of the foundation colors.",
-    );
+    throw new Error("Penpot did not confirm synchronization of the foundation colors.");
   return result;
 }

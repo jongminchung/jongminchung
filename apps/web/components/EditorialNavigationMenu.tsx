@@ -9,7 +9,7 @@ import {
   DropdownMenuTrigger,
 } from "@jongminchung/ui/components/dropdown-menu";
 import { ChevronDownIcon, CheckIcon } from "lucide-react";
-import Link from "#navigation";
+import { Link } from "#navigation";
 import { useHeaderOverlay } from "./useHeaderOverlay";
 
 export interface EditorialNavigationMenuOption {
@@ -59,9 +59,7 @@ export function EditorialNavigationMenu({
               render={<Link href={option.href} />}
             >
               {option.label}
-              {option.isActive ? (
-                <CheckIcon aria-hidden="true" className="ml-auto" />
-              ) : null}
+              {option.isActive ? <CheckIcon aria-hidden="true" className="ml-auto" /> : null}
             </DropdownMenuItem>
           ))}
         </DropdownMenuGroup>

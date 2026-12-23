@@ -8,7 +8,7 @@ import {
   TableRow,
 } from "@jongminchung/ui/components/table";
 import type { MDXComponents } from "mdx/types";
-import Image from "#image";
+import { Image } from "#image";
 
 function ArticleFigure({
   src,
@@ -36,9 +36,7 @@ function ArticleFigure({
         src={src}
         width={width}
       />
-      <figcaption className="mt-3 text-xs leading-5 text-muted-foreground">
-        {caption}
-      </figcaption>
+      <figcaption className="mt-3 text-xs leading-5 text-muted-foreground">{caption}</figcaption>
     </figure>
   );
 }
@@ -118,21 +116,13 @@ function ComparisonTable({
         </TableBody>
       </Table>
       {note === undefined ? null : (
-        <figcaption className="mt-3 text-xs leading-5 text-muted-foreground">
-          {note}
-        </figcaption>
+        <figcaption className="mt-3 text-xs leading-5 text-muted-foreground">{note}</figcaption>
       )}
     </figure>
   );
 }
 
-function VideoEmbed({
-  id,
-  title,
-}: {
-  readonly id: string;
-  readonly title: string;
-}) {
+function VideoEmbed({ id, title }: { readonly id: string; readonly title: string }) {
   return (
     <figure className="my-10">
       <div className="aspect-video overflow-hidden border bg-black">

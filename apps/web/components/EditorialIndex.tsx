@@ -1,8 +1,4 @@
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-} from "@jongminchung/ui/components/empty";
+import { Empty, EmptyDescription, EmptyHeader } from "@jongminchung/ui/components/empty";
 import { cn } from "@jongminchung/ui/lib/utils";
 import { ChevronDownIcon } from "lucide-react";
 import type { ComponentType } from "react";
@@ -14,7 +10,7 @@ import {
   type EditorialItem,
   type EditorialQuery,
 } from "#lib/editorial";
-import Link from "#navigation";
+import { Link } from "#navigation";
 import { EditorialCard, type EditorialCardProps } from "./EditorialCard";
 import {
   EditorialInfiniteResults,
@@ -86,16 +82,13 @@ export function EditorialIndex({
     "hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
     expandedTagClassName,
   );
-  const tagPriority = new Map(
-    promotedTags.map((tag, index) => [tag, index] as const),
-  );
+  const tagPriority = new Map(promotedTags.map((tag, index) => [tag, index] as const));
   const tags = getEditorialTags(items).toSorted((left, right) => {
     const leftPriority = tagPriority.get(left.tag);
     const rightPriority = tagPriority.get(right.tag);
     if (leftPriority !== undefined || rightPriority !== undefined)
       return (
-        (leftPriority ?? Number.POSITIVE_INFINITY) -
-        (rightPriority ?? Number.POSITIVE_INFINITY)
+        (leftPriority ?? Number.POSITIVE_INFINITY) - (rightPriority ?? Number.POSITIVE_INFINITY)
       );
     return right.count - left.count || left.tag.localeCompare(right.tag);
   });
@@ -115,9 +108,7 @@ export function EditorialIndex({
   return (
     <main className="mx-auto w-full max-w-[1200px] px-6 pt-[clamp(56px,7vw,88px)] pb-24 max-[680px]:px-4 max-[680px]:pt-10">
       <header className={cn("max-w-[760px] border-b pb-10", headerClassName)}>
-        <p className="text-xs font-medium tracking-[.02em] text-muted-foreground">
-          {copy.eyebrow}
-        </p>
+        <p className="text-xs font-medium tracking-[.02em] text-muted-foreground">{copy.eyebrow}</p>
         <h1 className="mt-4 mb-0 text-[clamp(40px,5vw,56px)] leading-[1.02] font-semibold tracking-[-.04em]">
           {copy.title}
         </h1>
@@ -126,10 +117,7 @@ export function EditorialIndex({
         </p>
       </header>
       <nav
-        className={cn(
-          "flex gap-2 overflow-x-auto border-b py-4",
-          navigationClassName,
-        )}
+        className={cn("flex gap-2 overflow-x-auto border-b py-4", navigationClassName)}
         data-editorial-quick-tags="true"
         aria-label={copy.all}
       >
@@ -147,17 +135,13 @@ export function EditorialIndex({
             href={queryHref(pathname, currentQuery, { tag, page: 1 })}
             key={tag}
           >
-            {tagLabels[tag] ?? tag}{" "}
-            <span className="font-mono text-metadata">{count}</span>
+            {tagLabels[tag] ?? tag} <span className="font-mono text-metadata">{count}</span>
           </Link>
         ))}
       </nav>
       {remainingTags.length > 0 ? (
         <details
-          className={cn(
-            "group overflow-hidden rounded-xl border bg-muted/25",
-            tagBrowserClassName,
-          )}
+          className={cn("group overflow-hidden rounded-xl border bg-muted/25", tagBrowserClassName)}
           data-editorial-tag-browser="true"
           key={query.tag ?? "all"}
         >
@@ -180,9 +164,7 @@ export function EditorialIndex({
                 href={queryHref(pathname, currentQuery, { tag, page: 1 })}
                 key={tag}
               >
-                <span className="min-w-0 [overflow-wrap:anywhere]">
-                  {tagLabels[tag] ?? tag}
-                </span>
+                <span className="min-w-0 [overflow-wrap:anywhere]">{tagLabels[tag] ?? tag}</span>
                 <span className="shrink-0 font-mono text-metadata text-muted-foreground">
                   {count}
                 </span>
@@ -191,10 +173,7 @@ export function EditorialIndex({
           </nav>
         </details>
       ) : null}
-      <section
-        aria-labelledby="editorial-results"
-        className={cn("pt-7", resultsClassName)}
-      >
+      <section aria-labelledby="editorial-results" className={cn("pt-7", resultsClassName)}>
         <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
           <h2
             className="m-0 font-mono text-caption tracking-metadata text-muted-foreground uppercase"
@@ -202,10 +181,7 @@ export function EditorialIndex({
           >
             {copy.all} / {String(selected.length).padStart(2, "0")}
           </h2>
-          <div
-            className="flex items-center gap-2 text-xs"
-            aria-label={copy.controls}
-          >
+          <div className="flex items-center gap-2 text-xs" aria-label={copy.controls}>
             <Link
               aria-current={query.sort === "newest" ? "page" : undefined}
               className={controlLinkClassName}

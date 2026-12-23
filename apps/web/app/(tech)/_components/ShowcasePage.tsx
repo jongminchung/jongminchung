@@ -7,8 +7,7 @@ const copy = {
   ko: {
     eyebrow: "ANIMATION & MDX",
     title: "Showcase",
-    description:
-      "조작 가능한 애니메이션과 MDX 읽기 도구를 살펴보고 작성 문법을 복사해 사용하세요",
+    description: "조작 가능한 애니메이션과 MDX 읽기 도구를 살펴보고 작성 문법을 복사해 사용하세요",
     note: "두 데모는 현재 페이지에 맞춘 경량 SVG 프로토타입이며 각 도구의 제작 모델과 경계를 보여줍니다",
   },
   en: {
@@ -21,11 +20,7 @@ const copy = {
 } as const;
 
 /** 애니메이션 제작 모델 쇼케이스를 렌더링함 */
-export function ShowcasePage({
-  locale,
-}: {
-  readonly locale: Locale;
-}): React.JSX.Element {
+export function ShowcasePage({ locale }: { readonly locale: Locale }): React.JSX.Element {
   const text = copy[locale];
   return (
     <main className="mx-auto w-full max-w-[1200px] px-6 pt-[clamp(64px,9vw,112px)] pb-24 max-[680px]:px-4 max-[680px]:pt-12">

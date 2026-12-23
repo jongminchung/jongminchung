@@ -24,12 +24,7 @@ describe("EditorialImage", () => {
 
   it("목록의 후속 이미지는 지연 로딩함", () => {
     const markup = renderToStaticMarkup(
-      <EditorialImage
-        alt="Later article"
-        height={900}
-        src="/later.png"
-        width={1600}
-      />,
+      <EditorialImage alt="Later article" height={900} src="/later.png" width={1600} />,
     );
 
     expect(markup).toContain('loading="lazy"');

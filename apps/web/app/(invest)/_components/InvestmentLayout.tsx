@@ -19,11 +19,7 @@ export function InvestmentLayout({
   const text = getInvestmentMessages(locale).layout;
   const alternate = alternateLocale(locale);
   return (
-    <div
-      className="min-h-dvh bg-background text-foreground"
-      id="top"
-      tabIndex={-1}
-    >
+    <div className="min-h-dvh bg-background text-foreground" id="top" tabIndex={-1}>
       <EditorialHeader
         actions={<ThemeControl labelTemplate={themeLabelTemplateFor(locale)} />}
         brand={<BrandWordmark suffix="invest" />}
@@ -40,13 +36,7 @@ export function InvestmentLayout({
           { href: `/${locale}/sources/book`, label: text.books },
         ]}
       />
-      <ViewTransition
-        enter="auto"
-        exit="auto"
-        name="page-content"
-        share="auto"
-        update="auto"
-      >
+      <ViewTransition enter="auto" exit="auto" name="page-content" share="auto" update="auto">
         {children}
       </ViewTransition>
       <EditorialFooter

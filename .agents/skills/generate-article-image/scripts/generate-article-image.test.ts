@@ -28,9 +28,7 @@ async function createImage(filename: string, color: string): Promise<string> {
 }
 
 beforeAll(async () => {
-  temporaryDirectory = await mkdtemp(
-    join(tmpdir(), "generate-article-image-test-"),
-  );
+  temporaryDirectory = await mkdtemp(join(tmpdir(), "generate-article-image-test-"));
 });
 
 afterAll(async () => {
@@ -54,11 +52,7 @@ describe("parseReferenceArguments", () => {
 
   test("rejects an unlabeled reference", () => {
     expect(() =>
-      parseReferenceArguments([
-        "composition.png",
-        "palette=palette.png",
-        "material=material.png",
-      ]),
+      parseReferenceArguments(["composition.png", "palette=palette.png", "material=material.png"]),
     ).toThrow("Use --reference <role>=<filename>");
   });
 
@@ -100,12 +94,8 @@ describe("analyzeEditorialStyle", () => {
     ]);
 
     expect(analysis.ok).toBe(false);
-    expect(
-      analysis.checks.find(({ id }) => id === "dark-pixel-ratio")?.passed,
-    ).toBe(false);
-    expect(
-      analysis.checks.find(({ id }) => id === "edge-luminance")?.passed,
-    ).toBe(false);
+    expect(analysis.checks.find(({ id }) => id === "dark-pixel-ratio")?.passed).toBe(false);
+    expect(analysis.checks.find(({ id }) => id === "edge-luminance")?.passed).toBe(false);
   });
 
   test("accepts a bright chromatic candidate in the reference range", async () => {

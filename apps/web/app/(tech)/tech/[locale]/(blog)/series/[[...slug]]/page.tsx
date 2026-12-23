@@ -11,9 +11,7 @@ import { DocsShell } from "#tech-components/DocsShell";
 import { SeriesDetail, SeriesIndex } from "#tech-components/SeriesPages";
 
 /** Blog Series 목록과 상세의 canonical 메타데이터를 생성함 */
-export async function generateMetadata({
-  params,
-}: PageProps<"/tech/[locale]/series/[[...slug]]">) {
+export async function generateMetadata({ params }: PageProps<"/tech/[locale]/series/[[...slug]]">) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
   const text = getTechMessages(locale).metadata;
@@ -49,7 +47,7 @@ function seriesCounts(
   documents: Awaited<ReturnType<typeof getLocalizedDocuments>>,
 ): Readonly<Record<SeriesId, number>> {
   return Object.fromEntries(
-    (Object.keys(seriesRegistry) as SeriesId[]).map((id) => [
+    Object.keys(seriesRegistry).map((id) => [
       id,
       documents.filter((document) => document.series === id).length,
     ]),
@@ -68,33 +66,23 @@ export default async function BlogSeriesPage({
   if (slug === undefined || slug.length === 0) {
     const documents = await getLocalizedDocuments(locale);
     return (
-      <DocsShell
-        active="series"
-        alternateHref={createSeriesHref(alternate)}
-        locale={locale}
-      >
+      <DocsShell active="series" alternateHref={createSeriesHref(alternate)} locale={locale}>
         <SeriesIndex counts={seriesCounts(documents)} locale={locale} />
       </DocsShell>
     );
   }
   const id = slug[0];
   if (slug.length !== 1 || id === undefined) notFound();
-  if (isLegacyDocsSeriesId(id))
-    permanentRedirect(docsOverviewForSeries(locale, id));
+  if (isLegacyDocsSeriesId(id)) permanentRedirect(docsOverviewForSeries(locale, id));
   if (!isSeriesId(id)) notFound();
   const documents = (await getLocalizedDocuments(locale))
     .filter((document) => document.series === id)
     .toSorted(
       (left, right) =>
-        (left.seriesOrder ?? 0) - (right.seriesOrder ?? 0) ||
-        left.id.localeCompare(right.id),
+        (left.seriesOrder ?? 0) - (right.seriesOrder ?? 0) || left.id.localeCompare(right.id),
     );
   return (
-    <DocsShell
-      active="series"
-      alternateHref={createSeriesHref(alternate, id)}
-      locale={locale}
-    >
+    <DocsShell active="series" alternateHref={createSeriesHref(alternate, id)} locale={locale}>
       <SeriesDetail documents={documents} id={id} locale={locale} />
     </DocsShell>
   );

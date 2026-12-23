@@ -6,24 +6,15 @@ import postcss from "postcss";
 import { describe, expect, it } from "vite-plus/test";
 
 const root = resolve(fileURLToPath(new URL("../../..", import.meta.url)));
-const read = (path: string): string =>
-  readFileSync(resolve(root, path), "utf8");
-const ignoredModuleCssDirectories = new Set([
-  ".next",
-  ".output",
-  "node_modules",
-]);
+const read = (path: string): string => readFileSync(resolve(root, path), "utf8");
+const ignoredModuleCssDirectories = new Set([".next", ".output", "node_modules"]);
 const findModuleCssPaths = (path: string): readonly string[] =>
   readdirSync(resolve(root, path), { withFileTypes: true }).flatMap((entry) => {
     const entryPath = `${path}/${entry.name}`;
     if (entry.isDirectory()) {
-      return ignoredModuleCssDirectories.has(entry.name)
-        ? []
-        : findModuleCssPaths(entryPath);
+      return ignoredModuleCssDirectories.has(entry.name) ? [] : findModuleCssPaths(entryPath);
     }
-    return entry.isFile() && entry.name.endsWith(".module.css")
-      ? [entryPath]
-      : [];
+    return entry.isFile() && entry.name.endsWith(".module.css") ? [entryPath] : [];
   });
 
 const sharedTheme = read("packages/ui/src/styles/theme.css");
@@ -31,9 +22,7 @@ const sharedGlobals = read("packages/ui/src/styles/globals.css");
 const sharedRootFacade = read("packages/ui/src/styles/root.css");
 const tailwindTokens = read("packages/ui/src/styles/tokens.css");
 const webTheme = read("apps/web/app/theme.css");
-const dynamicFontCss = read(
-  "apps/web/public/fonts/pretendard-variable/dynamic-subset.css",
-);
+const dynamicFontCss = read("apps/web/public/fonts/pretendard-variable/dynamic-subset.css");
 const homeSections = [
   "HomeHeroSection.tsx",
   "HomePrinciplesSection.tsx",
@@ -90,10 +79,7 @@ const removedDomainTokens = [
   "duration-fast",
 ];
 
-const generatedCssFrom = resolve(
-  root,
-  "packages/ui/src/styles/generated-css-contract.css",
-);
+const generatedCssFrom = resolve(root, "packages/ui/src/styles/generated-css-contract.css");
 const contractUtilities = [
   "bg-background",
   "text-background",
@@ -131,12 +117,8 @@ describe("공통 디자인 토큰 계약", () => {
       expect(stylesheet).not.toMatch(/^\s*--[\w-]+\s*:/mu);
       expect(stylesheet).toContain('@import "@jongminchung/ui/globals.css";');
       expect(stylesheet).toContain('@import "../theme.css";');
-      expect(stylesheet).toMatch(
-        /@source "\.\/\*\*\/\*\.\{ts,tsx(?:,mdx)?\}";/u,
-      );
-      expect(stylesheet).toContain(
-        '@source not "./**/*.{test,spec}.{ts,tsx}";',
-      );
+      expect(stylesheet).toMatch(/@source "\.\/\*\*\/\*\.\{ts,tsx(?:,mdx)?\}";/u);
+      expect(stylesheet).toContain('@source not "./**/*.{test,spec}.{ts,tsx}";');
     }
   });
 
@@ -147,9 +129,7 @@ describe("공통 디자인 토큰 계약", () => {
     expect(webTheme).toContain('html[data-site="invest"]');
     expect(webTheme).toContain('html[data-site="home"]');
     expect(webTheme).toContain("var(--font-pretendard, ui-sans-serif)");
-    expect(read("apps/web/start/routes/__root.tsx")).toContain(
-      "data-site={site}",
-    );
+    expect(read("apps/web/start/routes/__root.tsx")).toContain("data-site={site}");
   });
 
   it("[성공] 제거한 도메인 토큰을 다시 사용하지 않음", () => {
@@ -171,9 +151,7 @@ describe("공통 디자인 토큰 계약", () => {
 
     expect(fontDefinition).toContain('en: "font-pretendard-latin"');
     expect(fontDefinition).toContain('ko: "font-pretendard-dynamic"');
-    expect(fontDefinition).toContain(
-      '"/fonts/pretendard-variable/dynamic-subset.css"',
-    );
+    expect(fontDefinition).toContain('"/fonts/pretendard-variable/dynamic-subset.css"');
     expect(dynamicFontCss.match(/@font-face/gu)).toHaveLength(93);
     expect(dynamicFontCss).toContain(".font-pretendard-dynamic");
     expect(dynamicFontCss).toContain("size-adjust: 101.55%");
@@ -187,9 +165,7 @@ describe("공통 디자인 토큰 계약", () => {
 
     expect(sharedGlobals).toContain('@import "tailwindcss" source(none);');
     expect(sharedGlobals).toContain('@source "../**/*.{ts,tsx}";');
-    expect(sharedGlobals).toContain(
-      '@source not "../**/*.{test,spec}.{ts,tsx}";',
-    );
+    expect(sharedGlobals).toContain('@source not "../**/*.{test,spec}.{ts,tsx}";');
     expect(sharedGlobals).toContain('data-theme="dark"');
     expect(webTheme).toContain('@source "../components/**/*.{ts,tsx}";');
     expect(webTheme).toContain('@source "../mdx-components.tsx";');

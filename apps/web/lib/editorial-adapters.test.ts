@@ -1,9 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import { getLocalizedDocsPages, getLocalizedDocuments } from "./documents";
-import {
-  toInvestmentEditorialItem,
-  toTechEditorialItem,
-} from "./editorial-adapters";
+import { toInvestmentEditorialItem, toTechEditorialItem } from "./editorial-adapters";
 import { getInvestmentNotes } from "./invest/notes";
 
 describe("editorial data adapter", () => {
@@ -48,8 +45,6 @@ describe("editorial data adapter", () => {
         alt: note.imageAlt,
       },
     });
-    expect(item.tags).toEqual(
-      expect.arrayContaining(note.sources.map(({ kind }) => kind)),
-    );
+    expect(item.tags).toEqual(expect.arrayContaining(note.sources.map(({ kind }) => kind)));
   });
 });

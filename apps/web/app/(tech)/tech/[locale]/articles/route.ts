@@ -1,10 +1,6 @@
 import { isLocale } from "#lib/content-model";
 import { getLocalizedDocuments } from "#lib/documents";
-import {
-  filterEditorialItems,
-  paginateEditorialItems,
-  parseEditorialQuery,
-} from "#lib/editorial";
+import { filterEditorialItems, paginateEditorialItems, parseEditorialQuery } from "#lib/editorial";
 import { toTechEditorialItem } from "#lib/editorial-adapters";
 import type { RouteContext } from "#start/page-props";
 
@@ -21,16 +17,10 @@ export async function GET(
   const searchParams = new URL(request.url).searchParams;
   const query = parseEditorialQuery(
     Object.fromEntries(
-      ["tag", "sort", "view", "page"].map((key) => [
-        key,
-        searchParams.get(key) ?? undefined,
-      ]),
+      ["tag", "sort", "view", "page"].map((key) => [key, searchParams.get(key) ?? undefined]),
     ),
     items.flatMap((item) => item.tags),
   );
-  const page = paginateEditorialItems(
-    filterEditorialItems(items, query),
-    query.page,
-  );
+  const page = paginateEditorialItems(filterEditorialItems(items, query), query.page);
   return Response.json(page);
 }

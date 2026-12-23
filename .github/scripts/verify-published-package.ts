@@ -9,17 +9,13 @@ import { promisify } from "node:util";
 const execFileAsync = promisify(execFile);
 const [packageName, version, importSpecifier] = process.argv.slice(2);
 
-if (
-  packageName === undefined ||
-  !/^@jongminchung\/[a-z0-9-]+$/.test(packageName)
-)
+if (packageName === undefined || !/^@jongminchung\/[a-z0-9-]+$/.test(packageName))
   throw new Error("Expected an @jongminchung package name");
 if (version === undefined || !/^\d+\.\d+\.\d+$/.test(version))
   throw new Error("Expected a semantic package version");
 if (
   importSpecifier === undefined ||
-  (importSpecifier !== packageName &&
-    !importSpecifier.startsWith(`${packageName}/`))
+  (importSpecifier !== packageName && !importSpecifier.startsWith(`${packageName}/`))
 )
   throw new Error("Import specifier must belong to the published package");
 
@@ -36,22 +32,14 @@ async function readPublishedIntegrity(): Promise<string> {
   let lastError: unknown;
   for (let attempt = 1; attempt <= 5; attempt += 1) {
     try {
-      const { stdout } = await npm(
-        "view",
-        packageVersion,
-        "dist.integrity",
-        "--json",
-      );
+      const { stdout } = await npm("view", packageVersion, "dist.integrity", "--json");
       const integrity = JSON.parse(stdout);
       if (typeof integrity !== "string" || !integrity.startsWith("sha512-"))
         throw new Error(`Invalid registry integrity: ${stdout.trim()}`);
       return integrity;
     } catch (error) {
       lastError = error;
-      if (attempt < 5)
-        await new Promise<void>((resolve) =>
-          setTimeout(resolve, attempt * 2_000),
-        );
+      if (attempt < 5) await new Promise<void>((resolve) => setTimeout(resolve, attempt * 2_000));
     }
   }
   throw lastError;
@@ -76,11 +64,7 @@ try {
   );
   await execFileAsync(
     process.execPath,
-    [
-      "--input-type=module",
-      "--eval",
-      `await import(${JSON.stringify(importSpecifier)})`,
-    ],
+    ["--input-type=module", "--eval", `await import(${JSON.stringify(importSpecifier)})`],
     { cwd: consumerDirectory, encoding: "utf8" },
   );
 } finally {

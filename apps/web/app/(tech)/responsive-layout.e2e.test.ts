@@ -45,9 +45,7 @@ const layoutCases = [
 
 test.describe("Tech 반응형 레이아웃 계약", () => {
   for (const layoutCase of layoutCases) {
-    test(`${layoutCase.name}에서 핵심 콘텐츠와 탐색을 유지함`, async ({
-      page,
-    }) => {
+    test(`${layoutCase.name}에서 핵심 콘텐츠와 탐색을 유지함`, async ({ page }) => {
       await page.setViewportSize({
         width: layoutCase.width,
         height: layoutCase.height,
@@ -58,20 +56,13 @@ test.describe("Tech 반응형 레이아웃 계약", () => {
       );
       await page.goto(layoutCase.path);
 
-      await expect(page.locator("html")).toHaveAttribute(
-        "data-theme",
-        layoutCase.theme,
-      );
-      await expect(
-        page.getByRole("heading", { level: 1, name: layoutCase.heading }),
-      ).toBeVisible();
+      await expect(page.locator("html")).toHaveAttribute("data-theme", layoutCase.theme);
+      await expect(page.getByRole("heading", { level: 1, name: layoutCase.heading })).toBeVisible();
       await expect(page.getByRole("main")).toBeVisible();
       await expectNoHorizontalOverflow(page);
 
       if (layoutCase.surface === "index") {
-        await expect(
-          page.getByRole("navigation", { name: "모든 글" }),
-        ).toBeVisible();
+        await expect(page.getByRole("navigation", { name: "모든 글" })).toBeVisible();
       } else if (layoutCase.surface === "docs") {
         await expect(page.getByRole("article")).toBeVisible();
         await expect(page.locator("#nd-sidebar")).toBeVisible();
@@ -84,21 +75,15 @@ test.describe("Tech 반응형 레이아웃 계약", () => {
     await page.goto("/ko/docs/fe/playwright-visual-regression-testing");
 
     const article = page.getByRole("article");
-    const tableScroller = article
-      .locator('[data-docs-table-scroll="true"]')
-      .first();
+    const tableScroller = article.locator('[data-docs-table-scroll="true"]').first();
     await expect(article).toBeVisible();
     await expect(tableScroller).toBeVisible();
     await expectContainedHorizontalScroller(tableScroller);
     await expectNoHorizontalOverflow(page);
-    await expect(
-      page.getByRole("button", { name: "Open Sidebar" }),
-    ).toBeVisible();
+    await expect(page.getByRole("button", { name: "Open Sidebar" })).toBeVisible();
   });
 
-  test("초광폭 Docs에서 sidebar는 왼쪽에 붙고 본문은 중앙을 유지함", async ({
-    page,
-  }) => {
+  test("초광폭 Docs에서 sidebar는 왼쪽에 붙고 본문은 중앙을 유지함", async ({ page }) => {
     await page.setViewportSize({ width: 2560, height: 1000 });
     await page.goto("/ko/docs/be/ddd");
 
@@ -118,10 +103,7 @@ test.describe("Tech 반응형 레이아웃 계약", () => {
       () => document.documentElement.getBoundingClientRect().width / 2,
     );
     expect(articleBox).not.toBeNull();
-    expect(articleBox!.x + articleBox!.width / 2).toBeCloseTo(
-      viewportCenter,
-      5,
-    );
+    expect(articleBox!.x + articleBox!.width / 2).toBeCloseTo(viewportCenter, 5);
     await expectNoHorizontalOverflow(page);
   });
 });

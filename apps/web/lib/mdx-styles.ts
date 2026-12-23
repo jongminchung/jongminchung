@@ -12,18 +12,10 @@ function localeReadingClassName(locale: Locale): string {
 
 /** Blog와 Note 장문 본문의 언어별 typography 계약을 제공함 */
 export function articleProseClassName(locale: Locale): string {
-  return cn(
-    "text-[16px]",
-    localeReadingClassName(locale),
-    sharedMdxProseClassName,
-  );
+  return cn("text-[16px]", localeReadingClassName(locale), sharedMdxProseClassName);
 }
 
 /** Docs 본문의 언어별 탐색·읽기 typography 계약을 제공함 */
 export function docsProseClassName(locale: Locale): string {
-  return cn(
-    "mt-8 text-[16px]",
-    localeReadingClassName(locale),
-    sharedMdxProseClassName,
-  );
+  return cn("mt-8 text-[16px]", localeReadingClassName(locale), sharedMdxProseClassName);
 }

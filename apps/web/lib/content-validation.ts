@@ -8,10 +8,7 @@ import {
   type DocsPageMetadata,
   type Locale,
 } from "./content-model.ts";
-import {
-  validateInvestmentNoteBody,
-  type InvestmentNoteMetadata,
-} from "./invest/content.ts";
+import { validateInvestmentNoteBody, type InvestmentNoteMetadata } from "./invest/content.ts";
 
 const appRoot = process.cwd().endsWith("/apps/web")
   ? process.cwd()
@@ -24,9 +21,7 @@ export interface ContentEntry<Metadata> {
   readonly relativePath: string;
 }
 
-export interface ValidatedContentSource<
-  Metadata,
-> extends ContentEntry<Metadata> {
+export interface ValidatedContentSource<Metadata> extends ContentEntry<Metadata> {
   readonly filePath: string;
   readonly extractedReferences: readonly Readonly<{ href: string }>[];
 }
@@ -64,9 +59,7 @@ function getOrCreateLocalizedMetadata<Metadata>(
 }
 
 function containsBlockingTodo(body: string): boolean {
-  const prose = body
-    .replace(/```[\s\S]*?```/gu, "")
-    .replace(/^>[^\n]*(?:\n|$)/gmu, "");
+  const prose = body.replace(/```[\s\S]*?```/gu, "").replace(/^>[^\n]*(?:\n|$)/gmu, "");
   return /\{\/\*\s*(?:TODO|FIXME)\b[\s\S]*?\*\/\}/u.test(prose);
 }
 
@@ -76,10 +69,7 @@ function referencePath(href: string): string | null {
 }
 
 function validatePublishedBody(document: ContentEntry<DocMetadata>): void {
-  if (
-    document.metadata.publicationStatus === "published" &&
-    containsBlockingTodo(document.body)
-  ) {
+  if (document.metadata.publicationStatus === "published" && containsBlockingTodo(document.body)) {
     throw new Error(
       `${document.relativePath}: published document contains a blocking TODO comment.`,
     );
@@ -87,23 +77,17 @@ function validatePublishedBody(document: ContentEntry<DocMetadata>): void {
 }
 
 /** 단일 Blog 글의 경로와 게시 가능한 본문 계약을 검증함 */
-export function validateBlogPostEntry(
-  post: ContentEntry<BlogPostMetadata>,
-): void {
+export function validateBlogPostEntry(post: ContentEntry<BlogPostMetadata>): void {
   const expectedPath = `${post.metadata.locale}/${post.metadata.id}.mdx`;
   if (post.relativePath !== expectedPath)
-    throw new Error(
-      `${post.relativePath}: expected path ${expectedPath} from metadata.`,
-    );
+    throw new Error(`${post.relativePath}: expected path ${expectedPath} from metadata.`);
   validatePublishedBody(post);
 }
 
 function expectedDocsPath(metadata: DocsPageMetadata): string {
   if (metadata.id === "docs-overview") return `${metadata.locale}/index.mdx`;
   if (metadata.area === undefined)
-    throw new Error(
-      `${metadata.locale}/${String(metadata.id)}: Docs area is required.`,
-    );
+    throw new Error(`${metadata.locale}/${String(metadata.id)}: Docs area is required.`);
   if (metadata.id === `${metadata.area}-overview`)
     return `${metadata.locale}/${metadata.area}/index.mdx`;
   const filename = metadata.id.endsWith("-overview")
@@ -113,14 +97,10 @@ function expectedDocsPath(metadata: DocsPageMetadata): string {
 }
 
 /** 단일 Docs 페이지의 영역·Diátaxis·경로 계약을 검증함 */
-export function validateDocsPageEntry(
-  page: ContentEntry<DocsPageMetadata>,
-): void {
+export function validateDocsPageEntry(page: ContentEntry<DocsPageMetadata>): void {
   const expectedPath = expectedDocsPath(page.metadata);
   if (page.relativePath !== expectedPath)
-    throw new Error(
-      `${page.relativePath}: expected path ${expectedPath} from metadata.`,
-    );
+    throw new Error(`${page.relativePath}: expected path ${expectedPath} from metadata.`);
   validatePublishedBody(page);
 }
 
@@ -142,32 +122,23 @@ function validateLocalizedPairs<Metadata extends DocMetadata>(
   for (const document of documents) {
     const localized = getOrCreateLocalizedMetadata(byId, document.metadata.id);
     if (localized.has(document.metadata.locale))
-      throw new Error(
-        `Duplicate ${label} ID: ${document.metadata.locale}/${document.metadata.id}`,
-      );
+      throw new Error(`Duplicate ${label} ID: ${document.metadata.locale}/${document.metadata.id}`);
     localized.set(document.metadata.locale, document.metadata);
   }
 
   for (const [id, localized] of byId) {
     const missing = locales.filter((locale) => !localized.has(locale));
     if (missing.length > 0)
-      throw new Error(
-        `${label} ${id} is missing locales: ${missing.join(", ")}`,
-      );
+      throw new Error(`${label} ${id} is missing locales: ${missing.join(", ")}`);
 
     const reference = localized.get(locales[0]);
-    if (reference === undefined)
-      throw new Error(`${label} ${id} has no reference locale.`);
+    if (reference === undefined) throw new Error(`${label} ${id} has no reference locale.`);
     for (const locale of locales.slice(1)) {
       const candidate = localized.get(locale);
       if (candidate === undefined) continue;
       for (const field of fields) {
-        if (
-          JSON.stringify(reference[field]) !== JSON.stringify(candidate[field])
-        ) {
-          throw new Error(
-            `${label} ${id} has inconsistent "${String(field)}" across locales.`,
-          );
+        if (JSON.stringify(reference[field]) !== JSON.stringify(candidate[field])) {
+          throw new Error(`${label} ${id} has inconsistent "${String(field)}" across locales.`);
         }
       }
     }
@@ -179,11 +150,9 @@ function validateSeriesOrders(
 ): void {
   const seriesOrders = new Set<string>();
   for (const { metadata } of documents) {
-    if (metadata.series === undefined || metadata.seriesOrder === undefined)
-      continue;
+    if (metadata.series === undefined || metadata.seriesOrder === undefined) continue;
     const orderKey = `${metadata.locale}:${metadata.series}:${metadata.seriesOrder}`;
-    if (seriesOrders.has(orderKey))
-      throw new Error(`Duplicate series order: ${orderKey}`);
+    if (seriesOrders.has(orderKey)) throw new Error(`Duplicate series order: ${orderKey}`);
     seriesOrders.add(orderKey);
   }
 }
@@ -222,17 +191,13 @@ export function validateDocsPages(
 
   if (!requireAreas) return;
   for (const locale of locales) {
-    const localized = pages.filter(
-      ({ metadata }) => metadata.locale === locale,
-    );
+    const localized = pages.filter(({ metadata }) => metadata.locale === locale);
     for (const area of publicDocsAreas) {
       if (!localized.some(({ metadata }) => metadata.area === area))
         throw new Error(`Docs ${locale} is missing area ${area}.`);
     }
     if (localized.some(({ metadata }) => metadata.area === "ansible"))
-      throw new Error(
-        `Docs ${locale} must keep Ansible private until content exists.`,
-      );
+      throw new Error(`Docs ${locale} must keep Ansible private until content exists.`);
   }
 }
 
@@ -250,12 +215,8 @@ export function validateTechContent(
   if (duplicateId !== undefined)
     throw new Error(`Duplicate Blog/Docs ID: ${duplicateId.metadata.id}`);
 
-  const blogPaths = posts.map(({ metadata }) =>
-    createBlogPostHref(metadata.locale, metadata.id),
-  );
-  const docsPaths = pages.map(({ relativePath }) =>
-    docsHrefFromRelativePath(relativePath),
-  );
+  const blogPaths = posts.map(({ metadata }) => createBlogPostHref(metadata.locale, metadata.id));
+  const docsPaths = pages.map(({ relativePath }) => docsHrefFromRelativePath(relativePath));
   const knownPaths = new Set([...blogPaths, ...docsPaths]);
   if (knownPaths.size !== blogPaths.length + docsPaths.length)
     throw new Error("Blog and Docs canonical URL sets overlap.");
@@ -269,15 +230,11 @@ export function validateTechContent(
   ]);
   const documents = [...posts, ...pages];
   validateInternalLinks(
-    documents.filter(
-      ({ metadata }) => metadata.publicationStatus === "published",
-    ),
+    documents.filter(({ metadata }) => metadata.publicationStatus === "published"),
     publicPaths,
   );
   validateInternalLinks(
-    documents.filter(
-      ({ metadata }) => metadata.publicationStatus !== "published",
-    ),
+    documents.filter(({ metadata }) => metadata.publicationStatus !== "published"),
     knownPaths,
   );
 }
@@ -303,18 +260,14 @@ export function validateInvestmentNotes(
     validateInvestmentNoteEntry(note, validateBodies);
     const localized = getOrCreateLocalizedMetadata(byId, note.metadata.id);
     if (localized.has(note.metadata.locale))
-      throw new Error(
-        `Duplicate investment note ${note.metadata.locale}/${note.metadata.id}.`,
-      );
+      throw new Error(`Duplicate investment note ${note.metadata.locale}/${note.metadata.id}.`);
     localized.set(note.metadata.locale, note.metadata);
   }
 
   for (const [id, localized] of byId) {
     const missing = locales.filter((locale) => !localized.has(locale));
     if (missing.length > 0)
-      throw new Error(
-        `Investment note ${id} is missing locales: ${missing.join(", ")}.`,
-      );
+      throw new Error(`Investment note ${id} is missing locales: ${missing.join(", ")}.`);
     const reference = localized.get("ko");
     const translation = localized.get("en");
     if (
@@ -324,9 +277,7 @@ export function validateInvestmentNotes(
       reference?.series !== translation?.series ||
       reference?.image !== translation?.image
     ) {
-      throw new Error(
-        `Investment note ${id} has inconsistent shared metadata.`,
-      );
+      throw new Error(`Investment note ${id} has inconsistent shared metadata.`);
     }
   }
 }

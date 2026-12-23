@@ -25,7 +25,7 @@ Limit the audit to one feature or one change flow. Do not turn it into a reposit
     ### Collect live context
 
     ```bash
-    pnpm exec shadcn info --json -c apps/web
+    vp exec shadcn info --json -c apps/web
     rg -n "@theme|@source|@custom-variant" packages/ui apps/web
     rg -n "@base-ui/react|#[0-9a-fA-F]{3,8}|(?:bg|text|border)-(?:slate|gray|zinc|neutral)-" apps/web
     ```
@@ -73,9 +73,9 @@ Limit the audit to one feature or one change flow. Do not turn it into a reposit
     ### Preview shadcn source changes
 
     ```bash
-    pnpm exec shadcn docs button -c apps/web
-    pnpm exec shadcn add button --dry-run -c apps/web
-    pnpm exec shadcn add button --diff button.tsx -c apps/web
+    vp exec shadcn docs button -c apps/web
+    vp exec shadcn add button --dry-run -c apps/web
+    vp exec shadcn add button --diff button.tsx -c apps/web
     ```
 
     Separate upstream accessibility and API changes from local variants, then merge only what is needed. Do not make `--overwrite` the default for a locally modified layer.
@@ -86,11 +86,11 @@ Limit the audit to one feature or one change flow. Do not turn it into a reposit
     ### Verify in proportion to the owner
 
     ```bash
-    pnpm run fmt:check
-    pnpm run lint
-    pnpm --filter @jongminchung/web run typecheck
-    pnpm --filter @jongminchung/web run test
-    pnpm --filter @jongminchung/web run build
+    vp fmt --check
+    vp lint
+    vp run @jongminchung/web#typecheck
+    vp run @jongminchung/web#test
+    vp run @jongminchung/web#build
     ```
 
     For primitive behavior, verify keyboard use, focus, accessible names, and dismissal. For tokens, verify every consumer in light and dark modes.

@@ -8,16 +8,7 @@ describe("Diátaxis 문서 유형 label", () => {
   });
 
   it("[실패] 알 수 없는 값과 객체 속성 이름을 문서 유형으로 허용하지 않음", () => {
-    for (const value of [
-      undefined,
-      null,
-      1,
-      {},
-      "",
-      "Docs",
-      "toString",
-      "__proto__",
-    ]) {
+    for (const value of [undefined, null, 1, {}, "", "Docs", "toString", "__proto__"]) {
       expect(isDocumentKind(value)).toBe(false);
     }
     expect(isDocumentKind("reference")).toBe(true);

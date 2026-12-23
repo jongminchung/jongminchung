@@ -6,28 +6,19 @@ import {
   CardHeader,
   CardTitle,
 } from "@jongminchung/ui/components/card";
-import {
-  ArrowUpRightIcon,
-  BookOpenIcon,
-  SquareTerminalIcon,
-} from "lucide-react";
+import { ArrowUpRightIcon, BookOpenIcon, SquareTerminalIcon } from "lucide-react";
 import { getHomeContent } from "#lib/home/content";
 import type { Locale } from "#lib/site-routing";
 
 export function WorkSection({ locale }: { readonly locale: Locale }) {
   const { destinations, destinationsLabel } = getHomeContent(locale);
   return (
-    <section
-      className="home-container home-spaces"
-      id="work"
-      aria-labelledby="spaces-title"
-    >
+    <section className="home-container home-spaces" id="work" aria-labelledby="spaces-title">
       <h2 className="sr-only" id="spaces-title">
         {destinationsLabel}
       </h2>
       {destinations.map((destination) => {
-        const Icon =
-          destination.id === "tech" ? SquareTerminalIcon : BookOpenIcon;
+        const Icon = destination.id === "tech" ? SquareTerminalIcon : BookOpenIcon;
         return (
           // oxlint-disable-next-line jsx-a11y/control-has-associated-label -- Card content supplies the visible link name.
           <a
@@ -41,9 +32,7 @@ export function WorkSection({ locale }: { readonly locale: Locale }) {
               <CardHeader className="gap-0 p-0">
                 <div className="flex items-center justify-between text-muted-foreground">
                   <Icon aria-hidden="true" className="size-5" />
-                  <span className="font-mono text-xs">
-                    {destination.id}.jamie.kr
-                  </span>
+                  <span className="font-mono text-xs">{destination.id}.jamie.kr</span>
                 </div>
                 <CardTitle>
                   <h3>{destination.title}</h3>

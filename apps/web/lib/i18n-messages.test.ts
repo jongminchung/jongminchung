@@ -2,8 +2,7 @@ import { describe, expect, it } from "vite-plus/test";
 import { messagesFor } from "./i18n-messages.ts";
 
 function leafPaths(value: unknown, prefix = ""): readonly string[] {
-  if (typeof value !== "object" || value === null)
-    return prefix === "" ? [] : [prefix];
+  if (typeof value !== "object" || value === null) return prefix === "" ? [] : [prefix];
   return Object.entries(value).flatMap(([key, nested]) =>
     leafPaths(nested, prefix === "" ? key : `${prefix}.${key}`),
   );

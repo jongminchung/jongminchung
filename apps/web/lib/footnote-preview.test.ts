@@ -1,9 +1,6 @@
 import { Window } from "happy-dom";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
-import {
-  createFootnotePreviewHtml,
-  footnotePreviewLabel,
-} from "./footnote-preview";
+import { createFootnotePreviewHtml, footnotePreviewLabel } from "./footnote-preview";
 
 describe("각주 미리보기 마크업", () => {
   const document = new Window().document as unknown as Document;

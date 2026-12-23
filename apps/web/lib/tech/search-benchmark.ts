@@ -13,16 +13,13 @@ export interface SearchBenchmarkThresholds {
   readonly maxUnexpectedZeroResultRate: number;
 }
 
-const target = (
-  locale: "en" | "ko",
-  query: string,
-  id: string,
-): SearchBenchmarkCase => ({ locale, query, expectedIds: [id] });
+const target = (locale: "en" | "ko", query: string, id: string): SearchBenchmarkCase => ({
+  locale,
+  query,
+  expectedIds: [id],
+});
 
-const noResults = (
-  locale: "en" | "ko",
-  query: string,
-): SearchBenchmarkCase => ({
+const noResults = (locale: "en" | "ko", query: string): SearchBenchmarkCase => ({
   locale,
   query,
   expectedIds: [],
@@ -44,11 +41,7 @@ export const bilingualSearchBenchmarkCases = Object.freeze([
   target("en", "Little's Law latency", "throughput-and-latency"),
   target("en", "SMTP reply parser", "building-email-relay-system"),
   target("en", "6502 CPU PPU", "building-nes-emulator"),
-  target(
-    "en",
-    "zero knowledge encrypted vault",
-    "encrypted-share-vault-system",
-  ),
+  target("en", "zero knowledge encrypted vault", "encrypted-share-vault-system"),
   target("en", "bounded context aggregate", "ddd"),
   target("en", "coding agent tool calls", "building-coding-agent"),
   target("en", "S-expression REPL", "hamssun-python-lisp"),
@@ -90,9 +83,9 @@ export const bilingualSearchBenchmarkThresholds = Object.freeze({
 /** content snapshot 변경 시 의도적으로 검토·갱신하는 검색 품질·비용 baseline */
 export const bilingualSearchBenchmarkBaseline = Object.freeze({
   aggregate: Object.freeze({
-    top1HitRate: 0.8611111111111112,
+    top1HitRate: 0.8888888888888888,
     top3HitRate: 1,
-    meanReciprocalRank: 0.9305555555555556,
+    meanReciprocalRank: 0.9444444444444444,
     zeroResultRate: 0.1,
   }),
   en: Object.freeze({

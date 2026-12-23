@@ -4,8 +4,7 @@ import { siteOrigins } from "#lib/site-routing";
 import { getTechMessages } from "#lib/tech/copy";
 import { getDocsCategory } from "#lib/tech/docs";
 
-const absoluteUrl = (pathname: string): string =>
-  new URL(pathname, siteOrigins.tech).toString();
+const absoluteUrl = (pathname: string): string => new URL(pathname, siteOrigins.tech).toString();
 
 async function createLocaleSection(locale: Locale): Promise<readonly string[]> {
   const [posts, docs] = await Promise.all([getBlogPosts(), getDocsPages()]);

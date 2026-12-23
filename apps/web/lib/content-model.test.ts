@@ -23,11 +23,7 @@ const metadata = {
   sourceUrl: "https://example.com/source",
 };
 
-const {
-  thesis: _thesis,
-  counterargument: _counterargument,
-  ...docsMetadata
-} = metadata;
+const { thesis: _thesis, counterargument: _counterargument, ...docsMetadata } = metadata;
 
 describe("블로그 메타데이터", () => {
   it("[성공] 독립 글의 검증된 계약을 반환함", () => {
@@ -65,9 +61,9 @@ describe("블로그 메타데이터", () => {
   });
 
   it("[실패] Blog의 Docs 전용 필드와 지원하지 않는 문서 유형을 거부함", () => {
-    expect(() =>
-      parseBlogPostMetadata({ ...metadata, documentKind: "how-to" }),
-    ).toThrow("unsupported metadata fields");
+    expect(() => parseBlogPostMetadata({ ...metadata, documentKind: "how-to" })).toThrow(
+      "unsupported metadata fields",
+    );
     expect(() =>
       parseDocsPageMetadata({
         ...docsMetadata,
@@ -105,9 +101,9 @@ describe("블로그 메타데이터", () => {
         series: "building-from-first-principles",
       }),
     ).toThrow("must be used together");
-    expect(() =>
-      parseBlogPostMetadata({ ...metadata, seriesOrder: 1 }),
-    ).toThrow("must be used together");
+    expect(() => parseBlogPostMetadata({ ...metadata, seriesOrder: 1 })).toThrow(
+      "must be used together",
+    );
     expect(() =>
       parseBlogPostMetadata({
         ...metadata,
@@ -118,12 +114,8 @@ describe("블로그 메타데이터", () => {
   });
 
   it("[실패] Blog는 반론 가능한 주장과 예상 반론을 모두 요구함", () => {
-    expect(() =>
-      parseBlogPostMetadata({ ...metadata, thesis: undefined }),
-    ).toThrow();
-    expect(() =>
-      parseBlogPostMetadata({ ...metadata, counterargument: undefined }),
-    ).toThrow();
+    expect(() => parseBlogPostMetadata({ ...metadata, thesis: undefined })).toThrow();
+    expect(() => parseBlogPostMetadata({ ...metadata, counterargument: undefined })).toThrow();
   });
 
   it("[성공] 새 공개 URL을 생성함", () => {
@@ -132,11 +124,7 @@ describe("블로그 메타데이터", () => {
     expect(createSeriesHref("en", "react-ui-architecture")).toBe(
       "/en/series/react-ui-architecture",
     );
-    expect(createDocsPageHref("ko", "fe", "typescript-6")).toBe(
-      "/ko/docs/fe/typescript-6",
-    );
-    expect(createTechArticleImageHref("article")).toBe(
-      "/tech/articles/article.png",
-    );
+    expect(createDocsPageHref("ko", "fe", "typescript-6")).toBe("/ko/docs/fe/typescript-6");
+    expect(createTechArticleImageHref("article")).toBe("/tech/articles/article.png");
   });
 });

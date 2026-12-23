@@ -14,10 +14,7 @@ export function HomeHeader({ locale }: { readonly locale: Locale }) {
   const alternate = alternateLocale(locale);
   return (
     <>
-      <a
-        className="home-skip-link bg-foreground text-background"
-        href="#main-content"
-      >
+      <a className="home-skip-link bg-foreground text-background" href="#main-content">
         {navigation.skipToContent}
       </a>
       <EditorialHeader
@@ -77,22 +74,14 @@ export function HomeFooter({ locale }: { readonly locale: Locale }) {
       <div className="home-container">
         <div className="home-footer-main">
           <div>
-            <a
-              className="home-brand"
-              href={`/${locale}`}
-              aria-label="jongminchung home"
-            >
+            <a className="home-brand" href={`/${locale}`} aria-label="jongminchung home">
               <BrandWordmark compact />
             </a>
             <p>{footer.description}</p>
           </div>
           <div className="home-footer-links">
             {destinations.map((destination) => (
-              <a
-                className="home-text-link"
-                href={destination.href}
-                key={destination.id}
-              >
+              <a className="home-text-link" href={destination.href} key={destination.id}>
                 {destination.title}
                 <ArrowUpRightIcon aria-hidden="true" className="size-3.5" />
               </a>

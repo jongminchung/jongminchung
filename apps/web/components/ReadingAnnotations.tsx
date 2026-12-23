@@ -1,16 +1,6 @@
-import {
-  Alert,
-  AlertDescription,
-  AlertTitle,
-} from "@jongminchung/ui/components/alert";
+import { Alert, AlertDescription, AlertTitle } from "@jongminchung/ui/components/alert";
 import { cn } from "@jongminchung/ui/lib/utils";
-import {
-  CircleAlert,
-  Info,
-  Lightbulb,
-  MessageSquareWarning,
-  TriangleAlert,
-} from "lucide-react";
+import { CircleAlert, Info, Lightbulb, MessageSquareWarning, TriangleAlert } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 
 /** 줄바꿈·테마·고대비 모드에서도 읽을 수 있는 의미론적 형광펜 강조. */

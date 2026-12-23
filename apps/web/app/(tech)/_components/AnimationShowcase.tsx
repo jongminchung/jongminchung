@@ -1,15 +1,8 @@
 "use client";
 
 import { Button } from "@jongminchung/ui/components/button";
-import {
-  Field,
-  FieldGroup,
-  FieldLabel,
-} from "@jongminchung/ui/components/field";
-import {
-  NativeSelect,
-  NativeSelectOption,
-} from "@jongminchung/ui/components/native-select";
+import { Field, FieldGroup, FieldLabel } from "@jongminchung/ui/components/field";
+import { NativeSelect, NativeSelectOption } from "@jongminchung/ui/components/native-select";
 import { Slider } from "@jongminchung/ui/components/slider";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "#lib/content-model";
@@ -23,8 +16,7 @@ const copy = {
       index: "01 / INTERACTIVE",
       tool: "Theatre.js 모델",
       title: "요청 타임라인을 직접 탐색",
-      description:
-        "키프레임과 상태를 연결해 사용자가 재생 위치와 속도를 제어하는 구조",
+      description: "키프레임과 상태를 연결해 사용자가 재생 위치와 속도를 제어하는 구조",
       play: "재생",
       pause: "일시정지",
       restart: "처음부터",
@@ -43,8 +35,7 @@ const copy = {
       index: "02 / RENDERED",
       tool: "Motion Canvas 모델",
       title: "장면 순서로 요청 수명주기 설명",
-      description:
-        "코드로 정의한 장면을 일정한 시간축에 렌더링해 반복 재생하는 구조",
+      description: "코드로 정의한 장면을 일정한 시간축에 렌더링해 반복 재생하는 구조",
       scene: "자동 재생 장면",
       client: "CLIENT",
       api: "API",
@@ -185,13 +176,7 @@ function InteractiveTimeline({ locale }: { readonly locale: Locale }) {
               <stop offset=".5" stopColor="#62d8ff" />
               <stop offset="1" stopColor="#9b6cff" />
             </linearGradient>
-            <filter
-              id="showcase-theatre-glow"
-              x="-100%"
-              y="-100%"
-              width="300%"
-              height="300%"
-            >
+            <filter id="showcase-theatre-glow" x="-100%" y="-100%" width="300%" height="300%">
               <feGaussianBlur stdDeviation="7" />
             </filter>
           </defs>
@@ -226,12 +211,7 @@ function InteractiveTimeline({ locale }: { readonly locale: Locale }) {
                   x={node.x - 63}
                   y="134"
                 />
-                <circle
-                  cx={node.x}
-                  cy="166"
-                  fill={active ? "#65d7ff" : "#657089"}
-                  r="7"
-                />
+                <circle cx={node.x} cy="166" fill={active ? "#65d7ff" : "#657089"} r="7" />
                 <text
                   fill={active ? "#ffffff" : "#a4aec2"}
                   fontFamily="ui-monospace, monospace"
@@ -264,13 +244,7 @@ function InteractiveTimeline({ locale }: { readonly locale: Locale }) {
           >
             {isResponse ? text.response : text.request}
           </text>
-          <text
-            fill="#738099"
-            fontFamily="ui-monospace, monospace"
-            fontSize="10"
-            x="26"
-            y="330"
-          >
+          <text fill="#738099" fontFamily="ui-monospace, monospace" fontSize="10" x="26" y="330">
             {String(Math.round(progress * 100)).padStart(3, "0")}%
           </text>
         </svg>
@@ -279,9 +253,7 @@ function InteractiveTimeline({ locale }: { readonly locale: Locale }) {
       <div className="border-t p-5 sm:p-6">
         <FieldGroup>
           <Field data-disabled={!hydrated || undefined}>
-            <p className="font-mono text-metadata tracking-metadata uppercase">
-              {text.timeline}
-            </p>
+            <p className="font-mono text-metadata tracking-metadata uppercase">{text.timeline}</p>
             <Slider
               getAriaLabel={() => text.timeline}
               disabled={!hydrated}
@@ -384,23 +356,14 @@ function RenderedSequence({ locale }: { readonly locale: Locale }) {
         data-showcase="motion-canvas"
         role="img"
       >
-        <svg
-          aria-hidden="true"
-          className="block aspect-[16/9] w-full"
-          viewBox="0 0 624 350"
-        >
+        <svg aria-hidden="true" className="block aspect-[16/9] w-full" viewBox="0 0 624 350">
           <defs>
             <linearGradient id="showcase-motion-bg" x1="0" x2="1" y1="0" y2="1">
               <stop stopColor="#5a35ff" stopOpacity=".12" />
               <stop offset="1" stopColor="#dc49ff" stopOpacity=".04" />
             </linearGradient>
           </defs>
-          <rect
-            fill="url(#showcase-motion-bg)"
-            height="350"
-            rx="16"
-            width="624"
-          />
+          <rect fill="url(#showcase-motion-bg)" height="350" rx="16" width="624" />
           <path
             d="M76 175H548"
             fill="none"
@@ -411,10 +374,7 @@ function RenderedSequence({ locale }: { readonly locale: Locale }) {
           {nodes.map((label, index) => {
             const x = 76 + index * 157.3;
             return (
-              <g
-                className={`showcase-motion-node showcase-motion-node-${index + 1}`}
-                key={label}
-              >
+              <g className={`showcase-motion-node showcase-motion-node-${index + 1}`} key={label}>
                 <rect
                   fill="currentColor"
                   fillOpacity=".04"
@@ -482,11 +442,7 @@ function RenderedSequence({ locale }: { readonly locale: Locale }) {
 }
 
 /** 인터랙티브 타임라인과 렌더링 장면을 비교함 */
-export function AnimationShowcase({
-  locale,
-}: {
-  readonly locale: Locale;
-}): React.JSX.Element {
+export function AnimationShowcase({ locale }: { readonly locale: Locale }): React.JSX.Element {
   return (
     <div className="grid gap-7">
       <InteractiveTimeline locale={locale} />

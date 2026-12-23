@@ -3,8 +3,7 @@ import { pathToFileURL } from "node:url";
 import { projectRoot, readPenpotConfig } from "./penpot-connection.mjs";
 
 export function foundationTokens(config) {
-  const { tokenFile, foundationTokenSet, darkFoundationTokenSet } =
-    config.designSystem;
+  const { tokenFile, foundationTokenSet, darkFoundationTokenSet } = config.designSystem;
   const css = readFileSync(new URL(tokenFile, projectRoot), "utf8");
   const selectors = {
     [foundationTokenSet]: ":where(:root)",
@@ -13,11 +12,8 @@ export function foundationTokens(config) {
 
   return Object.fromEntries(
     Object.entries(selectors).map(([name, selector]) => {
-      const declarations = css
-        .split(selector)[1]
-        ?.match(/^\s*\{([^}]+)\}/u)?.[1];
-      if (!declarations)
-        throw new Error(`Missing ${name} token declarations in ${tokenFile}.`);
+      const declarations = css.split(selector)[1]?.match(/^\s*\{([^}]+)\}/u)?.[1];
+      if (!declarations) throw new Error(`Missing ${name} token declarations in ${tokenFile}.`);
       const colors = Array.from(
         declarations.matchAll(/--([\w-]+):\s*#([\da-f]{6}|[\da-f]{3})\s*;/giu),
         ([, name, hex]) => [
@@ -28,17 +24,13 @@ export function foundationTokens(config) {
           },
         ],
       );
-      if (!colors.length)
-        throw new Error(`Missing ${name} foundation colors in ${tokenFile}.`);
+      if (!colors.length) throw new Error(`Missing ${name} foundation colors in ${tokenFile}.`);
       return [name, Object.fromEntries(colors)];
     }),
   );
 }
 
-if (
-  process.argv[1] &&
-  pathToFileURL(process.argv[1]).href === import.meta.url
-) {
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const sets = foundationTokens(readPenpotConfig());
   const [light, dark] = Object.keys(sets);
   const themes = [

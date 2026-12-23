@@ -1,7 +1,4 @@
-import {
-  expectNoAccessibilityViolations,
-  expectNoHorizontalOverflow,
-} from "../../e2e-assertions";
+import { expectNoAccessibilityViolations, expectNoHorizontalOverflow } from "../../e2e-assertions";
 import { expect, test } from "../../e2e-fixtures";
 
 test("[성공] 이전 Blog·Series·태그 기반 Docs URL은 최종 canonical로 한 번만 308 이동함", async ({
@@ -16,40 +13,32 @@ test("[성공] 이전 Blog·Series·태그 기반 Docs URL은 최종 canonical�
     ["/en/docs/tooling", "/en/docs/fe"],
     ["/en/docs/practices/collaboration", "/en/docs/be/collaboration"],
     ["/en/docs/practices", "/en/docs/be"],
-    [
-      "/en/series/distributed-failure-handling",
-      "/en/docs/be/distributed-failure-handling",
-    ],
-    [
-      "/en/series/frontend-maintainability",
-      "/en/docs/fe/frontend-maintainability",
-    ],
+    ["/en/series/distributed-failure-handling", "/en/docs/be/distributed-failure-handling"],
+    ["/en/series/frontend-maintainability", "/en/docs/fe/frontend-maintainability"],
     ["/en/series/cilium-gateway-api", "/en/docs/k8s/cilium-gateway-api"],
   ] as const;
 
   for (const [source, target] of redirects) {
     const response = await siteRequest.get(source, { maxRedirects: 0 });
     expect(response.status(), source).toBe(308);
-    expect(
-      new Set((response.headers().location ?? "").split(", ")),
-      source,
-    ).toEqual(new Set([target]));
+    expect(new Set((response.headers().location ?? "").split(", ")), source).toEqual(
+      new Set([target]),
+    );
     expect((await siteRequest.get(target)).status(), target).toBe(200);
   }
 });
 
-test("[성공] Docs canonical은 TechArticle·학습 유형·breadcrumb·TOC를 제공함", async ({
-  page,
-}) => {
+test("[성공] Docs canonical은 TechArticle·학습 유형·breadcrumb·TOC를 제공함", async ({ page }) => {
   await page.goto("/en/docs/fe/nextjs-16");
 
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
     "https://tech.jamie.kr/en/docs/fe/nextjs-16",
   );
-  await expect(
-    page.locator('link[rel="alternate"][hreflang="x-default"]'),
-  ).toHaveAttribute("href", "https://tech.jamie.kr/en/docs/fe/nextjs-16");
+  await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute(
+    "href",
+    "https://tech.jamie.kr/en/docs/fe/nextjs-16",
+  );
 
   const schemas = await page
     .locator('script[type="application/ld+json"]')
@@ -57,9 +46,7 @@ test("[성공] Docs canonical은 TechArticle·학습 유형·breadcrumb·TOC를 
       scripts.map((script) => JSON.parse(script.textContent ?? "{}") as object),
     );
   expect(JSON.stringify(schemas)).toContain('"@type":"TechArticle"');
-  expect(JSON.stringify(schemas)).toContain(
-    '"learningResourceType":"reference"',
-  );
+  expect(JSON.stringify(schemas)).toContain('"learningResourceType":"reference"');
   expect(JSON.stringify(schemas)).toContain('"name":"Frontend"');
 
   const outline = page.locator("#nd-toc");
@@ -83,9 +70,7 @@ test("[성공] Blog는 주제 이미지와 주장·반론으로 시작하고 Doc
   const argument = page.locator('[data-article-argument="true"]');
   await expect(argument).toBeVisible();
   await expect(
-    page.locator(
-      '[data-tech-article-hero="true"] + [data-article-argument="true"]',
-    ),
+    page.locator('[data-tech-article-hero="true"] + [data-article-argument="true"]'),
   ).toBeVisible();
   await expect(argument).toContainText("이 글의 주장");
   await expect(argument).toContainText("가장 강한 반론");
@@ -96,9 +81,7 @@ test("[성공] Blog는 주제 이미지와 주장·반론으로 시작하고 Doc
   await expect(page.locator('[data-article-argument="true"]')).toHaveCount(0);
 });
 
-test("[성공] Blog 목록과 공유 메타데이터는 글별 주제 이미지를 사용함", async ({
-  page,
-}) => {
+test("[성공] Blog 목록과 공유 메타데이터는 글별 주제 이미지를 사용함", async ({ page }) => {
   await page.goto("/en");
   // 게시 순서와 무관하게 실제 목록의 이미지를 검증함
   const articleHref = "/en/server-monitoring-analysis-guide";
@@ -112,10 +95,7 @@ test("[성공] Blog 목록과 공유 메타데이터는 글별 주제 이미지�
   const cardImage = page.locator(
     'a[href="/en/server-monitoring-analysis-guide"] img[data-editorial-image="true"]:visible',
   );
-  await expect(cardImage).toHaveAttribute(
-    "src",
-    /server-monitoring-analysis-guide\.png/u,
-  );
+  await expect(cardImage).toHaveAttribute("src", /server-monitoring-analysis-guide\.png/u);
   await expect(cardImage).toHaveCount(1);
 
   await page.goto("/en/building-calculator-engine");
@@ -123,40 +103,26 @@ test("[성공] Blog 목록과 공유 메타데이터는 글별 주제 이미지�
     "content",
     "https://tech.jamie.kr/tech/articles/building-calculator-engine.png",
   );
-  await expect(page.locator('[data-tech-article-hero="true"] img')).toHaveCount(
-    1,
-  );
+  await expect(page.locator('[data-tech-article-hero="true"] img')).toHaveCount(1);
 });
 
-test("[성공] 과거 Tech 테마 이미지 URL을 단일 이미지로 영구 이동함", async ({
-  siteRequest,
-}) => {
+test("[성공] 과거 Tech 테마 이미지 URL을 단일 이미지로 영구 이동함", async ({ siteRequest }) => {
   for (const theme of ["light", "dark"] as const) {
     const response = await siteRequest.get(
       `/tech/articles/building-calculator-engine.${theme}.png`,
       { maxRedirects: 0 },
     );
     expect(response.status()).toBe(308);
-    expect(response.headers().location).toBe(
-      "/tech/articles/building-calculator-engine.png",
-    );
+    expect(response.headers().location).toBe("/tech/articles/building-calculator-engine.png");
   }
 });
 
-test("[성공] Series 상세는 Blog 멤버만 seriesOrder 순서로 표시함", async ({
-  page,
-}) => {
+test("[성공] Series 상세는 Blog 멤버만 seriesOrder 순서로 표시함", async ({ page }) => {
   await page.goto("/en/series/building-from-first-principles");
   const cards = page.locator('[data-document-grid="true"] a');
   await expect(cards).toHaveCount(10);
-  await expect(cards.first()).toHaveAttribute(
-    "href",
-    "/en/building-calculator-engine",
-  );
-  await expect(cards.last()).toHaveAttribute(
-    "href",
-    "/en/encrypted-share-vault-system",
-  );
+  await expect(cards.first()).toHaveAttribute("href", "/en/building-calculator-engine");
+  await expect(cards.last()).toHaveAttribute("href", "/en/encrypted-share-vault-system");
   await expect(cards.locator('[href^="/en/docs/"]')).toHaveCount(0);
 
   await page.goto("/en/series/react-ui-architecture");
@@ -169,10 +135,7 @@ test("[성공] Series 상세는 Blog 멤버만 seriesOrder 순서로 표시함",
     "href",
     "/en/subscription-ai-coding-workspace",
   );
-  await expect(subscriptionCards.last()).toHaveAttribute(
-    "href",
-    "/en/subscription-ai-break-even",
-  );
+  await expect(subscriptionCards.last()).toHaveAttribute("href", "/en/subscription-ai-break-even");
 });
 
 test("[성공] Docs page tree는 Diátaxis 순서와 현재 문서 및 이전·다음 탐색을 표시함", async ({
@@ -185,34 +148,20 @@ test("[성공] Docs page tree는 Diátaxis 순서와 현재 문서 및 이전·�
   await expect(sidebar).toBeVisible();
   await expect(sidebar.locator('a[aria-current="page"]')).toHaveCount(1);
   const sidebarText = await sidebar.innerText();
-  expect(sidebarText.indexOf("Tutorial")).toBeLessThan(
-    sidebarText.indexOf("How-to"),
-  );
-  expect(sidebarText.indexOf("How-to")).toBeLessThan(
-    sidebarText.indexOf("Reference"),
-  );
-  expect(sidebarText.indexOf("Reference")).toBeLessThan(
-    sidebarText.indexOf("Explanation"),
-  );
+  expect(sidebarText.indexOf("Tutorial")).toBeLessThan(sidebarText.indexOf("How-to"));
+  expect(sidebarText.indexOf("How-to")).toBeLessThan(sidebarText.indexOf("Reference"));
+  expect(sidebarText.indexOf("Reference")).toBeLessThan(sidebarText.indexOf("Explanation"));
   await expect(
-    sidebar.locator(
-      'a[href="/en/docs/fe/tutorial-maintainable-tailwind-shadcn"]',
-    ),
+    sidebar.locator('a[href="/en/docs/fe/tutorial-maintainable-tailwind-shadcn"]'),
   ).toHaveAttribute("data-active", "true");
-  await expect(
-    page.getByRole("link", { name: "한국어로 읽기" }),
-  ).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "한국어로 읽기" })).toHaveAttribute(
     "href",
     "/ko/docs/fe/tutorial-maintainable-tailwind-shadcn",
   );
 
-  await expect(page.locator("#nd-page nav").last()).toContainText(
-    "Frontend Documentation",
-  );
+  await expect(page.locator("#nd-page nav").last()).toContainText("Frontend Documentation");
   await expect(
-    page.locator(
-      '#nd-page nav a[href="/en/docs/fe/how-to-audit-tailwind-shadcn"]',
-    ),
+    page.locator('#nd-page nav a[href="/en/docs/fe/how-to-audit-tailwind-shadcn"]'),
   ).toBeVisible();
 });
 
@@ -229,20 +178,13 @@ test("[성공] Tutorial과 Explanation은 이관 후에도 MDX 학습 계약과 
     "https://news.hada.io/topic?id=32073",
   );
 
-  await page.goto(
-    "/ko/docs/fe/why-tailwind-shadcn-maintainability-needs-ownership",
-  );
-  const linkedCard = page
-    .locator('[data-docs-cards="true"]')
-    .getByRole("link")
-    .first();
+  await page.goto("/ko/docs/fe/why-tailwind-shadcn-maintainability-needs-ownership");
+  const linkedCard = page.locator('[data-docs-cards="true"]').getByRole("link").first();
   await linkedCard.focus();
   await expect(linkedCard).toBeFocused();
-  expect(
-    await linkedCard.evaluate(
-      (element) => getComputedStyle(element).outlineStyle,
-    ),
-  ).not.toBe("none");
+  expect(await linkedCard.evaluate((element) => getComputedStyle(element).outlineStyle)).not.toBe(
+    "none",
+  );
 });
 
 test("[성공] 플랫폼 아키텍처 시각화는 관련 Docs에서 스타일과 접근성 계약을 유지함", async ({
@@ -259,18 +201,14 @@ test("[성공] 플랫폼 아키텍처 시각화는 관련 Docs에서 스타일�
   await expect(coverageMap).toBeVisible();
   await expect(contextMap).toBeVisible();
   await expect(contextMap).toHaveCSS("overflow", "hidden");
-  await expect(
-    contextMap.getByRole("checkbox", { name: "Pause motion" }),
-  ).toBeVisible();
+  await expect(contextMap.getByRole("checkbox", { name: "Pause motion" })).toBeVisible();
 });
 
 test("[성공] Docs 루트에는 sidebar가 없고 분야별 sidebar는 현재 영역만 표시함", async ({
   page,
 }) => {
   await page.goto("/ko/docs");
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Docs" }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Docs" })).toBeVisible();
   await expect(page.locator("#nd-sidebar")).toHaveCount(0);
   await expect(page.getByRole("link", { name: /rke2spray/u })).toBeVisible();
   await expect(page.getByRole("link", { name: /프론트엔드/u })).toBeVisible();
@@ -284,46 +222,26 @@ test("[성공] Docs 루트에는 sidebar가 없고 분야별 sidebar는 현재 �
   const docsMenu = page.getByRole("menu", { name: "문서 분야 선택" });
   await expect(docsMenu).toBeVisible();
   await expect(docsMenu.locator('[role="menuitem"]')).toHaveCount(6);
-  await docsMenu
-    .locator('[role="menuitem"]', { hasText: "FE · 프론트엔드" })
-    .click();
+  await docsMenu.locator('[role="menuitem"]', { hasText: "FE · 프론트엔드" }).click();
   await expect(page).toHaveURL(/\/ko\/docs\/fe$/u);
-  await expect(
-    page.getByRole("heading", { level: 1, name: "프론트엔드 문서" }),
-  ).toBeVisible();
-  await expect(page.locator('#nd-sidebar a[href^="/ko/docs/be"]')).toHaveCount(
-    0,
-  );
-  await expect(page.locator('#nd-sidebar a[href^="/ko/docs/k8s"]')).toHaveCount(
-    0,
-  );
+  await expect(page.getByRole("heading", { level: 1, name: "프론트엔드 문서" })).toBeVisible();
+  await expect(page.locator('#nd-sidebar a[href^="/ko/docs/be"]')).toHaveCount(0);
+  await expect(page.locator('#nd-sidebar a[href^="/ko/docs/k8s"]')).toHaveCount(0);
 
   await page.goto("/ko/docs/rke2spray");
   await expect(page.locator("#nd-sidebar")).toContainText("rke2spray 문서");
-  await expect(page.locator('#nd-sidebar a[href^="/ko/docs/fe"]')).toHaveCount(
-    0,
-  );
-  await expect(page.locator('#nd-sidebar a[href^="/ko/docs/k8s"]')).toHaveCount(
-    0,
-  );
+  await expect(page.locator('#nd-sidebar a[href^="/ko/docs/fe"]')).toHaveCount(0);
+  await expect(page.locator('#nd-sidebar a[href^="/ko/docs/k8s"]')).toHaveCount(0);
 
   await page.goto("/ko/docs/be/ddd");
   await expect(page.locator("#nd-sidebar")).toContainText("백엔드");
-  await expect(page.locator('#nd-sidebar a[href^="/ko/docs/fe"]')).toHaveCount(
-    0,
-  );
-  await expect(page.locator('#nd-sidebar a[href^="/ko/docs/k8s"]')).toHaveCount(
-    0,
-  );
+  await expect(page.locator('#nd-sidebar a[href^="/ko/docs/fe"]')).toHaveCount(0);
+  await expect(page.locator('#nd-sidebar a[href^="/ko/docs/k8s"]')).toHaveCount(0);
 
   await page.goto("/ko/docs/k8s/cilium-gateway-api");
   await expect(page.locator("#nd-sidebar")).toContainText("Kubernetes");
-  await expect(page.locator('#nd-sidebar a[href^="/ko/docs/fe"]')).toHaveCount(
-    0,
-  );
-  await expect(page.locator('#nd-sidebar a[href^="/ko/docs/be"]')).toHaveCount(
-    0,
-  );
+  await expect(page.locator('#nd-sidebar a[href^="/ko/docs/fe"]')).toHaveCount(0);
+  await expect(page.locator('#nd-sidebar a[href^="/ko/docs/be"]')).toHaveCount(0);
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/ko/docs/fe/playwright-visual-regression-testing");
@@ -344,9 +262,9 @@ test("[성공] Blog와 Docs는 서로 다른 schema를 사용하고 RSS·sitemap
   siteRequest,
 }) => {
   await page.goto("/en/building-calculator-engine");
-  expect(
-    await page.locator('script[type="application/ld+json"]').allTextContents(),
-  ).toContainEqual(expect.stringContaining('"@type":"BlogPosting"'));
+  expect(await page.locator('script[type="application/ld+json"]').allTextContents()).toContainEqual(
+    expect.stringContaining('"@type":"BlogPosting"'),
+  );
 
   const [rss, sitemap, llms] = await Promise.all([
     siteRequest.get("/en/rss.xml"),
@@ -365,9 +283,7 @@ test("[성공] Blog와 Docs는 서로 다른 schema를 사용하고 RSS·sitemap
   expect(sitemapText).not.toContain("/en/series/domain-driven-design");
   expect(llmsText).toContain("## English Blog");
   expect(llmsText).toContain("## English Docs");
-  expect(llmsText).toContain(
-    "[Next.js 16](https://tech.jamie.kr/en/docs/fe/nextjs-16)",
-  );
+  expect(llmsText).toContain("[Next.js 16](https://tech.jamie.kr/en/docs/fe/nextjs-16)");
 });
 
 test("[성공] Docs OG 이미지는 canonical 경로를 사용하고 정적 이미지 자산을 제공함", async ({
@@ -384,14 +300,10 @@ test("[성공] Docs OG 이미지는 canonical 경로를 사용하고 정적 이�
     "summary_large_image",
   );
 
-  const image = await siteRequest.get(
-    "/og/en/docs/fe/typescript-7-compatibility",
-  );
+  const image = await siteRequest.get("/og/en/docs/fe/typescript-7-compatibility");
   expect(image.ok()).toBe(true);
   expect(image.headers()["content-type"]).toBe("image/png");
-  expect([...(await image.body()).subarray(0, 8)]).toEqual([
-    137, 80, 78, 71, 13, 10, 26, 10,
-  ]);
+  expect([...(await image.body()).subarray(0, 8)]).toEqual([137, 80, 78, 71, 13, 10, 26, 10]);
 });
 
 test("[성공] VS Code Docs는 양쪽 언어의 탐색·자료·이전 주소를 연결함", async ({
@@ -407,21 +319,13 @@ test("[성공] VS Code Docs는 양쪽 언어의 탐색·자료·이전 주소를
       "href",
       `https://tech.jamie.kr${base}`,
     );
-    await expect(
-      page.locator(`#nd-sidebar a[href="${base}/oxfmt-oxlint"]`),
-    ).toBeVisible();
+    await expect(page.locator(`#nd-sidebar a[href="${base}/oxfmt-oxlint"]`)).toBeVisible();
     await page.goto(`${base}/resources`);
     await expect(
-      page
-        .locator('a[href="https://www.youtube.com/watch?v=ifTF3ags0XI"]')
-        .first(),
+      page.locator('a[href="https://www.youtube.com/watch?v=ifTF3ags0XI"]').first(),
     ).toBeVisible();
     await expect(
-      page
-        .locator(
-          'a[href="https://code.visualstudio.com/docs/getstarted/introvideos"]',
-        )
-        .first(),
+      page.locator('a[href="https://code.visualstudio.com/docs/getstarted/introvideos"]').first(),
     ).toBeVisible();
 
     for (const [source, target] of [

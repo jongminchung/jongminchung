@@ -11,8 +11,7 @@ function Slider<Value extends number | readonly number[]>({
   min = 0,
   max = 100,
   ...props
-}: SliderPrimitive.Root.Props<Value> &
-  Pick<SliderPrimitive.Thumb.Props, "getAriaLabel">) {
+}: SliderPrimitive.Root.Props<Value> & Pick<SliderPrimitive.Thumb.Props, "getAriaLabel">) {
   const values = value ?? defaultValue;
   const thumbCount = Array.isArray(values) ? values.length : 1;
 

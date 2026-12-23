@@ -4,18 +4,10 @@ import { NotFoundPage } from "#components/NotFoundPage";
 export function LocalizedNotFoundPage(): React.JSX.Element {
   return (
     <>
-      <div
-        className="hidden [html:lang(en)_&]:block"
-        data-locale-option="en"
-        lang="en"
-      >
+      <div className="hidden [html:lang(en)_&]:block" data-locale-option="en" lang="en">
         <NotFoundPage locale="en" />
       </div>
-      <div
-        className="hidden [html:lang(ko)_&]:block"
-        data-locale-option="ko"
-        lang="ko"
-      >
+      <div className="hidden [html:lang(ko)_&]:block" data-locale-option="ko" lang="ko">
         <NotFoundPage locale="ko" />
       </div>
     </>

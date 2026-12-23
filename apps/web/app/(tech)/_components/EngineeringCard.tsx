@@ -7,10 +7,7 @@ import { IntentLink } from "#components/IntentLink";
 import { EngineeringGraphic } from "./EngineeringGraphic";
 
 /** Tech가 카드의 표현을 직접 소유하고 미디어·metadata 계약만 재사용함. */
-export function EngineeringCard({
-  item,
-  eager = false,
-}: EditorialCardProps): React.JSX.Element {
+export function EngineeringCard({ item, eager = false }: EditorialCardProps): React.JSX.Element {
   return (
     <IntentLink
       className="group block overflow-visible rounded-none border-0 bg-transparent text-card-foreground transition-[border-color,background-color] hover:border-input hover:bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"

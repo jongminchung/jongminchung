@@ -1,22 +1,24 @@
+import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
 import rsc from "@vitejs/plugin-rsc";
-import { nitro } from "nitro/vite";
-import tailwindcss from "@tailwindcss/vite";
 import { fumadocsMdx } from "fumadocs-mdx/vite";
+import { nitro } from "nitro/vite";
 import { defaultClientConditions, defaultServerConditions, defineConfig } from "vite-plus";
 
 export default defineConfig(({ mode }) => ({
   oxc: { jsx: { runtime: "automatic" } },
   plugins: [
     fumadocsMdx({ index: { target: "default" } }),
-    ...(mode === "test" ? [] : [
-      tailwindcss(),
-      tanstackStart({ srcDirectory: "start", rsc: { enabled: true } }),
-      rsc(),
-      nitro({ compressPublicAssets: true }),
-      react(),
-    ]),
+    ...(mode === "test"
+      ? []
+      : [
+          tailwindcss(),
+          tanstackStart({ srcDirectory: "start", rsc: { enabled: true } }),
+          rsc(),
+          nitro({ compressPublicAssets: true }),
+          react(),
+        ]),
   ],
   resolve: { conditions: ["source", ...defaultClientConditions] },
   ssr: {

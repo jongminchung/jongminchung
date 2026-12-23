@@ -39,32 +39,22 @@ function page<Path extends string>(
       } else if (segment.startsWith("[")) params[segment.slice(1, -1)] = value;
       else if (segment !== value) return undefined;
     }
-    if (
-      !segments.at(-1)?.startsWith("[[...") &&
-      segments.length !== input.length
-    )
-      return undefined;
+    if (!segments.at(-1)?.startsWith("[[...") && segments.length !== input.length) return undefined;
     const module = await load();
     const props = {
       params: Promise.resolve(params),
       searchParams: Promise.resolve(searchParams),
     } as PageProps<Path>;
     const content = await module.default(props);
-    const metadata =
-      (await module.generateMetadata?.(props)) ?? module.metadata ?? {};
+    const metadata = (await module.generateMetadata?.(props)) ?? module.metadata ?? {};
     return { content, metadata, style };
   };
 }
 
 const pages = {
-  home: [
-    page("/home/[locale]", () => import("../app/(home)/home/[locale]/page")),
-  ],
+  home: [page("/home/[locale]", () => import("../app/(home)/home/[locale]/page"))],
   tech: [
-    page(
-      "/tech/[locale]",
-      () => import("../app/(tech)/tech/[locale]/(blog)/page"),
-    ),
+    page("/tech/[locale]", () => import("../app/(tech)/tech/[locale]/(blog)/page")),
     page(
       "/tech/[locale]/showcase",
       () => import("../app/(tech)/tech/[locale]/(blog)/showcase/page"),
@@ -72,8 +62,7 @@ const pages = {
     ),
     page(
       "/tech/[locale]/series/[[...slug]]",
-      () =>
-        import("../app/(tech)/tech/[locale]/(blog)/series/[[...slug]]/page"),
+      () => import("../app/(tech)/tech/[locale]/(blog)/series/[[...slug]]/page"),
     ),
     page(
       "/tech/[locale]/docs/[[...slug]]",
@@ -81,14 +70,10 @@ const pages = {
       "docs",
     ),
     page("/tech/diagrams", () => import("../app/(tech)/tech/diagrams/page")),
-    page(
-      "/tech/diagrams/[slug]",
-      () => import("../app/(tech)/tech/diagrams/[slug]/page"),
-    ),
+    page("/tech/diagrams/[slug]", () => import("../app/(tech)/tech/diagrams/[slug]/page")),
     page(
       "/tech/diagrams/fixtures/excalidraw-transition",
-      () =>
-        import("../app/(tech)/tech/diagrams/fixtures/excalidraw-transition/page"),
+      () => import("../app/(tech)/tech/diagrams/fixtures/excalidraw-transition/page"),
     ),
     page(
       "/tech/fixtures/reading-tools",
@@ -110,23 +95,14 @@ const pages = {
     ),
   ],
   invest: [
-    page(
-      "/invest/[locale]",
-      () => import("../app/(invest)/invest/[locale]/page"),
-    ),
-    page(
-      "/invest/[locale]/notes",
-      () => import("../app/(invest)/invest/[locale]/notes/page"),
-    ),
+    page("/invest/[locale]", () => import("../app/(invest)/invest/[locale]/page")),
+    page("/invest/[locale]/notes", () => import("../app/(invest)/invest/[locale]/notes/page")),
     page(
       "/invest/[locale]/notes/[slug]",
       () => import("../app/(invest)/invest/[locale]/notes/[slug]/page"),
       "investCode",
     ),
-    page(
-      "/invest/[locale]/series",
-      () => import("../app/(invest)/invest/[locale]/series/page"),
-    ),
+    page("/invest/[locale]/series", () => import("../app/(invest)/invest/[locale]/series/page")),
     page(
       "/invest/[locale]/series/[slug]",
       () => import("../app/(invest)/invest/[locale]/series/[slug]/page"),
@@ -152,18 +128,13 @@ const noIndex = { index: false, follow: false };
 export async function loadPage(site: SiteId, pathname: string, search: string) {
   let segments: string[];
   try {
-    segments = pathname
-      .split("/")
-      .slice(1)
-      .filter(Boolean)
-      .map(decodeURIComponent);
+    segments = pathname.split("/").slice(1).filter(Boolean).map(decodeURIComponent);
   } catch {
     throw notFound();
   }
   const [first] = segments;
   const locale: Locale = isLocale(first) ? first : "en";
-  const systemPage =
-    site === "tech" && (first === "diagrams" || first === "fixtures");
+  const systemPage = site === "tech" && (first === "diagrams" || first === "fixtures");
   const query = new URLSearchParams(search);
   const searchParams = Object.fromEntries(
     Array.from(new Set(query.keys()), (key) => {
@@ -186,8 +157,7 @@ export async function loadPage(site: SiteId, pathname: string, search: string) {
                     value={createWebsiteStructuredData({
                       origin: siteOrigins.invest,
                       name: "Investment Notes",
-                      description:
-                        getInvestmentMessages(locale).siteDescription,
+                      description: getInvestmentMessages(locale).siteDescription,
                       locale,
                     })}
                   />

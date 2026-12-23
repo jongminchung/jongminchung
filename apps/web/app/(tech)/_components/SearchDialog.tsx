@@ -11,16 +11,8 @@ import {
   ComboboxItem,
   ComboboxList,
 } from "@jongminchung/ui/components/combobox";
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-} from "@jongminchung/ui/components/dialog";
-import {
-  Empty,
-  EmptyHeader,
-  EmptyTitle,
-} from "@jongminchung/ui/components/empty";
+import { Dialog, DialogContent, DialogTitle } from "@jongminchung/ui/components/dialog";
+import { Empty, EmptyHeader, EmptyTitle } from "@jongminchung/ui/components/empty";
 import { InputGroupAddon } from "@jongminchung/ui/components/input-group";
 import { Kbd } from "@jongminchung/ui/components/kbd";
 import { Spinner } from "@jongminchung/ui/components/spinner";
@@ -64,19 +56,11 @@ export function SearchDialog({
       }),
     [locale],
   );
-  const searchDependencies = useMemo(
-    () => [locale, retryNonce] as const,
-    [locale, retryNonce],
-  );
-  const search = useDocsSearch(
-    { client: searchClient, allowEmpty: true },
-    searchDependencies,
-  );
+  const searchDependencies = useMemo(() => [locale, retryNonce] as const, [locale, retryNonce]);
+  const search = useDocsSearch({ client: searchClient, allowEmpty: true }, searchDependencies);
   const query = search.search;
   const setQuery = search.setSearch;
-  const results = Array.isArray(search.query.data)
-    ? search.query.data
-    : emptyResults;
+  const results = Array.isArray(search.query.data) ? search.query.data : emptyResults;
 
   // 응답이 그대로인 입력·debounce 구간에는 결과 배열을 재사용함.
   const resultLimit = query === "" ? 8 : 32;
@@ -171,10 +155,7 @@ export function SearchDialog({
               </EmptyHeader>
             </Empty>
           ) : null}
-          <ComboboxList
-            className="max-h-[min(460px,60dvh)]"
-            aria-label={t("results")}
-          >
+          <ComboboxList className="max-h-[min(460px,60dvh)]" aria-label={t("results")}>
             <ComboboxGroup>
               <ComboboxCollection>
                 {(item: SearchItem) => (

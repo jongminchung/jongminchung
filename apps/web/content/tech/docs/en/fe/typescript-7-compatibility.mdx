@@ -33,7 +33,7 @@ every direct dependency, then follow transitive packages that declare a TypeScri
 the Compiler API.
 
 ```sh
-pnpm list --depth Infinity
+vp pm list -- --depth Infinity
 rg '"typescript"' package.json pnpm-workspace.yaml pnpm-lock.yaml apps packages
 rg 'typescript/lib/typescript|require\\(.typescript.|from .typescript.' node_modules
 ```
@@ -97,7 +97,7 @@ The important official routes are:
 - [TypeScript declaration emit](https://www.typescriptlang.org/tsconfig/declaration.html) runs in the
   same compiler boundary as JavaScript emit for the public packages.
 - [Playwright](https://playwright.dev/docs/test-typescript) and [Vite+ test](https://github.com/voidzero-dev/vite-plus/blob/main/docs/guide/test.md)
-  separate TypeScript execution from type checking, so the repository `pnpm run check` keeps an
+  separate TypeScript execution from type checking, so the repository `vp run check` keeps an
   explicit type-check step in its release gate.
 
 Do not interpret the absence of a dedicated migration guide as lack of support. Conversely, packages
@@ -112,8 +112,8 @@ copy or isolated branch, but do not commit compiler aliases or a split compiler 
 configuration.
 
 ```sh
-pnpm run tsc --version
-pnpm list --depth Infinity | rg typescript
+vp exec tsc --version
+vp pm list -- --depth Infinity | rg typescript
 ```
 
 The compiler version, the package imported as `typescript`, and framework-owned type checking must
@@ -131,8 +131,8 @@ removed options in TypeScript 7. Compare the effective values of `rootDir`, `typ
 `moduleResolution`, `strict`, `noUncheckedSideEffectImports`, and `libReplacement`.
 
 ```sh
-pnpm run tsc --showConfig -p tsconfig.json
-pnpm run tsc --noEmit --incremental false -p tsconfig.json
+vp exec tsc --showConfig -p tsconfig.json
+vp exec tsc --noEmit --incremental false -p tsconfig.json
 ```
 
 Run every tsconfig explicitly. A root check does not necessarily include application, package build,

@@ -13,10 +13,7 @@ interface OgPageData {
   readonly updatedAt?: string;
 }
 
-async function resolvePage(
-  locale: Locale,
-  slug: readonly string[],
-): Promise<OgPageData | null> {
+async function resolvePage(locale: Locale, slug: readonly string[]): Promise<OgPageData | null> {
   const text = getTechMessages(locale).metadata;
   if (slug.length === 1 && slug[0] === "blog")
     return {
@@ -48,9 +45,7 @@ async function resolvePage(
           title: displayTitleFor(page),
           detail: page.description,
           label:
-            page.documentKind === undefined
-              ? "Docs"
-              : documentKindLabel(locale, page.documentKind),
+            page.documentKind === undefined ? "Docs" : documentKindLabel(locale, page.documentKind),
           updatedAt: page.updatedAt,
         };
   }
@@ -140,8 +135,7 @@ export async function GET(
       width: 1200,
       height: 630,
       headers: {
-        "Cache-Control":
-          "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
+        "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
       },
     },
   );

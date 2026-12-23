@@ -48,8 +48,7 @@ const messages = {
     index: {
       eyebrow: "INVESTMENT NOTES",
       title: "공시와 원문에서 출발한 투자 리서치",
-      description:
-        "13F 공시, 책과 인터뷰를 바탕으로 투자자의 선택과 시장의 구조를 분석합니다",
+      description: "13F 공시, 책과 인터뷰를 바탕으로 투자자의 선택과 시장의 구조를 분석합니다",
       all: "모든 노트",
       newest: "최신순",
       oldest: "오래된순",
@@ -69,24 +68,20 @@ const messages = {
       sources: "참고 자료",
       updated: "업데이트",
       related: "관련 노트",
-      disclaimer:
-        "이 글은 출처를 이해하기 위한 개인 기록이며 투자 권유가 아닙니다",
+      disclaimer: "이 글은 출처를 이해하기 위한 개인 기록이며 투자 권유가 아닙니다",
       topics: "노트 주제",
       generatedImage: "글의 주제를 바탕으로 OpenAI로 생성한 이미지",
       researchNote: "Research note",
     },
     allNotes: {
       title: "모든 투자 리서치 노트",
-      description:
-        "책, 공시, 공개 자료를 바탕으로 작성한 투자 리서치 글 전체 모음",
+      description: "책, 공시, 공개 자료를 바탕으로 작성한 투자 리서치 글 전체 모음",
     },
     homeMetadata: {
       title: "투자 리서치 노트",
-      description:
-        "13F 공시와 원문 자료를 바탕으로 투자자의 선택과 시장 구조를 분석합니다",
+      description: "13F 공시와 원문 자료를 바탕으로 투자자의 선택과 시장 구조를 분석합니다",
     },
-    siteDescription:
-      "13F 공시, 책, 인터뷰와 투자 원문을 바탕으로 작성한 투자 리서치 글",
+    siteDescription: "13F 공시, 책, 인터뷰와 투자 원문을 바탕으로 작성한 투자 리서치 글",
   },
   en: {
     layout: {
@@ -135,8 +130,7 @@ const messages = {
     },
     homeMetadata: {
       title: "Investment research notes",
-      description:
-        "Investment analysis grounded in 13F filings and original materials",
+      description: "Investment analysis grounded in 13F filings and original materials",
     },
     siteDescription:
       "Investment essays grounded in 13F filings, books, interviews, and original sources.",
@@ -149,10 +143,7 @@ export function getInvestmentMessages(locale: Locale): InvestmentMessages {
 }
 
 /** series collection 설명을 locale에 맞게 구성함 */
-export function investmentSeriesDescription(
-  locale: Locale,
-  series: string,
-): string {
+export function investmentSeriesDescription(locale: Locale, series: string): string {
   if (series === "Financial Statements to Stock Valuation") {
     return locale === "ko"
       ? "재무제표에서 주식 가치평가까지, 총 12편. 가상의 공구 유통회사로 손익·현금흐름·부채·투자·주당 가치를 연결하고 공식 자료의 각주로 확인합니다."

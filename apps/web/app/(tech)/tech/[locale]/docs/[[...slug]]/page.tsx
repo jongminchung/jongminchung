@@ -3,27 +3,19 @@ import { buttonVariants } from "@jongminchung/ui/components/button";
 import { cn } from "@jongminchung/ui/lib/utils";
 import { findNeighbour } from "fumadocs-core/page-tree";
 import { StructuredData } from "#components/StructuredData";
-import {
-  displayTitleFor,
-  isLocale,
-  type DocumentKind,
-  type Locale,
-} from "#lib/content-model";
+import { displayTitleFor, isLocale, type DocumentKind, type Locale } from "#lib/content-model";
 import { docsSource } from "#lib/fumadocs-source";
 import { documentOutlineLabelsFor } from "#lib/i18n-messages";
 import { docsProseClassName } from "#lib/mdx-styles";
 import { createDocsArticleStructuredData } from "#lib/structured-data";
 import { getTechMessages } from "#lib/tech/copy";
 import { getDocsCategory } from "#lib/tech/docs";
-import {
-  loadResolvedTechDocsPage,
-  resolveTechDocsPage,
-} from "#lib/tech/docs-page";
+import { loadResolvedTechDocsPage, resolveTechDocsPage } from "#lib/tech/docs-page";
 import { documentKindLabel } from "#lib/tech/document-kind";
 import { techPageMetadata } from "#lib/tech/metadata";
 import { publicPageTreeForArea } from "#lib/tech/publication";
 import { docsMdxComponents } from "#mdx-components";
-import Link from "#navigation";
+import { Link } from "#navigation";
 import { notFound, permanentRedirect } from "#start/navigation.server";
 import type { PageProps } from "#start/page-props";
 import { DocsLandingPage } from "#tech-components/DocsPortal";
@@ -61,9 +53,7 @@ function editHref(locale: Locale, slugs: readonly string[]): string {
 }
 
 /** Docs canonical·hreflang·TechArticle 메타데이터를 생성함 */
-export async function generateMetadata({
-  params,
-}: PageProps<"/tech/[locale]/docs/[[...slug]]">) {
+export async function generateMetadata({ params }: PageProps<"/tech/[locale]/docs/[[...slug]]">) {
   const { locale, slug = [] } = await params;
   if (!isLocale(locale)) notFound();
   const model = await resolveTechDocsPage(locale, slug);
@@ -94,19 +84,14 @@ export default async function TechDocsPage({
   if (model.kind === "not-found") notFound();
   if (model.kind === "landing") {
     return (
-      <DocsShell
-        active="docs"
-        alternateHref={model.alternatePage.href}
-        locale={locale}
-      >
+      <DocsShell active="docs" alternateHref={model.alternatePage.href} locale={locale}>
         <DocsLandingPage documents={model.documents} locale={locale} />
       </DocsShell>
     );
   }
   const document = await loadResolvedTechDocsPage(model);
   const { Content, metadata } = document;
-  if (metadata.area === undefined || metadata.documentKind === undefined)
-    notFound();
+  if (metadata.area === undefined || metadata.documentKind === undefined) notFound();
   const category = getDocsCategory(metadata.area, locale);
   const text = getTechMessages(locale).docs;
   const tree = publicPageTreeForArea(
@@ -137,56 +122,38 @@ export default async function TechDocsPage({
         <TechDocsSidebar locale={locale} tree={tree} current={metadata.href} />
         <TechDocsMobileToc locale={locale} toc={document.toc} />
         <main className="mx-auto w-full max-w-4xl min-w-0 md:col-start-2">
-          <article
-            id="nd-page"
-            tabIndex={-1}
-            className="px-5 pt-10 pb-20 md:px-8"
-          >
+          <article id="nd-page" tabIndex={-1} className="px-5 pt-10 pb-20 md:px-8">
             <nav
               aria-label={text.breadcrumb}
               className="mb-5 flex flex-wrap items-center gap-2 text-sm text-muted-foreground"
             >
               <Link href={`/${locale}/docs`}>Docs</Link>
               <span aria-hidden="true">/</span>
-              <Link href={`/${locale}/docs/${metadata.area}`}>
-                {category.title}
-              </Link>
+              <Link href={`/${locale}/docs/${metadata.area}`}>{category.title}</Link>
               <span aria-hidden="true">/</span>
               <span>{documentKindLabel(locale, metadata.documentKind)}</span>
             </nav>
             <div className="mb-5 flex min-h-6 flex-wrap items-center gap-2">
-              <Badge variant="secondary">
-                {kindLabel[metadata.documentKind]}
-              </Badge>
+              <Badge variant="secondary">{kindLabel[metadata.documentKind]}</Badge>
               <Badge variant="outline">{category.title}</Badge>
             </div>
             <h1 className="text-3xl font-semibold tracking-[-.04em] text-balance md:text-4xl">
               {displayTitleFor(metadata)}
             </h1>
-            <p className="mt-3 text-lg text-muted-foreground">
-              {metadata.description}
-            </p>
+            <p className="mt-3 text-lg text-muted-foreground">{metadata.description}</p>
             <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-b pb-7 text-sm text-muted-foreground">
               <span>
-                {text.updated}{" "}
-                <time dateTime={metadata.updatedAt}>{metadata.updatedAt}</time>
+                {text.updated} <time dateTime={metadata.updatedAt}>{metadata.updatedAt}</time>
               </span>
               <span>
-                {text.verified}{" "}
-                <time dateTime={metadata.verifiedAt}>
-                  {metadata.verifiedAt}
-                </time>
+                {text.verified} <time dateTime={metadata.verifiedAt}>{metadata.verifiedAt}</time>
               </span>
               <a href={metadata.sourceUrl} rel="noreferrer" target="_blank">
                 {text.source}
               </a>
               <Link href={editHref(locale, metadata.slugs)}>{text.edit}</Link>
             </div>
-            <div
-              className={docsProseClassName(locale)}
-              data-docs-prose="true"
-              lang={locale}
-            >
+            <div className={docsProseClassName(locale)} data-docs-prose="true" lang={locale}>
               <Content components={docsPageMdxComponents} />
             </div>
             {(previous || next) && (
@@ -225,14 +192,8 @@ export default async function TechDocsPage({
             id="nd-toc"
             className="sticky top-16 col-start-3 hidden max-h-[calc(100dvh-4rem)] self-start overflow-y-auto px-4 py-7 xl:block"
           >
-            <p className="px-3 text-sm font-semibold">
-              {outlineLabels.onThisPage}
-            </p>
-            <DocumentOutline
-              items={document.toc}
-              labels={outlineLabels}
-              maxDepth={6}
-            />
+            <p className="px-3 text-sm font-semibold">{outlineLabels.onThisPage}</p>
+            <DocumentOutline items={document.toc} labels={outlineLabels} maxDepth={6} />
           </aside>
         )}
       </div>

@@ -17,7 +17,7 @@ import {
   ExpectedResult,
 } from "#components/ReadingBlocks";
 import { investmentMdxComponents } from "#invest-components/mdx-components";
-import Link from "#navigation";
+import { Link } from "#navigation";
 import {
   docsMdxTypographyComponents,
   sharedMdxContentComponents,
@@ -61,11 +61,7 @@ function MdxLink({
   );
 }
 
-function ArticleMdxHeading2({
-  children,
-  className,
-  ...props
-}: ComponentProps<"h2">) {
+function ArticleMdxHeading2({ children, className, ...props }: ComponentProps<"h2">) {
   return (
     <h2
       {...props}
@@ -79,11 +75,7 @@ function ArticleMdxHeading2({
   );
 }
 
-function ArticleMdxHeading3({
-  children,
-  className,
-  ...props
-}: ComponentProps<"h3">) {
+function ArticleMdxHeading3({ children, className, ...props }: ComponentProps<"h3">) {
   return (
     <h3
       {...props}

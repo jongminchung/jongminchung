@@ -22,8 +22,7 @@ export default defineConfig({
     video: "retain-on-failure",
   },
   webServer: {
-    command:
-      "PLAYWRIGHT_TEST=1 pnpm run build && PLAYWRIGHT_TEST=1 PORT=3100 pnpm run start",
+    command: "PLAYWRIGHT_TEST=1 vp run build && PLAYWRIGHT_TEST=1 PORT=3100 vp run start",
     port: 3100,
     reuseExistingServer: !process.env.CI,
     timeout: 300_000,
@@ -40,10 +39,7 @@ export default defineConfig({
     },
     {
       name: "tech-chromium",
-      testIgnore: [
-        /home(?:-visual)?\.e2e\.test\.ts/u,
-        /investment(?:-visual)?\.e2e\.test\.ts/u,
-      ],
+      testIgnore: [/home(?:-visual)?\.e2e\.test\.ts/u, /investment(?:-visual)?\.e2e\.test\.ts/u],
       use: {
         ...devices["Desktop Chrome"],
         baseURL: "http://tech.jamie.localhost:3100",

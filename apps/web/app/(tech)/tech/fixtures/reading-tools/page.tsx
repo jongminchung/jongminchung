@@ -14,19 +14,14 @@ export default async function ReadingToolsFixture({
   const locale = query.locale === "en" ? "en" : "ko";
   const samples = await getReadingSamples(locale);
   return (
-    <main
-      lang={locale}
-      className="mx-auto max-w-3xl px-4 py-10 text-base leading-7"
-    >
+    <main lang={locale} className="mx-auto max-w-3xl px-4 py-10 text-base leading-7">
       <h1 className="mb-8 text-2xl font-semibold">
         {locale === "ko" ? "MDX 읽기 도구" : "MDX reading tools"}
       </h1>
       {samples.map(({ feature, Content }) => (
         <Content
           key={feature}
-          components={
-            query.mode === "article" ? articleMdxComponents : docsMdxComponents
-          }
+          components={query.mode === "article" ? articleMdxComponents : docsMdxComponents}
         />
       ))}
     </main>

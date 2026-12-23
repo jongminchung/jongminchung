@@ -12,11 +12,7 @@ import type { InvestmentNoteManifestEntry } from "./invest/content.ts";
 import { siteOrigins } from "./site-routing.ts";
 import { getDocsCategory, type LocalizedDocsCategory } from "./tech/docs.ts";
 
-const {
-  home: homeOrigin,
-  tech: techOrigin,
-  invest: investOrigin,
-} = siteOrigins;
+const { home: homeOrigin, tech: techOrigin, invest: investOrigin } = siteOrigins;
 
 const personId = `${homeOrigin}/#person`;
 
@@ -54,9 +50,7 @@ export function createWebsiteStructuredData({
 }
 
 /** 홈 프로필과 동일 인물 엔터티의 관계를 명시함 */
-export function createHomeProfileStructuredData(
-  locale: Locale,
-): Readonly<Record<string, unknown>> {
+export function createHomeProfileStructuredData(locale: Locale): Readonly<Record<string, unknown>> {
   const url = `${homeOrigin}/${locale}`;
   return {
     "@context": "https://schema.org",
@@ -96,10 +90,7 @@ function articleGraph(
           techOrigin,
           document.contentType === "blog"
             ? createTechArticleImageHref(document.id)
-            : createOgImageHref(
-                document.locale,
-                ["docs", ...document.slugs].join("/"),
-              ),
+            : createOgImageHref(document.locale, ["docs", ...document.slugs].join("/")),
         ),
         inLanguage: document.locale,
         datePublished: document.publishedAt,
@@ -211,9 +202,7 @@ export function createDocsCategoryStructuredData({
     "@id": `${url}#collection`,
     url,
     name:
-      locale === "ko"
-        ? `${category.title} 엔지니어링 문서`
-        : `${category.title} Engineering Docs`,
+      locale === "ko" ? `${category.title} 엔지니어링 문서` : `${category.title} Engineering Docs`,
     description: category.description,
     inLanguage: locale,
     isPartOf: { "@id": `${techOrigin}/#website` },
@@ -266,9 +255,7 @@ export function createInvestmentArticleStructuredData(
         author: { "@id": personId },
         publisher: { "@id": personId },
         keywords: note.tags,
-        citation: note.sources.flatMap((source) =>
-          source.url === undefined ? [] : [source.url],
-        ),
+        citation: note.sources.flatMap((source) => (source.url === undefined ? [] : [source.url])),
         isPartOf: { "@id": `${investOrigin}/#website` },
       },
       {

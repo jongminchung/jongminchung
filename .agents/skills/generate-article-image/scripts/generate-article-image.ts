@@ -1,14 +1,7 @@
 #!/usr/bin/env tsx
 
 import { existsSync } from "node:fs";
-import {
-  mkdir,
-  readFile,
-  readdir,
-  realpath,
-  rename,
-  rm,
-} from "node:fs/promises";
+import { mkdir, readFile, readdir, realpath, rename, rm } from "node:fs/promises";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { parseArgs } from "node:util";
 import sharp from "sharp";
@@ -19,18 +12,8 @@ const TARGET_WIDTH = 1536;
 const TARGET_HEIGHT = 1024;
 const TARGET_ASPECT_RATIO = TARGET_WIDTH / TARGET_HEIGHT;
 const SUPPORTED_REFERENCE_EXTENSIONS = new Set([".png", ".webp"]);
-const REFERENCE_ROLES = [
-  "composition",
-  "palette",
-  "material",
-  "contrast",
-  "motion",
-] as const;
-const REQUIRED_REFERENCE_ROLES = [
-  "composition",
-  "palette",
-  "material",
-] as const;
+const REFERENCE_ROLES = ["composition", "palette", "material", "contrast", "motion"] as const;
+const REQUIRED_REFERENCE_ROLES = ["composition", "palette", "material"] as const;
 const ANALYSIS_WIDTH = 192;
 const ANALYSIS_HEIGHT = 128;
 const EDGE_FRACTION = 0.1;
@@ -125,17 +108,13 @@ export function parseReferenceArguments(
   const parsed = arguments_.map((argument) => {
     const separator = argument.indexOf("=");
     if (separator <= 0 || separator === argument.length - 1) {
-      return fail(
-        `Invalid reference ${argument}. Use --reference <role>=<filename>`,
-      );
+      return fail(`Invalid reference ${argument}. Use --reference <role>=<filename>`);
     }
 
     const role = argument.slice(0, separator);
     const filename = argument.slice(separator + 1);
     if (!isReferenceRole(role)) {
-      return fail(
-        `Unknown reference role ${role}. Expected one of ${REFERENCE_ROLES.join(", ")}`,
-      );
+      return fail(`Unknown reference role ${role}. Expected one of ${REFERENCE_ROLES.join(", ")}`);
     }
     if (filename.includes("/") || filename.includes("\\")) {
       return fail(`Reference must be a filename, received ${filename}`);
@@ -166,10 +145,7 @@ function toRepositoryPath(repositoryRoot: string, path: string): string {
 
 function isInside(root: string, path: string): boolean {
   const relativePath = relative(root, path);
-  return (
-    relativePath === "" ||
-    (!relativePath.startsWith("..") && !isAbsolute(relativePath))
-  );
+  return relativePath === "" || (!relativePath.startsWith("..") && !isAbsolute(relativePath));
 }
 
 function findRepositoryRoot(start: string): string {
@@ -224,8 +200,7 @@ function parseArticlePath(repositoryPath: string): {
     /^apps\/web\/content\/tech\/blog\/(?:en|ko)\/([^/]+)\.mdx$/,
   );
   if (techMatch !== null) {
-    const id =
-      techMatch[1] ?? fail(`Cannot derive tech article ID: ${repositoryPath}`);
+    const id = techMatch[1] ?? fail(`Cannot derive tech article ID: ${repositoryPath}`);
     return {
       id,
       kind: "tech",
@@ -236,9 +211,7 @@ function parseArticlePath(repositoryPath: string): {
     /^apps\/web\/content\/invest\/(?:en|ko)\/notes\/([^/]+)\.mdx$/,
   );
   if (investmentMatch !== null) {
-    const id =
-      investmentMatch[1] ??
-      fail(`Cannot derive investment article ID: ${repositoryPath}`);
+    const id = investmentMatch[1] ?? fail(`Cannot derive investment article ID: ${repositoryPath}`);
     return {
       id,
       kind: "investment",
@@ -261,31 +234,20 @@ export async function resolveArticleContext(
       : resolve(repositoryRootArgument),
   );
   const requestedPath = await realpath(
-    isAbsolute(articleArgument)
-      ? articleArgument
-      : resolve(repositoryRoot, articleArgument),
+    isAbsolute(articleArgument) ? articleArgument : resolve(repositoryRoot, articleArgument),
   );
 
   if (!isInside(repositoryRoot, requestedPath)) {
     return fail(`Article path escapes the repository: ${requestedPath}`);
   }
 
-  const requestedRepositoryPath = toRepositoryPath(
-    repositoryRoot,
-    requestedPath,
-  );
+  const requestedRepositoryPath = toRepositoryPath(repositoryRoot, requestedPath);
   const article = parseArticlePath(requestedRepositoryPath);
   const locales = ["en", "ko"] as const;
   const sourcePaths = locales.map((locale) =>
     article.kind === "tech"
-      ? join(
-          repositoryRoot,
-          `apps/web/content/tech/blog/${locale}/${article.id}.mdx`,
-        )
-      : join(
-          repositoryRoot,
-          `apps/web/content/invest/${locale}/notes/${article.id}.mdx`,
-        ),
+      ? join(repositoryRoot, `apps/web/content/tech/blog/${locale}/${article.id}.mdx`)
+      : join(repositoryRoot, `apps/web/content/invest/${locale}/notes/${article.id}.mdx`),
   );
 
   for (const sourcePath of sourcePaths) {
@@ -304,14 +266,10 @@ export async function resolveArticleContext(
       ),
     );
     if (imageValues.some((value) => value === undefined)) {
-      return fail(
-        "Both investment locale files must declare image frontmatter",
-      );
+      return fail("Both investment locale files must declare image frontmatter");
     }
     if (imageValues[0] !== imageValues[1]) {
-      return fail(
-        "Investment locale files must use the same canonical image path",
-      );
+      return fail("Investment locale files must use the same canonical image path");
     }
 
     const imagePath = imageValues[0] as string;
@@ -341,15 +299,11 @@ export async function resolveArticleContext(
   const availableByName = new Map(
     availablePaths.map((path) => [path.slice(path.lastIndexOf(sep) + 1), path]),
   );
-  const selected = parseReferenceArguments(referenceArguments).map(
-    ({ filename, role }) => ({
-      filename,
-      path:
-        availableByName.get(filename) ??
-        fail(`Unknown reference image: ${filename}`),
-      role,
-    }),
-  );
+  const selected = parseReferenceArguments(referenceArguments).map(({ filename, role }) => ({
+    filename,
+    path: availableByName.get(filename) ?? fail(`Unknown reference image: ${filename}`),
+    role,
+  }));
 
   const outputPath = resolve(repositoryRoot, outputRepositoryPath);
   if (!isInside(join(repositoryRoot, "apps/web/public"), outputPath)) {
@@ -361,9 +315,7 @@ export async function resolveArticleContext(
       id: article.id,
       kind: article.kind,
       requestedPath: requestedRepositoryPath,
-      sourcePaths: sourcePaths.map((path) =>
-        toRepositoryPath(repositoryRoot, path),
-      ),
+      sourcePaths: sourcePaths.map((path) => toRepositoryPath(repositoryRoot, path)),
     },
     generation: {
       colorSpace: "srgb",
@@ -390,9 +342,7 @@ export async function resolveArticleContext(
 
 function srgbChannelToLinear(value: number): number {
   const normalized = value / 255;
-  return normalized <= 0.04045
-    ? normalized / 12.92
-    : ((normalized + 0.055) / 1.055) ** 2.4;
+  return normalized <= 0.04045 ? normalized / 12.92 : ((normalized + 0.055) / 1.055) ** 2.4;
 }
 
 function roundMetric(value: number): number {
@@ -455,9 +405,7 @@ export async function measureImage(path: string): Promise<ImageMetrics> {
       const minimum = Math.min(normalizedRed, normalizedGreen, normalizedBlue);
       const lightness = (maximum + minimum) / 2;
       saturation +=
-        maximum === minimum
-          ? 0
-          : (maximum - minimum) / (1 - Math.abs(2 * lightness - 1));
+        maximum === minimum ? 0 : (maximum - minimum) / (1 - Math.abs(2 * lightness - 1));
 
       if (
         x < edgeWidth ||
@@ -476,20 +424,14 @@ export async function measureImage(path: string): Promise<ImageMetrics> {
   return {
     darkPixelRatio: roundMetric(darkPixels / pixelCount),
     edgeMeanLuminance: roundMetric(edgeLuminance / edgePixels),
-    meanLuminance: roundMetric(
-      luminances.reduce((total, value) => total + value, 0) / pixelCount,
-    ),
+    meanLuminance: roundMetric(luminances.reduce((total, value) => total + value, 0) / pixelCount),
     meanSaturation: roundMetric(saturation / pixelCount),
     p10Luminance: roundMetric(percentile(luminances, 0.1)),
     p50Luminance: roundMetric(percentile(luminances, 0.5)),
   };
 }
 
-function minimumCheck(
-  id: StyleCheck["id"],
-  actual: number,
-  limit: number,
-): StyleCheck {
+function minimumCheck(id: StyleCheck["id"], actual: number, limit: number): StyleCheck {
   const roundedLimit = roundMetric(limit);
   return {
     actual,
@@ -500,11 +442,7 @@ function minimumCheck(
   };
 }
 
-function maximumCheck(
-  id: StyleCheck["id"],
-  actual: number,
-  limit: number,
-): StyleCheck {
+function maximumCheck(id: StyleCheck["id"], actual: number, limit: number): StyleCheck {
   const roundedLimit = roundMetric(limit);
   return {
     actual,
@@ -548,8 +486,7 @@ export async function analyzeEditorialStyle(
   );
   const minimumEdgeLuminance = Math.max(
     0.09,
-    Math.min(...toneMetrics.map(({ edgeMeanLuminance }) => edgeMeanLuminance)) *
-      0.4,
+    Math.min(...toneMetrics.map(({ edgeMeanLuminance }) => edgeMeanLuminance)) * 0.4,
   );
   const maximumDarkPixelRatio = Math.min(
     0.25,
@@ -560,31 +497,11 @@ export async function analyzeEditorialStyle(
     median(toneMetrics.map(({ meanSaturation }) => meanSaturation)) * 0.35,
   );
   const checks = [
-    minimumCheck(
-      "mean-luminance",
-      candidateMetrics.meanLuminance,
-      minimumMeanLuminance,
-    ),
-    minimumCheck(
-      "p10-luminance",
-      candidateMetrics.p10Luminance,
-      minimumP10Luminance,
-    ),
-    minimumCheck(
-      "edge-luminance",
-      candidateMetrics.edgeMeanLuminance,
-      minimumEdgeLuminance,
-    ),
-    maximumCheck(
-      "dark-pixel-ratio",
-      candidateMetrics.darkPixelRatio,
-      maximumDarkPixelRatio,
-    ),
-    minimumCheck(
-      "mean-saturation",
-      candidateMetrics.meanSaturation,
-      minimumMeanSaturation,
-    ),
+    minimumCheck("mean-luminance", candidateMetrics.meanLuminance, minimumMeanLuminance),
+    minimumCheck("p10-luminance", candidateMetrics.p10Luminance, minimumP10Luminance),
+    minimumCheck("edge-luminance", candidateMetrics.edgeMeanLuminance, minimumEdgeLuminance),
+    maximumCheck("dark-pixel-ratio", candidateMetrics.darkPixelRatio, maximumDarkPixelRatio),
+    minimumCheck("mean-saturation", candidateMetrics.meanSaturation, minimumMeanSaturation),
   ];
 
   return {
@@ -602,8 +519,7 @@ export async function validateImage(path: string): Promise<void> {
   if (!existsSync(path)) return fail(`Image not found: ${path}`);
 
   const metadata = await sharp(path).metadata();
-  if (metadata.format !== "png")
-    return fail(`Expected PNG, received ${metadata.format}`);
+  if (metadata.format !== "png") return fail(`Expected PNG, received ${metadata.format}`);
   if (metadata.width !== TARGET_WIDTH || metadata.height !== TARGET_HEIGHT) {
     return fail(
       `Expected ${TARGET_WIDTH}x${TARGET_HEIGHT}, received ${metadata.width}x${metadata.height}`,
@@ -636,9 +552,7 @@ export async function finalizeImage(
   if (inputMetadata.hasAlpha) {
     const alphaChannel = (await sharp(inputPath).stats()).channels[3];
     if (alphaChannel !== undefined && alphaChannel.min < 255) {
-      return fail(
-        "Generated image must be full-bleed and cannot contain transparent pixels",
-      );
+      return fail("Generated image must be full-bleed and cannot contain transparent pixels");
     }
   }
 
@@ -646,10 +560,7 @@ export async function finalizeImage(
   if (!analysis.ok) {
     const failedChecks = analysis.checks
       .filter(({ passed }) => !passed)
-      .map(
-        ({ actual, id, limit, rule }) =>
-          `${id} ${actual} violates ${rule} ${limit}`,
-      )
+      .map(({ actual, id, limit, rule }) => `${id} ${actual} violates ${rule} ${limit}`)
       .join("; ");
     return fail(`Editorial tone analysis failed: ${failedChecks}`);
   }
@@ -674,10 +585,10 @@ export async function finalizeImage(
 
 function printUsage(): void {
   process.stdout.write(`Usage:
-  pnpm exec generate-article-image prepare --article <mdx-path> [--reference <role>=<filename> ...]
-  pnpm exec generate-article-image analyze --article <mdx-path> --input <generated-image> --reference <role>=<filename> ...
-  pnpm exec generate-article-image finalize --article <mdx-path> --input <generated-image> --reference <role>=<filename> ...
-  pnpm exec generate-article-image validate --article <mdx-path>
+  vp exec generate-article-image prepare --article <mdx-path> [--reference <role>=<filename> ...]
+  vp exec generate-article-image analyze --article <mdx-path> --input <generated-image> --reference <role>=<filename> ...
+  vp exec generate-article-image finalize --article <mdx-path> --input <generated-image> --reference <role>=<filename> ...
+  vp exec generate-article-image validate --article <mdx-path>
 
 Required reference roles: composition, palette, material
 Optional reference roles: contrast, motion
@@ -704,19 +615,13 @@ async function main(): Promise<void> {
   }
 
   const command = positionals[0];
-  if (
-    !new Set(["prepare", "analyze", "finalize", "validate"]).has(command ?? "")
-  ) {
+  if (!new Set(["prepare", "analyze", "finalize", "validate"]).has(command ?? "")) {
     printUsage();
     return fail("Expected prepare, analyze, finalize, or validate command");
   }
   if (values.article === undefined) return fail("--article is required");
 
-  const context = await resolveArticleContext(
-    values.article,
-    values.reference ?? [],
-    values.root,
-  );
+  const context = await resolveArticleContext(values.article, values.reference ?? [], values.root);
 
   if (command === "prepare") {
     process.stdout.write(`${JSON.stringify(context, null, 2)}\n`);
@@ -743,10 +648,7 @@ async function main(): Promise<void> {
   }
 
   if (command === "analyze") {
-    const analysis = await analyzeEditorialStyle(
-      inputPath,
-      context.references.selected,
-    );
+    const analysis = await analyzeEditorialStyle(inputPath, context.references.selected);
     process.stdout.write(`${JSON.stringify(analysis, null, 2)}\n`);
     if (!analysis.ok) process.exitCode = 2;
     return;
@@ -758,11 +660,7 @@ async function main(): Promise<void> {
     context.references.selected,
   );
   process.stdout.write(
-    `${JSON.stringify(
-      { analysis, ok: true, output: context.output.repositoryPath },
-      null,
-      2,
-    )}\n`,
+    `${JSON.stringify({ analysis, ok: true, output: context.output.repositoryPath }, null, 2)}\n`,
   );
 }
 

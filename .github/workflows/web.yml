@@ -53,41 +53,41 @@ jobs:
               - '.editorconfig'
               - 'vite.config.ts'
               - 'tsconfig.base.json'
-      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
-        if: steps.changes.outputs.web == 'true' || github.event_name == 'schedule'
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: voidzero-dev/setup-vp@cab1ab9eaff52d4857875f4f2c016e36af8f2c76 # v1.22.0
         if: steps.changes.outputs.web == 'true' || github.event_name == 'schedule'
         with:
+          version: "1.8.0"
           node-version-file: .node-version
-          cache: pnpm
+          run-install: false
+          cache: true
       - name: Install Web consumer dependencies
         if: steps.changes.outputs.web == 'true' || github.event_name == 'schedule'
-        run: pnpm install --frozen-lockfile
+        run: vp install --frozen-lockfile
       - name: Check repository formatting and lint
         if: steps.changes.outputs.web == 'true'
-        run: pnpm exec vp check
+        run: vp check
       - name: Check unused and undeclared dependencies
         if: steps.changes.outputs.web == 'true'
-        run: pnpm run deadcode
+        run: vp run deadcode
       - name: Verify shared UI package
         if: steps.changes.outputs.web == 'true'
         run: |
-          pnpm --filter @jongminchung/ui run typecheck
-          pnpm --filter @jongminchung/ui run test:coverage
-          pnpm --filter @jongminchung/ui run build
+          vp run @jongminchung/ui#typecheck
+          vp run @jongminchung/ui#test:coverage
+          vp run @jongminchung/ui#build
       - if: steps.changes.outputs.web == 'true'
-        run: pnpm --filter @jongminchung/web run typecheck
+        run: vp run @jongminchung/web#typecheck
       - if: steps.changes.outputs.web == 'true'
-        run: pnpm --filter @jongminchung/web run test:coverage
+        run: vp run @jongminchung/web#test:coverage
       - if: steps.changes.outputs.web == 'true'
-        run: pnpm --filter @jongminchung/web run build
+        run: vp run @jongminchung/web#build
       - if: steps.changes.outputs.web == 'true'
-        run: pnpm exec playwright install --with-deps chromium
+        run: vp exec playwright install --with-deps chromium
       - if: steps.changes.outputs.web == 'true'
-        run: pnpm --filter @jongminchung/web run test:e2e
+        run: vp run @jongminchung/web#test:e2e
       - name: Generate scheduled content evidence report
         if: github.event_name == 'schedule'
-        run: pnpm --filter @jongminchung/web run content:evidence -- --network --output content-evidence.json
+        run: vp run @jongminchung/web#content:evidence --network --output content-evidence.json
       - name: Upload content evidence report
         if: github.event_name == 'schedule'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

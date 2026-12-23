@@ -144,8 +144,7 @@ const content = {
       {
         id: "invest",
         title: "Invest",
-        description:
-          "Independent thinking, grounded in filings and original sources.",
+        description: "Independent thinking, grounded in filings and original sources.",
         topics: ["Filings", "Sources", "Research"],
         action: "Explore Invest",
         href: `${siteOrigins.invest}/en`,

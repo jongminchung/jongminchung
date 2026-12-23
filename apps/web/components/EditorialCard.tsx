@@ -51,10 +51,7 @@ export function EditorialCardMetadata({
 }
 
 /** 기본 editorial 카드의 type·date·title·summary 읽기 순서를 유지함. */
-export function EditorialCard({
-  item,
-  eager = false,
-}: EditorialCardProps): React.JSX.Element {
+export function EditorialCard({ item, eager = false }: EditorialCardProps): React.JSX.Element {
   return (
     <IntentLink
       className="group block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"

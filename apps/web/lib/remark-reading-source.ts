@@ -6,9 +6,7 @@ export function remarkReadingSource() {
   return (tree: Root, file: { value: unknown; path?: string }): void => {
     // Fumadocs replaces frontmatter with padding before remark runs. Read the
     // build input here to preserve exact whitespace; only the export ships.
-    const input = file.path
-      ? readFileSync(file.path, "utf8")
-      : String(file.value);
+    const input = file.path ? readFileSync(file.path, "utf8") : String(file.value);
     const source = input.replace(
       /^(?:\uFEFF)?---\r?\n[\s\S]*?\r?\n(?:---|\.\.\.)[^\S\r\n]*(?:\r?\n|$)/u,
       "",

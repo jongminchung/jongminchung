@@ -1,9 +1,4 @@
-import {
-  docsAreaSchema,
-  isLocale,
-  type DocsArea,
-  type Locale,
-} from "../content-model.ts";
+import { docsAreaSchema, isLocale, type DocsArea, type Locale } from "../content-model.ts";
 
 const DOCUMENT_ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 
@@ -25,8 +20,7 @@ function localizedPath(
 }
 
 function mdxSlug(filename: string, relativePath: string): string {
-  if (!filename.endsWith(".mdx"))
-    throw new Error(`${relativePath}: content file must use .mdx.`);
+  if (!filename.endsWith(".mdx")) throw new Error(`${relativePath}: content file must use .mdx.`);
   const slug = filename.slice(0, -".mdx".length);
   if (!DOCUMENT_ID_PATTERN.test(slug))
     throw new Error(`${relativePath}: content filename must be a slug.`);
@@ -39,11 +33,9 @@ export function parseBlogContentPath(
 ): Readonly<{ locale: Locale; id: string }> {
   const { locale, segments } = localizedPath(relativePath, [2]);
   const filename = segments[0];
-  if (filename === undefined)
-    throw new Error(`${relativePath}: Blog filename is required.`);
+  if (filename === undefined) throw new Error(`${relativePath}: Blog filename is required.`);
   const id = mdxSlug(filename, relativePath);
-  if (id === "index")
-    throw new Error(`${relativePath}: Blog index files are not supported.`);
+  if (id === "index") throw new Error(`${relativePath}: Blog index files are not supported.`);
   return Object.freeze({ locale, id });
 }
 
@@ -55,24 +47,19 @@ export function parseDocsContentPath(
   const { locale, segments } = localizedPath(relativePath, [2, 3]);
   if (segments.length === 1) {
     const filename = segments[0];
-    if (filename !== "index.mdx")
-      throw new Error(`${relativePath}: Docs root must use index.mdx.`);
-    if (overview)
-      throw new Error(`${relativePath}: root overview is derived from path.`);
+    if (filename !== "index.mdx") throw new Error(`${relativePath}: Docs root must use index.mdx.`);
+    if (overview) throw new Error(`${relativePath}: root overview is derived from path.`);
     return Object.freeze({ locale, id: "docs-overview" });
   }
 
   const [areaValue, filename] = segments;
   const areaResult = docsAreaSchema.safeParse(areaValue);
-  if (!areaResult.success)
-    throw new Error(`${relativePath}: unsupported Docs area.`);
-  if (filename === undefined)
-    throw new Error(`${relativePath}: Docs filename is required.`);
+  if (!areaResult.success) throw new Error(`${relativePath}: unsupported Docs area.`);
+  if (filename === undefined) throw new Error(`${relativePath}: Docs filename is required.`);
   const area = areaResult.data;
   const slug = mdxSlug(filename, relativePath);
   if (slug === "index") {
-    if (overview)
-      throw new Error(`${relativePath}: area overview is derived from path.`);
+    if (overview) throw new Error(`${relativePath}: area overview is derived from path.`);
     return Object.freeze({ locale, area, id: `${area}-overview` });
   }
   return Object.freeze({

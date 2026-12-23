@@ -7,19 +7,13 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@jongminchung/ui/components/dialog";
-import {
-  InputGroup,
-  InputGroupAddon,
-} from "@jongminchung/ui/components/input-group";
+import { InputGroup, InputGroupAddon } from "@jongminchung/ui/components/input-group";
 import { cn } from "@jongminchung/ui/lib/utils";
 import { Command as CommandPrimitive } from "cmdk";
 import { SearchIcon, CheckIcon } from "lucide-react";
 import * as React from "react";
 
-type CommandDialogProps = Omit<
-  React.ComponentProps<typeof Dialog>,
-  "children"
-> & {
+type CommandDialogProps = Omit<React.ComponentProps<typeof Dialog>, "children"> & {
   children: React.ReactNode;
   className?: string;
   description: string;
@@ -30,10 +24,7 @@ type CommandDialogProps = Omit<
   );
 
 /** `Command` UI 컴포넌트를 렌더링함 */
-function Command({
-  className,
-  ...props
-}: React.ComponentProps<typeof CommandPrimitive>) {
+function Command({ className, ...props }: React.ComponentProps<typeof CommandPrimitive>) {
   return (
     <CommandPrimitive
       data-slot="command"
@@ -66,10 +57,7 @@ function CommandDialog({
   return (
     <Dialog {...props}>
       <DialogContent
-        className={cn(
-          "top-1/3 translate-y-0 overflow-hidden rounded-xl p-0",
-          className,
-        )}
+        className={cn("top-1/3 translate-y-0 overflow-hidden rounded-xl p-0", className)}
         {...closeButtonProps}
       >
         <DialogHeader className="sr-only">
@@ -83,8 +71,7 @@ function CommandDialog({
 }
 
 function requireCloseLabel(label: string | undefined): string {
-  if (label === undefined)
-    throw new Error("CommandDialog closeLabel is required");
+  if (label === undefined) throw new Error("CommandDialog closeLabel is required");
   return label;
 }
 
@@ -98,10 +85,7 @@ function CommandInput({
   wrapperClassName?: string;
 }) {
   return (
-    <div
-      data-slot="command-input-wrapper"
-      className={cn("p-1 pb-0", wrapperClassName)}
-    >
+    <div data-slot="command-input-wrapper" className={cn("p-1 pb-0", wrapperClassName)}>
       <InputGroup className="border-input/30 bg-input/30 shadow-none">
         <CommandPrimitive.Input
           ref={ref}
@@ -121,10 +105,7 @@ function CommandInput({
 }
 
 /** `CommandList` UI 컴포넌트를 렌더링함 */
-function CommandList({
-  className,
-  ...props
-}: React.ComponentProps<typeof CommandPrimitive.List>) {
+function CommandList({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.List>) {
   return (
     <CommandPrimitive.List
       data-slot="command-list"
@@ -204,10 +185,7 @@ function CommandItem({
 }
 
 /** `CommandShortcut` UI 컴포넌트를 렌더링함 */
-function CommandShortcut({
-  className,
-  ...props
-}: React.ComponentProps<"span">) {
+function CommandShortcut({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="command-shortcut"

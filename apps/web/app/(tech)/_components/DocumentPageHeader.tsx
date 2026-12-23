@@ -1,16 +1,12 @@
 import { cn } from "@jongminchung/ui/lib/utils";
 import { ChevronRight, ExternalLink } from "lucide-react";
-import {
-  createSeriesHref,
-  displayTitleFor,
-  type Locale,
-} from "#lib/content-model";
+import { createSeriesHref, displayTitleFor, type Locale } from "#lib/content-model";
 import type { LoadedDocument } from "#lib/documents";
 import { formatEditorialDate } from "#lib/i18n-date";
 import { getTechMessages } from "#lib/tech/copy";
 import { documentKindLabel } from "#lib/tech/document-kind";
 import { getSeries } from "#lib/tech/series";
-import Link from "#navigation";
+import { Link } from "#navigation";
 import { ArticleCopyButton } from "./ArticleCopyButton";
 import { EditPageLink } from "./EditPageLink";
 
@@ -31,9 +27,7 @@ export function DocumentPageHeader({
   const series = metadata.contentType === "blog" ? metadata.series : undefined;
   const title = displayTitleFor(metadata);
   const section =
-    series === undefined
-      ? "Engineering"
-      : (getSeries(series, locale)?.title ?? "Engineering");
+    series === undefined ? "Engineering" : (getSeries(series, locale)?.title ?? "Engineering");
   const category =
     metadata.documentKind === undefined
       ? section
@@ -71,10 +65,7 @@ export function DocumentPageHeader({
           locale === "ko" && "[overflow-wrap:anywhere] break-keep",
         )}
       >
-        <time
-          className="font-medium text-foreground"
-          dateTime={metadata.publishedAt}
-        >
+        <time className="font-medium text-foreground" dateTime={metadata.publishedAt}>
           {formatEditorialDate(locale, metadata.publishedAt)}
         </time>
         <span className="text-muted-foreground">{category}</span>
@@ -93,8 +84,7 @@ export function DocumentPageHeader({
       <p
         className={cn(
           "mt-3 mb-0 max-w-2xl text-[17px] leading-[1.625] text-muted-foreground",
-          locale === "ko" &&
-            "[text-wrap:pretty] [overflow-wrap:anywhere] break-keep",
+          locale === "ko" && "[text-wrap:pretty] [overflow-wrap:anywhere] break-keep",
         )}
         data-copy-description="true"
       >
@@ -104,10 +94,7 @@ export function DocumentPageHeader({
         <span>
           {metadata.verifiedAt === undefined ? text.updated : text.verified}{" "}
           <time dateTime={metadata.verifiedAt ?? metadata.updatedAt}>
-            {formatEditorialDate(
-              locale,
-              metadata.verifiedAt ?? metadata.updatedAt,
-            )}
+            {formatEditorialDate(locale, metadata.verifiedAt ?? metadata.updatedAt)}
           </time>
         </span>
         <a

@@ -12,7 +12,7 @@ import {
 import { cn } from "@jongminchung/ui/lib/utils";
 import { Menu } from "lucide-react";
 import type { ReactNode } from "react";
-import Link from "#navigation";
+import { Link } from "#navigation";
 import type { EditorialNavigationItem } from "./EditorialChrome";
 import { useHeaderOverlay } from "./useHeaderOverlay";
 import { useHydrated } from "./useHydrated";
@@ -39,12 +39,7 @@ export function EditorialMobileNavigation({
         disabled={!hydrated}
         ref={triggerRef}
         render={
-          <Button
-            aria-label={label}
-            className="size-11 md:hidden"
-            size="icon"
-            variant="ghost"
-          />
+          <Button aria-label={label} className="size-11 md:hidden" size="icon" variant="ghost" />
         }
       >
         <Menu aria-hidden="true" />
@@ -83,8 +78,7 @@ export function EditorialMobileNavigation({
                       aria-current={option.isActive ? "page" : undefined}
                       className={cn(
                         "flex min-h-11 items-center rounded-md px-3 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground",
-                        option.isActive &&
-                          "bg-secondary font-medium text-foreground",
+                        option.isActive && "bg-secondary font-medium text-foreground",
                       )}
                       key={option.href}
                       href={option.href}
@@ -100,8 +94,7 @@ export function EditorialMobileNavigation({
           <Separator />
           <div
             onClickCapture={(event) => {
-              if (event.target instanceof Element && event.target.closest("a"))
-                setOpen(false);
+              if (event.target instanceof Element && event.target.closest("a")) setOpen(false);
             }}
           >
             {localeControl}

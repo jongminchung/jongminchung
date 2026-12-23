@@ -2,9 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/fixtures/ui-primitives");
-  await expect(
-    page.getByRole("heading", { name: "Shared UI interaction fixture" }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Shared UI interaction fixture" })).toBeVisible();
   await expect(page.getByRole("main")).toHaveAttribute("data-hydrated", "true");
 });
 
@@ -46,9 +44,7 @@ test("[성공] Menu를 Escape로 닫고 trigger focus를 복원함", async ({ pa
 
   const menu = page.getByRole("menu");
   await expect(menu).toBeVisible();
-  await expect(
-    page.getByRole("menuitem", { name: "Open repository" }),
-  ).toBeFocused();
+  await expect(page.getByRole("menuitem", { name: "Open repository" })).toBeFocused();
   await page.keyboard.press("Escape");
 
   await expect(menu).toBeHidden();
@@ -58,9 +54,7 @@ test("[성공] Menu를 Escape로 닫고 trigger focus를 복원함", async ({ pa
 test("[성공] Command active descendant를 option과 연결함", async ({ page }) => {
   const input = page.getByRole("combobox", { name: "Filter commands" });
   await input.focus();
-  await expect(
-    page.getByRole("option", { name: "Open repository", exact: true }),
-  ).toBeVisible();
+  await expect(page.getByRole("option", { name: "Open repository", exact: true })).toBeVisible();
   await input.press("ArrowDown");
 
   await expect(input).toHaveAttribute("aria-activedescendant", /.+/u);
@@ -113,9 +107,7 @@ for (const { width, theme, zoom, forcedColors } of [
     const cards = page.getByRole("region", { name: "긴 한국어 카드 제목" });
     await expect(cards.getByRole("link")).toHaveCount(2);
     await expect
-      .poll(() =>
-        cards.evaluate((element) => element.scrollWidth <= element.clientWidth),
-      )
+      .poll(() => cards.evaluate((element) => element.scrollWidth <= element.clientWidth))
       .toBe(true);
     const trigger = page.getByRole("button", { name: "한국어 검색 열기" });
     await trigger.click();
@@ -132,18 +124,12 @@ for (const { width, theme, zoom, forcedColors } of [
       .poll(async () => (await dialog.boundingBox())?.width)
       .toBe(
         width / zoom < 640
-          ? await page.evaluate(
-              () => document.documentElement.getBoundingClientRect().width,
-            )
+          ? await page.evaluate(() => document.documentElement.getBoundingClientRect().width)
           : 384 * zoom,
       );
     await expect(dialog).toHaveCSS("border-radius", "11.2px");
     await expect
-      .poll(() =>
-        dialog.evaluate(
-          (element) => element.scrollWidth <= element.clientWidth,
-        ),
-      )
+      .poll(() => dialog.evaluate((element) => element.scrollWidth <= element.clientWidth))
       .toBe(true);
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
@@ -154,8 +140,7 @@ for (const { width, theme, zoom, forcedColors } of [
     const refreshedResults = page.waitForResponse((response) => {
       const url = new URL(response.url());
       return (
-        url.pathname === "/ko/search" &&
-        [...url.searchParams.values()].includes("한국어 제목")
+        url.pathname === "/ko/search" && [...url.searchParams.values()].includes("한국어 제목")
       );
     });
     await input.fill("한국어 제목");
@@ -172,34 +157,23 @@ for (const { width, theme, zoom, forcedColors } of [
   });
 }
 
-test("소비자가 Command와 입력 wrapper를 직접 스타일링할 수 있음", async ({
-  page,
-}) => {
+test("소비자가 Command와 입력 wrapper를 직접 스타일링할 수 있음", async ({ page }) => {
   const section = page.getByRole("region", { name: "Command consumer styles" });
-  await expect(section.locator('[data-slot="command"]')).toHaveCSS(
-    "border-radius",
-    "0px",
+  await expect(section.locator('[data-slot="command"]')).toHaveCSS("border-radius", "0px");
+  await expect(section.locator('[data-slot="command-input-wrapper"]')).toHaveCSS("padding", "0px");
+  await expect(section.getByRole("combobox", { name: "Custom command" })).toHaveCSS(
+    "font-size",
+    "16px",
   );
-  await expect(
-    section.locator('[data-slot="command-input-wrapper"]'),
-  ).toHaveCSS("padding", "0px");
-  await expect(
-    section.getByRole("combobox", { name: "Custom command" }),
-  ).toHaveCSS("font-size", "16px");
 });
 
 for (const width of [390, 1440]) {
-  test(`${width}px에서 Dialog·Sheet·Select 소비자 스타일과 focus를 유지함`, async ({
-    page,
-  }) => {
+  test(`${width}px에서 Dialog·Sheet·Select 소비자 스타일과 focus를 유지함`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     const metadata = page.locator('[data-token-example="metadata"]');
     await expect(metadata).toHaveCSS("font-size", "10px");
     await expect(metadata).toHaveCSS("letter-spacing", "0.8px");
-    await expect(page.locator('[data-token-example="caption"]')).toHaveCSS(
-      "font-size",
-      "11px",
-    );
+    await expect(page.locator('[data-token-example="caption"]')).toHaveCSS("font-size", "11px");
     await expect(page.locator('[data-token-example="caption"]')).not.toHaveCSS(
       "color",
       await metadata.evaluate((element) => getComputedStyle(element).color),

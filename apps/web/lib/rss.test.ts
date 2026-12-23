@@ -14,16 +14,10 @@ describe("공통 RSS protocol", () => {
           locale,
           title,
           description: title,
-          items: [
-            { title, description: title, href, publishedAt: "2026-09-06" },
-          ],
+          items: [{ title, description: title, href, publishedAt: "2026-09-06" }],
         });
-        expect(response.headers.get("Content-Type")).toBe(
-          "application/rss+xml; charset=utf-8",
-        );
-        expect(response.headers.get("Cache-Control")).toBe(
-          "public, max-age=3600, s-maxage=86400",
-        );
+        expect(response.headers.get("Content-Type")).toBe("application/rss+xml; charset=utf-8");
+        expect(response.headers.get("Cache-Control")).toBe("public, max-age=3600, s-maxage=86400");
         const xml = await response.text();
         expect(xml).toContain("&amp;");
         expect(xml).toContain("&lt;tag&gt;");
@@ -31,23 +25,14 @@ describe("공통 RSS protocol", () => {
         expect(xml).toContain("&apos;");
         const window = new Window();
         try {
-          const document = new window.DOMParser().parseFromString(
-            xml,
-            "application/xml",
-          );
+          const document = new window.DOMParser().parseFromString(xml, "application/xml");
           expect(document.querySelector("parsererror")).toBeNull();
-          expect(document.querySelector("channel > title")?.textContent).toBe(
-            title,
-          );
-          expect(
-            document.querySelector("item > description")?.textContent,
-          ).toBe(title);
+          expect(document.querySelector("channel > title")?.textContent).toBe(title);
+          expect(document.querySelector("item > description")?.textContent).toBe(title);
           expect(document.querySelector("item > link")?.textContent).toBe(
             `${siteOrigins[site]}${href}`,
           );
-          expect(document.querySelector("guid")?.textContent).toBe(
-            `${siteOrigins[site]}${href}`,
-          );
+          expect(document.querySelector("guid")?.textContent).toBe(`${siteOrigins[site]}${href}`);
           expect(document.querySelector("language")?.textContent).toBe(
             locale === "ko" ? "ko-KR" : "en-US",
           );

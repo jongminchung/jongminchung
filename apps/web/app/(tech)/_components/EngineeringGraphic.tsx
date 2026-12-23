@@ -1,9 +1,5 @@
 /** Tech 글의 메타데이터를 동일한 추상 그래픽으로 표현함. */
-export function EngineeringGraphic({
-  seed,
-}: {
-  readonly seed: string;
-}): React.JSX.Element {
+export function EngineeringGraphic({ seed }: { readonly seed: string }): React.JSX.Element {
   const value = Array.from(seed).reduce(
     (total, character) => (total * 31 + character.charCodeAt(0)) % 9973,
     17,

@@ -1,8 +1,4 @@
-import {
-  defaultClientConditions,
-  defaultServerConditions,
-  defineConfig,
-} from "vite-plus";
+import { defaultClientConditions, defaultServerConditions, defineConfig } from "vite-plus";
 
 export default defineConfig({
   resolve: { conditions: ["source", ...defaultClientConditions] },
@@ -16,13 +12,7 @@ export default defineConfig({
       provider: "v8",
       reporter: ["text", "lcov"],
       reportsDirectory: "../../coverage/ui",
-      exclude: [
-        "dist/**",
-        "**/*.test.*",
-        "**/*.d.ts",
-        "**/fixtures/**",
-        "**/__fixtures__/**",
-      ],
+      exclude: ["dist/**", "**/*.test.*", "**/*.d.ts", "**/fixtures/**", "**/__fixtures__/**"],
       thresholds: { perFile: true, lines: 6, functions: 0 },
     },
   },

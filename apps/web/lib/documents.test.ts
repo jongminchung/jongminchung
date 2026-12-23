@@ -20,9 +20,7 @@ describe("블로그 문서 발견", () => {
       const members = (["ko", "en"] as const).map((locale) =>
         posts
           .filter((post) => post.locale === locale && post.series === series)
-          .toSorted(
-            (left, right) => (left.seriesOrder ?? 0) - (right.seriesOrder ?? 0),
-          )
+          .toSorted((left, right) => (left.seriesOrder ?? 0) - (right.seriesOrder ?? 0))
           .map(({ id, seriesOrder }) => ({ id, seriesOrder })),
       );
       expect(members[0]?.length).toBeGreaterThan(0);
@@ -57,9 +55,7 @@ describe("블로그 문서 발견", () => {
       getLocalizedDocuments("en"),
     ]);
     if (current === null) throw new Error("Missing Blog article.");
-    expect(
-      rankRelatedDocuments(current, candidates).map(({ id }) => id),
-    ).not.toContain("ddd");
+    expect(rankRelatedDocuments(current, candidates).map(({ id }) => id)).not.toContain("ddd");
   });
 
   it("[실패] 지원하지 않는 locale과 없는 글은 조회하지 않음", async () => {
@@ -83,9 +79,7 @@ describe("블로그 문서 발견", () => {
       "how-to-audit-tailwind-shadcn",
       "tailwind-shadcn-maintainability-reference",
     ]);
-    const documents = (await getLocalizedDocsPages("ko")).filter(({ id }) =>
-      ids.has(id),
-    );
+    const documents = (await getLocalizedDocsPages("ko")).filter(({ id }) => ids.has(id));
     expect(new Set(documents.map(({ documentKind }) => documentKind))).toEqual(
       new Set(["explanation", "tutorial", "how-to", "reference"]),
     );
@@ -105,9 +99,7 @@ describe("블로그 문서 발견", () => {
           .map(({ id }) => id)
           .toSorted(),
       );
-      expect(
-        docs.filter((page) => page.locale === locale).length,
-      ).toBeGreaterThan(0);
+      expect(docs.filter((page) => page.locale === locale).length).toBeGreaterThan(0);
       expect(
         new Set(
           docs

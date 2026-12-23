@@ -2,11 +2,7 @@ import type { SortedResult } from "fumadocs-core/search";
 
 /** 검색어와 색인 별칭에 공통 적용할 Unicode 정규화를 수행함 */
 export function normalizeSearchText(value: string): string {
-  return value
-    .normalize("NFKC")
-    .toLocaleLowerCase()
-    .replace(/\s+/gu, " ")
-    .trim();
+  return value.normalize("NFKC").toLocaleLowerCase().replace(/\s+/gu, " ").trim();
 }
 
 function compact(value: string): string {
@@ -14,10 +10,7 @@ function compact(value: string): string {
 }
 
 /** 공백 없는 질의를 검색 사전의 가장 긴 단어열로 분해함 */
-export function segmentSearchQuery(
-  query: string,
-  terms: Iterable<string>,
-): string {
+export function segmentSearchQuery(query: string, terms: Iterable<string>): string {
   const normalized = normalizeSearchText(query);
   if (normalized.includes(" ")) return normalized;
   const input = compact(normalized);
@@ -34,17 +27,14 @@ export function segmentSearchQuery(
       const next = index + term.length;
       const candidate = [...path, term];
       const current = paths.get(next);
-      if (current === undefined || candidate.length < current.length)
-        paths.set(next, candidate);
+      if (current === undefined || candidate.length < current.length) paths.set(next, candidate);
     }
   }
   return paths.get(input.length)?.join(" ") ?? normalized;
 }
 
 /** 띄어쓰기 없는 한영 질의를 위한 연속 단어 별칭을 생성함 */
-export function createSearchAliases(
-  values: readonly string[],
-): readonly string[] {
+export function createSearchAliases(values: readonly string[]): readonly string[] {
   const aliases = new Set<string>();
   for (const value of values) {
     const normalized = normalizeSearchText(value);
@@ -52,11 +42,7 @@ export function createSearchAliases(
     aliases.add(normalized);
     const words = normalized.split(" ").filter(Boolean);
     for (let start = 0; start < words.length; start += 1) {
-      for (
-        let length = 2;
-        length <= 8 && start + length <= words.length;
-        length += 1
-      ) {
+      for (let length = 2; length <= 8 && start + length <= words.length; length += 1) {
         aliases.add(words.slice(start, start + length).join(""));
       }
     }
@@ -64,9 +50,7 @@ export function createSearchAliases(
   return Object.freeze([...aliases]);
 }
 
-function groupResults(
-  results: readonly SortedResult[],
-): readonly SortedResult[][] {
+function groupResults(results: readonly SortedResult[]): readonly SortedResult[][] {
   const groups: SortedResult[][] = [];
   for (const result of results) {
     if (result.type === "page") groups.push([result]);
@@ -80,10 +64,7 @@ export function filterSearchResults(
   results: readonly SortedResult[],
   query: string,
 ): readonly SortedResult[] {
-  const tokens = normalizeSearchText(query)
-    .split(" ")
-    .map(compact)
-    .filter(Boolean);
+  const tokens = normalizeSearchText(query).split(" ").map(compact).filter(Boolean);
   if (tokens.length === 0) return results;
   const required = Math.ceil(tokens.length / 2);
   return groupResults(results).flatMap((group) => {
@@ -102,11 +83,7 @@ export function interleaveSearchResults(
   const groups = [groupResults(left), groupResults(right)];
   const seen = new Set<string>();
   const output: SortedResult[] = [];
-  for (
-    let index = 0;
-    groups.some((group) => index < group.length);
-    index += 1
-  ) {
+  for (let index = 0; groups.some((group) => index < group.length); index += 1) {
     for (const sourceGroups of groups) {
       const group = sourceGroups[index];
       const url = group?.[0]?.url;

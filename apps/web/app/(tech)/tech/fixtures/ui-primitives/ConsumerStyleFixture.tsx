@@ -15,12 +15,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@jongminchung/ui/components/select";
-import {
-  Sheet,
-  SheetContent,
-  SheetTitle,
-  SheetTrigger,
-} from "@jongminchung/ui/components/sheet";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@jongminchung/ui/components/sheet";
 import { cn } from "@jongminchung/ui/lib/utils";
 
 const branches = [
@@ -74,10 +69,7 @@ export function ConsumerStyleFixture() {
         >
           <SelectValue />
         </SelectTrigger>
-        <SelectContent
-          className="w-64 rounded-md p-2"
-          alignItemWithTrigger={false}
-        >
+        <SelectContent className="w-64 rounded-md p-2" alignItemWithTrigger={false}>
           <SelectGroup>
             {branches.map(({ value, label }) => (
               <SelectItem key={value} value={value}>

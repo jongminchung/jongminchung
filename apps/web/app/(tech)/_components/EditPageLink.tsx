@@ -21,20 +21,11 @@ function EditIcon(props: SVGProps<SVGSVGElement>) {
 }
 
 /** `EditPageLink` UI 컴포넌트를 렌더링함 */
-export function EditPageLink({
-  label,
-  href,
-}: {
-  readonly label: string;
-  readonly href: string;
-}) {
+export function EditPageLink({ label, href }: { readonly label: string; readonly href: string }) {
   return (
     <a
       aria-label={label}
-      className={cn(
-        buttonVariants({ variant: "ghost", size: "icon" }),
-        "-my-2 size-11",
-      )}
+      className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "-my-2 size-11")}
       href={href}
       rel="noreferrer"
       target="_blank"

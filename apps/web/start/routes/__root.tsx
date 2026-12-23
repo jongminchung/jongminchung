@@ -1,10 +1,4 @@
-import {
-  createRootRoute,
-  HeadContent,
-  Outlet,
-  Scripts,
-  useMatches,
-} from "@tanstack/react-router";
+import { createRootRoute, HeadContent, Outlet, Scripts, useMatches } from "@tanstack/react-router";
 import { NotFoundPage } from "#components/NotFoundPage";
 import { ThemeProvider } from "#components/ThemeProvider";
 import { themeStorageKeys } from "#lib/theme";
@@ -28,8 +22,7 @@ export const Route = createRootRoute({
 
 function Document({ children }: { children: React.ReactNode }) {
   const page = useMatches({
-    select: (matches) =>
-      matches.find((match) => match.routeId === "/$")?.loaderData,
+    select: (matches) => matches.find((match) => match.routeId === "/$")?.loaderData,
   });
   const site = page?.site ?? "tech";
   const locale = page?.locale ?? "en";
@@ -45,9 +38,7 @@ function Document({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <ThemeProvider storageKey={themeStorageKeys[site]}>
-          {children}
-        </ThemeProvider>
+        <ThemeProvider storageKey={themeStorageKeys[site]}>{children}</ThemeProvider>
         <Scripts />
       </body>
     </html>

@@ -11,14 +11,14 @@
 | 시점           | 실행·확인 항목                                                           |
 | -------------- | ------------------------------------------------------------------------ |
 | 변경 시작 전   | `git status --short --branch`, pnpm·Node·Vite+ 버전, 관련 workspace 문서 |
-| 일반 변경 후   | 관련 typecheck·test, `pnpm run check`, `git diff --check`                |
-| 문서 변경 후   | `pnpm run check`, `pnpm run links:check`, manifest와 명령 대조           |
+| 일반 변경 후   | 관련 typecheck·test, `vp run check`, `git diff --check`                  |
+| 문서 변경 후   | `vp run check`, `vp run links:check`, manifest와 명령 대조               |
 | UI·E2E 변경 후 | 관련 Playwright와 screenshot·trace·snapshot diff                         |
 | 의존성 변경 후 | manifest·catalog·lockfile·공식 release note, `check:full`                |
 | 릴리스 전      | `check:full`, `audit`, 해당 package·app dry-run                          |
 
-`pnpm run check`는 네트워크 없이 재현 가능한 기본 gate다. Next.js build와 core E2E까지
-포함하려면 `pnpm run check:full`을 사용한다.
+`vp run check`는 네트워크 없이 재현 가능한 기본 gate다. Next.js build와 core E2E까지
+포함하려면 `vp run check:full`을 사용한다.
 
 ## 의존성 업데이트
 
@@ -29,25 +29,25 @@ test, tooling lane별 PR로 묶고, major 업데이트는 Dependency Dashboard �
 수동 점검과 업데이트는 다음 순서로 진행한다.
 
 ```sh
-pnpm outdated -r
+vp outdated -r
 # 루트 catalog 또는 해당 package.json의 대상 버전 변경
-pnpm install
+vp install
 git diff -- pnpm-lock.yaml pnpm-workspace.yaml package.json apps packages
 ```
 
 수동 업데이트도 선택한 lane의 직접 dependency만 manifest와 catalog에서 변경한 뒤
-`pnpm install`을 실행한다. 전이 dependency 변경은 허용하지만 한 PR의 직접 dependency 목적은
+`vp install`을 실행한다. 전이 dependency 변경은 허용하지만 한 PR의 직접 dependency 목적은
 한 lane으로 유지한다. 여러 lane을 결합해야 하면 결합 이유와 lane별 rollback 단위를 변경 설명에
 기록한다.
 
 | Lane      | 대표 범위                             | 최소 검증                                                  |
 | --------- | ------------------------------------- | ---------------------------------------------------------- |
 | framework | React, TanStack Start, MDX runtime    | Web build, Web E2E                                         |
-| UI        | Tailwind CSS, shadcn/ui, Base UI                | UI test, Web build, 영향받는 interaction test              |
+| UI        | Tailwind CSS, shadcn/ui, Base UI      | UI test, Web build, 영향받는 interaction test              |
 | test      | Vite+ test, Playwright, axe, coverage | reporter·fixture test, 대표 unit·integration·browser suite |
-| tooling   | TypeScript, Oxc, content tooling      | `pnpm run check`, 영향받는 package build                   |
+| tooling   | TypeScript, Oxc, content tooling      | `vp run check`, 영향받는 package build                     |
 
-Vite+ 갱신 시 `pnpm exec vp toolchain vitest`로 내장 Vitest 버전을 확인하고 `pnpm-workspace.yaml`의 Vite·Vitest override, Vite peer 허용 버전과 `@vitest/coverage-v8` 버전을 함께 맞춘다.
+Vite+ 갱신 시 `vp exec vp toolchain vitest`로 내장 Vitest 버전을 확인하고 `pnpm-workspace.yaml`의 Vite·Vitest override, Vite peer 허용 버전과 `@vitest/coverage-v8` 버전을 함께 맞춘다.
 
 dependency PR 설명에는 **lane**, 주요 release note와 migration 유무, 실행한 최소 검증,
 major update의 rollback 조건을 포함한다.
@@ -62,7 +62,7 @@ TypeScript는 tooling lane에 속하지만
 6. TypeScript update 후보는 tooling lane에 표시되며 호환성 보고서의 재감사 결과가 있을 때만
    적용한다.
 
-`pnpm run deadcode`는 미사용 파일·의존성·catalog 항목, 미선언 의존성,
+`vp run deadcode`는 미사용 파일·의존성·catalog 항목, 미선언 의존성,
 해석할 수 없는 catalog 참조, 중복 export를 검사한다.
 catalog는 소비 workspace가 있는 항목만 유지한다. `knip.json`의 루트 의존성 예외는
 CLI를 설치하는 `@jongminchung/generate-article-image-skill`이다. Excalidraw는 생성 script의
@@ -75,10 +75,10 @@ Renovate PR도 같은 기준으로 manifest, lockfile, release note, peer 범위
 ## 보안 점검
 
 ```sh
-pnpm run audit
+vp run audit
 ```
 
-이 명령은 `pnpm audit --audit-level high`를 실행하며 registry 네트워크를
+이 명령은 `vp pm audit --level high`를 실행하며 registry 네트워크를
 사용한다. 현재 별도의 scheduled security workflow는 없으므로 정기 점검과 릴리스 전에
 수동 실행한다.
 
@@ -93,7 +93,7 @@ advisory가 발견되면 다음 순서로 처리한다.
 ## 링크 점검
 
 ```sh
-pnpm run links:check
+vp run links:check
 ```
 
 이 명령은 PATH에서 Podman을 먼저 찾고, 없으면 Docker를 사용해
@@ -105,15 +105,15 @@ Web MDX의 app route는 기존 content validation과 build가 별도로 검증�
 
 ## 생성물 관리
 
-| 대상                 | 원본                             | 갱신                                                              | 검증                           |
-| -------------------- | -------------------------------- | ----------------------------------------------------------------- | ------------------------------ |
-| Web 콘텐츠 원본      | `content/tech`, `content/invest` | MDX 직접 수정                                                     | Next.js build와 route contract |
-| Fumadocs entry       | `source.config.ts`와 MDX 원본    | Web install·build lifecycle                                       | Web typecheck·build            |
-| Excalidraw 정적 자산 | Excalidraw source asset          | Web `dev`·`build` lifecycle                                       | Web `build`                    |
-| Playwright snapshot  | 렌더링 결과                      | `pnpm --filter @jongminchung/web run test:e2e --update-snapshots` | visual test와 diff 직접 검토   |
+| 대상                 | 원본                             | 갱신                                                   | 검증                           |
+| -------------------- | -------------------------------- | ------------------------------------------------------ | ------------------------------ |
+| Web 콘텐츠 원본      | `content/tech`, `content/invest` | MDX 직접 수정                                          | Next.js build와 route contract |
+| Fumadocs entry       | `source.config.ts`와 MDX 원본    | Web install·build lifecycle                            | Web typecheck·build            |
+| Excalidraw 정적 자산 | Excalidraw source asset          | Web `dev`·`build` lifecycle                            | Web `build`                    |
+| Playwright snapshot  | 렌더링 결과                      | `vp run @jongminchung/web#test:e2e --update-snapshots` | visual test와 diff 직접 검토   |
 
 - `.source`는 Fumadocs가 생성하는 비커밋 산출물이므로 직접 수정하지 않음
-  - 새 MDX 추가 후 `pnpm --filter @jongminchung/web run postinstall` 또는 Web `build`로 다시 생성함
+  - 새 MDX 추가 후 `vp run @jongminchung/web#postinstall` 또는 Web `build`로 다시 생성함
 - PlantUML은 Kroki GET URL만 빌드하므로 Web build가 Kroki 네트워크 상태에 의존하지 않음
 
 ## GitHub Actions
@@ -132,7 +132,7 @@ Web MDX의 app route는 기존 content validation과 build가 별도로 검증�
 `@jongminchung/ui`는 고정 `1.0.0` 정책을 사용한다.
 이는 동일 version의 API·내용·integrity가 달라질 수 있는 mutable personal snapshot 채널이며
 SemVer 호환성과 lockfile 재현성을 지원하지 않는다. 소비자는 교체된 snapshot을 적용할 때
-`pnpm update --force <package>@1.0.0`으로 다시 해석하고 변경된 lockfile을 함께 반영한다.
+`vp update <package>@1.0.0 -- --force`으로 다시 해석하고 변경된 lockfile을 함께 반영한다.
 UI는 Node.js 24 이상에서 동작하는 ESM 전용 패키지이며 공개 runtime API는 named
 export만 제공한다. `package.json`에는 `type: "module"`, `engines.node: ">=24.0.0"`,
 JavaScript entry point별 `import` 조건을 유지하고 CommonJS 산출물과 `require` 조건을 추가하지
@@ -145,11 +145,11 @@ UI의 `build`는 공통 `tsconfig.base.json`의 strict 검사를 상속하고 �
 재도입 조건을 충족할 때만 다시 검토한다.
 
 ```sh
-pnpm install --frozen-lockfile --ignore-scripts
-pnpm --filter @jongminchung/ui run typecheck
-pnpm --filter @jongminchung/ui run test:coverage
-pnpm --filter @jongminchung/ui run test:node
-pnpm --filter @jongminchung/ui run publish:dry-run
+vp install --frozen-lockfile --ignore-scripts
+vp run @jongminchung/ui#typecheck
+vp run @jongminchung/ui#test:coverage
+vp run @jongminchung/ui#test:node
+vp run @jongminchung/ui#publish:dry-run
 ```
 
 dry-run의 포함 파일, ESM JavaScript·declaration, named export와 package export를 검토한 뒤
@@ -173,7 +173,7 @@ dry-run의 포함 파일, ESM JavaScript·declaration, named export와 package e
 
 ## 콘텐츠 출처 응답 점검
 
-`pnpm --filter @jongminchung/web run content:evidence -- --network`는 HEAD 응답을 분류한다.
+`vp run @jongminchung/web#content:evidence --network`는 HEAD 응답을 분류한다.
 2xx만 `ok`이며, 401·403은 `access-denied`, 405·501은 `method-not-supported`,
 404·410은 `missing`, 408·429와 나머지 5xx는 `temporary-failure`,
 3xx는 `redirect`, 그 밖의 오류 응답은 `http-error`다.

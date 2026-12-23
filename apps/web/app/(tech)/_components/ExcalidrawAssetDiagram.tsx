@@ -14,8 +14,7 @@ const preparedAssetIds = {
 export function preparedExcalidrawAssetId(src: string): string {
   const { slug } = parseExcalidrawAssetSrc(src);
   const id = preparedAssetIds[slug as keyof typeof preparedAssetIds];
-  if (id === undefined)
-    throw new Error(`Excalidraw asset is not registered for MDX: ${src}`);
+  if (id === undefined) throw new Error(`Excalidraw asset is not registered for MDX: ${src}`);
   return id;
 }
 

@@ -18,8 +18,7 @@ describe("reading source export", () => {
     });
   }
   test("preserves a copied body without frontmatter", () => {
-    const source =
-      "<details>\n<summary>Why?</summary>\n\nBecause.\n\n</details>\n";
+    const source = "<details>\n<summary>Why?</summary>\n\nBecause.\n\n</details>\n";
     const tree: Root = { type: "root", children: [] };
     remarkReadingSource()(tree, { value: source });
     expect(tree.children[0]).toMatchObject({

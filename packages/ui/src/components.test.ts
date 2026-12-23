@@ -11,12 +11,7 @@ import {
   CommandList,
 } from "./components/command";
 import { DialogContent } from "./components/dialog";
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-} from "./components/field";
+import { Field, FieldDescription, FieldError, FieldLabel } from "./components/field";
 import { Input } from "./components/input";
 import { Item, ItemContent, ItemTitle } from "./components/item";
 import { PreviewCard, PreviewCardTrigger } from "./components/preview-card";
@@ -31,11 +26,7 @@ describe("공유 UI 동작", () => {
       createElement(
         PreviewCard,
         null,
-        createElement(
-          PreviewCardTrigger,
-          { href: "#footnote", id: "footnote-reference" },
-          "1",
-        ),
+        createElement(PreviewCardTrigger, { href: "#footnote", id: "footnote-reference" }, "1"),
       ),
     );
 
@@ -49,18 +40,12 @@ describe("공유 UI 동작", () => {
       createElement(
         Tabs,
         { defaultValue: "log" },
-        createElement(
-          TabsList,
-          null,
-          createElement(TabsTrigger, { value: "log" }, "Log"),
-        ),
+        createElement(TabsList, null, createElement(TabsTrigger, { value: "log" }, "Log")),
       ),
     );
 
     expect(markup).not.toContain(" after:absolute ");
-    expect(markup).toContain(
-      "group-data-[variant=line]/tabs-list:after:absolute",
-    );
+    expect(markup).toContain("group-data-[variant=line]/tabs-list:after:absolute");
   });
 
   it("[성공] native button 상태와 anchor 기반 button style을 유지함", () => {
@@ -108,23 +93,13 @@ describe("공유 UI 동작", () => {
           "aria-invalid": true,
           id: "branch",
         }),
-        createElement(
-          FieldDescription,
-          { id: "branch-description" },
-          "Use a short branch name.",
-        ),
-        createElement(
-          FieldError,
-          { id: "branch-error" },
-          "Branch is required.",
-        ),
+        createElement(FieldDescription, { id: "branch-description" }, "Use a short branch name."),
+        createElement(FieldError, { id: "branch-error" }, "Branch is required."),
       ),
     );
 
     expect(markup).toContain('for="branch"');
-    expect(markup).toContain(
-      'aria-describedby="branch-description branch-error"',
-    );
+    expect(markup).toContain('aria-describedby="branch-description branch-error"');
     expect(markup).toContain('aria-invalid="true"');
     expect(markup).toContain('id="branch-error"');
     expect(markup).toContain('role="alert"');
@@ -174,12 +149,8 @@ describe("공유 UI 동작", () => {
   });
 
   it("[성공] spinner에 accessible label을 적용하거나 장식 요소로 숨김", () => {
-    const labelled = renderToStaticMarkup(
-      createElement(Spinner, { label: "Loading repository" }),
-    );
-    const decorative = renderToStaticMarkup(
-      createElement(Spinner, { "aria-hidden": true }),
-    );
+    const labelled = renderToStaticMarkup(createElement(Spinner, { label: "Loading repository" }));
+    const decorative = renderToStaticMarkup(createElement(Spinner, { "aria-hidden": true }));
 
     expect(labelled).toContain('role="status"');
     expect(labelled).toContain('aria-label="Loading repository"');
@@ -197,11 +168,7 @@ describe("공유 UI 동작", () => {
         createElement(CommandInput, {
           "aria-label": "Search commands",
         }),
-        createElement(
-          CommandList,
-          null,
-          createElement(CommandItem, null, "Open repository"),
-        ),
+        createElement(CommandList, null, createElement(CommandItem, null, "Open repository")),
       ),
     );
 
@@ -228,22 +195,14 @@ describe("공유 UI 동작", () => {
       createElement(
         Item,
         { role: "listitem" },
-        createElement(
-          ItemContent,
-          null,
-          createElement(ItemTitle, null, "README.md"),
-        ),
+        createElement(ItemContent, null, createElement(ItemTitle, null, "README.md")),
       ),
     );
     const actionItem = renderToStaticMarkup(
       createElement(
         Item,
         { render: createElement("button", { type: "button" }) },
-        createElement(
-          ItemContent,
-          null,
-          createElement(ItemTitle, null, "Open"),
-        ),
+        createElement(ItemContent, null, createElement(ItemTitle, null, "Open")),
       ),
     );
 

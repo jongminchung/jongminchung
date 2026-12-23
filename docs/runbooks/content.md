@@ -87,10 +87,10 @@ Tech는 언어별 공개 상태를 별도로 둘 수 있다. 번역 파일 자�
 ## 검증하고 공개하기
 
 ```sh
-pnpm --filter @jongminchung/web run postinstall
-pnpm --filter @jongminchung/web run typecheck
-pnpm --filter @jongminchung/web run test
-pnpm --filter @jongminchung/web run build
+vp run @jongminchung/web#postinstall
+vp run @jongminchung/web#typecheck
+vp run @jongminchung/web#test
+vp run @jongminchung/web#build
 ```
 
 `postinstall`은 새 MDX의 `.source` entry를 생성한다. build는 entry 재생성,

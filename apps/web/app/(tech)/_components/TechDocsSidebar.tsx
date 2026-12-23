@@ -14,7 +14,7 @@ import { useState } from "react";
 import { useHydrated } from "#hooks/useHydrated";
 import type { Locale } from "#lib/content-model";
 import { getTechMessages } from "#lib/tech/copy";
-import Link from "#navigation";
+import { Link } from "#navigation";
 
 function SidebarLink({
   node,
@@ -62,18 +62,8 @@ function SidebarItems({
                 {node.name}
               </summary>
               <div className="ml-3 border-l pl-1">
-                {node.index && (
-                  <SidebarLink
-                    node={node.index}
-                    current={current}
-                    close={close}
-                  />
-                )}
-                <SidebarItems
-                  nodes={node.children}
-                  current={current}
-                  close={close}
-                />
+                {node.index && <SidebarLink node={node.index} current={current} close={close} />}
+                <SidebarItems nodes={node.children} current={current} close={close} />
               </div>
             </details>
           )}
@@ -113,18 +103,11 @@ export function TechDocsSidebar({
           aria-label={text.mobileNavigation}
           className="sticky top-16 z-30 flex h-14 items-center justify-between border-b bg-background/90 px-4 backdrop-blur-sm md:hidden"
         >
-          <span className="text-sm font-semibold">
-            {text.mobileNavigationLabel}
-          </span>
+          <span className="text-sm font-semibold">{text.mobileNavigationLabel}</span>
           <SheetTrigger
             disabled={!hydrated}
             render={
-              <Button
-                aria-label="Open Sidebar"
-                className="size-11"
-                size="icon"
-                variant="ghost"
-              />
+              <Button aria-label="Open Sidebar" className="size-11" size="icon" variant="ghost" />
             }
           >
             <PanelLeft aria-hidden="true" />
@@ -144,11 +127,7 @@ export function TechDocsSidebar({
             aria-label={text.mobileNavigationLabel}
             className="min-h-0 overflow-y-auto overscroll-contain px-3 pb-3"
           >
-            <SidebarItems
-              nodes={tree.children}
-              current={current}
-              close={close}
-            />
+            <SidebarItems nodes={tree.children} current={current} close={close} />
           </nav>
         </SheetContent>
       </Sheet>

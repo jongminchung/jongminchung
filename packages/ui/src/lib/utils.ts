@@ -9,8 +9,7 @@ import {
 
 // 사용자 정의 글자 크기를 text-color로 해석하지 않도록 토큰 역할을 등록함.
 const twMerge = createTailwindMerge(() => {
-  const config: Config<DefaultClassGroupIds, DefaultThemeGroupIds> =
-    getDefaultConfig();
+  const config: Config<DefaultClassGroupIds, DefaultThemeGroupIds> = getDefaultConfig();
   config.theme.tracking = [...config.theme.tracking, "metadata"];
   config.classGroups["font-size"] = [
     ...config.classGroups["font-size"],

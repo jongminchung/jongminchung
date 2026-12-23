@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import {
-  parseInvestmentNoteMetadata,
-  validateInvestmentNoteBody,
-} from "./content";
+import { parseInvestmentNoteMetadata, validateInvestmentNoteBody } from "./content";
 
 const metadata = {
   id: "margin-of-safety",
@@ -29,10 +26,7 @@ describe("투자 글 계약", () => {
   it("[성공] 일반 Markdown 본문을 허용함", () => {
     expect(parseInvestmentNoteMetadata(metadata).sources[0]?.kind).toBe("book");
     expect(() =>
-      validateInvestmentNoteBody(
-        "## Margin of safety\n\nArticle body",
-        "fixture",
-      ),
+      validateInvestmentNoteBody("## Margin of safety\n\nArticle body", "fixture"),
     ).not.toThrow();
   });
 
@@ -47,17 +41,12 @@ describe("투자 글 계약", () => {
 
   it("[실패] 과거 요약 및 작성자 메모 wrapper를 거부함", () => {
     expect(() =>
-      validateInvestmentNoteBody(
-        "<SourceSummary>Summary</SourceSummary>",
-        "fixture",
-      ),
+      validateInvestmentNoteBody("<SourceSummary>Summary</SourceSummary>", "fixture"),
     ).toThrow(/ordinary Markdown/u);
   });
 
   it("[실패] 알 수 없는 필드, 해석 태그 및 관계 반전을 의미함", () => {
-    expect(() =>
-      parseInvestmentNoteMetadata({ ...metadata, unexpected: true }),
-    ).toThrow();
+    expect(() => parseInvestmentNoteMetadata({ ...metadata, unexpected: true })).toThrow();
     expect(() =>
       parseInvestmentNoteMetadata({
         ...metadata,

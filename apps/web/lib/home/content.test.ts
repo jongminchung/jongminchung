@@ -8,9 +8,7 @@ describe("Home 콘텐츠", () => {
       const { destinations } = getHomeContent(locale);
       expect(destinations.map(({ id }) => id)).toEqual(["tech", "invest"]);
       for (const destination of destinations) {
-        expect(destination.href).toBe(
-          `${siteOrigins[destination.id]}/${locale}`,
-        );
+        expect(destination.href).toBe(`${siteOrigins[destination.id]}/${locale}`);
         expect(destination.description).not.toBe("");
         expect(destination.action).not.toBe("");
         expect(destination.topics.length).toBeGreaterThan(0);

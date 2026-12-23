@@ -1,9 +1,6 @@
 import type { Root } from "mdast";
 import { describe, expect, test } from "vite-plus/test";
-import {
-  remarkReadingAnnotations,
-  readingStructureOptions,
-} from "./remark-reading-annotations";
+import { remarkReadingAnnotations, readingStructureOptions } from "./remark-reading-annotations";
 
 function quote(text: string): Root {
   return {
@@ -11,9 +8,7 @@ function quote(text: string): Root {
     children: [
       {
         type: "blockquote",
-        children: [
-          { type: "paragraph", children: [{ type: "text", value: text }] },
-        ],
+        children: [{ type: "paragraph", children: [{ type: "text", value: text }] }],
       },
     ],
   };
@@ -39,9 +34,7 @@ describe("MDX 읽기 주석", () => {
           { name: "kind", value: kind?.toLowerCase() },
           { name: "title", value: title },
         ],
-        children: [
-          { type: "paragraph", children: [{ type: "text", value: "본문" }] },
-        ],
+        children: [{ type: "paragraph", children: [{ type: "text", value: "본문" }] }],
       });
     });
   }
@@ -147,9 +140,7 @@ test("native 읽기 요소의 속성과 문서 구조를 유지함", () => {
         {
           type: "mdxJsxFlowElement",
           name: name ?? null,
-          attributes: [
-            { type: "mdxJsxAttribute", name: "id", value: "definition" },
-          ],
+          attributes: [{ type: "mdxJsxAttribute", name: "id", value: "definition" }],
           children: [],
         },
       ],
@@ -190,9 +181,7 @@ test("용어·직접 JSX 설명을 색인하면서 중첩 제목·문단을 가�
   expect(
     readingStructureOptions.mdxTypes({
       ...base,
-      children: [
-        { type: "paragraph", children: [{ type: "text", value: "문단" }] },
-      ],
+      children: [{ type: "paragraph", children: [{ type: "text", value: "문단" }] }],
     }),
   ).toBe(false);
   expect(

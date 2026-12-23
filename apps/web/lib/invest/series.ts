@@ -15,8 +15,7 @@ const seriesGuide = {
         title: "돈과 경제를 읽는 기본 언어",
         question: "월급은 올랐는데 왜 생활은 더 빠듯할까?",
         topics: "희소성과 기회비용 · 가격과 시장 · 물가와 구매력 · 금리와 환율",
-        exercise:
-          "지난해와 올해의 생활비를 비교하며 명목 금액과 구매력을 구분하기",
+        exercise: "지난해와 올해의 생활비를 비교하며 명목 금액과 구매력을 구분하기",
       },
       {
         id: "life-finance-2-income-and-cash-flow",
@@ -64,8 +63,7 @@ const seriesGuide = {
         id: "life-finance-8-taxes-and-retirement",
         title: "세금과 연금, 긴 시간을 설계하기",
         question: "일하는 방식이 바뀌거나 은퇴한 뒤 생활비는 어디서 올까?",
-        topics:
-          "세금의 기본 구조 · 공적·퇴직·개인연금 · 은퇴 현금흐름 · 정기 점검",
+        topics: "세금의 기본 구조 · 공적·퇴직·개인연금 · 은퇴 현금흐름 · 정기 점검",
         exercise: "미래 생활비와 예상 소득원을 나누고 매년 확인할 항목 정하기",
       },
     ],
@@ -95,8 +93,7 @@ const seriesGuide = {
         question: "How much of what I earn is actually available to spend?",
         topics:
           "Gross and net income · Cash flow · Fixed and variable costs · Assets and liabilities",
-        exercise:
-          "Prepare a monthly cash flow statement and a personal balance sheet",
+        exercise: "Prepare a monthly cash flow statement and a personal balance sheet",
       },
       {
         id: "life-finance-3-savings-and-reserves",
@@ -104,8 +101,7 @@ const seriesGuide = {
         question: "How long could I manage if my income stopped?",
         topics:
           "Savings goals · Liquidity · Simple and compound interest · Deposits and financial institutions",
-        exercise:
-          "Estimate cash needs from essential living costs and upcoming expenses",
+        exercise: "Estimate cash needs from essential living costs and upcoming expenses",
       },
       {
         id: "life-finance-4-credit-and-debt",
@@ -113,8 +109,7 @@ const seriesGuide = {
         question: "How does what I can borrow differ from what I can repay?",
         topics:
           "Credit · Loan rates · Principal and interest · Missed payments and debt management",
-        exercise:
-          "Compare monthly payments when loan rates and repayment methods change",
+        exercise: "Compare monthly payments when loan rates and repayment methods change",
       },
       {
         id: "life-finance-5-housing-and-family",
@@ -122,8 +117,7 @@ const seriesGuide = {
         question: "What should I calculate before moving or starting a family?",
         topics:
           "Renting and buying · Korean jeonse deposits · Total housing costs · Contracts and shared budgets",
-        exercise:
-          "Separate upfront and recurring housing costs and budget for a life change",
+        exercise: "Separate upfront and recurring housing costs and budget for a life change",
       },
       {
         id: "life-finance-6-insurance-and-protection",
@@ -139,8 +133,7 @@ const seriesGuide = {
         question: "When will I need this money, and how much loss can I bear?",
         topics:
           "Stocks, bonds, and funds · Risk and return · Diversification · Fees and investment scams",
-        exercise:
-          "Write down goals by time horizon and the losses you could tolerate",
+        exercise: "Write down goals by time horizon and the losses you could tolerate",
       },
       {
         id: "life-finance-8-taxes-and-retirement",
@@ -148,8 +141,7 @@ const seriesGuide = {
         question: "What will pay for life when my work changes or I retire?",
         topics:
           "Tax basics · Public, workplace, and personal pensions · Retirement cash flow · Regular reviews",
-        exercise:
-          "Map future expenses and income sources and set an annual review checklist",
+        exercise: "Map future expenses and income sources and set an annual review checklist",
       },
     ],
     exercise: "Put it into practice",

@@ -1,6 +1,10 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
+    "module": "ESNext",
+    "isolatedModules": true,
+    // TanStack Start needs to elide imports that are only used on the server.
+    "verbatimModuleSyntax": false,
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "incremental": true,
     "types": ["node", "vite-plus/client"]

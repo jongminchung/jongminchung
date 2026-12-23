@@ -19,9 +19,7 @@ const diagramRoot = resolve(targetRoot, "diagrams");
 const generatedRoot = resolve(appRoot, "generated");
 
 interface ExcalidrawExporter {
-  exportToSvg(
-    options: Readonly<Record<string, unknown>>,
-  ): Promise<SVGSVGElement>;
+  exportToSvg(options: Readonly<Record<string, unknown>>): Promise<SVGSVGElement>;
 }
 
 interface GeneratedScene {
@@ -77,9 +75,7 @@ async function loadExporter(): Promise<ExcalidrawExporter> {
     outfile: bundlePath,
     platform: "node",
   });
-  return (await import(
-    `${bundlePath}?cache=${Date.now()}`
-  )) as ExcalidrawExporter;
+  return (await import(`${bundlePath}?cache=${Date.now()}`)) as ExcalidrawExporter;
 }
 
 async function collectScenes(): Promise<readonly GeneratedScene[]> {
@@ -119,10 +115,7 @@ async function writeScene(
   scene: GeneratedScene,
   theme: "light" | "dark",
 ): Promise<void> {
-  const parsed: ExcalidrawScene = parseExcalidrawSource(
-    scene.source,
-    scene.sourceName,
-  );
+  const parsed: ExcalidrawScene = parseExcalidrawSource(scene.source, scene.sourceName);
   const svg = await exporter.exportToSvg({
     appState: {
       ...parsed.appState,
@@ -135,11 +128,7 @@ async function writeScene(
     files: parsed.files,
     skipInliningFonts: true,
   });
-  await writeFile(
-    resolve(diagramRoot, `${scene.id}.${theme}.svg`),
-    svg.outerHTML,
-    "utf8",
-  );
+  await writeFile(resolve(diagramRoot, `${scene.id}.${theme}.svg`), svg.outerHTML, "utf8");
 }
 
 /** Excalidraw 원본과 MDX fence에서 정적 SVG를 생성함 */
@@ -162,11 +151,7 @@ export async function prepareExcalidrawAssets(): Promise<number> {
   }));
   const manifestJson = `${JSON.stringify(manifest, null, 2)}\n`;
   await writeFile(resolve(targetRoot, "manifest.json"), manifestJson, "utf8");
-  await writeFile(
-    resolve(generatedRoot, "excalidraw-manifest.json"),
-    manifestJson,
-    "utf8",
-  );
+  await writeFile(resolve(generatedRoot, "excalidraw-manifest.json"), manifestJson, "utf8");
   return scenes.length;
 }
 

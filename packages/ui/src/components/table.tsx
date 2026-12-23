@@ -7,12 +7,9 @@ function Table({
   containerProps,
   ...props
 }: React.ComponentProps<"table"> & {
-  containerProps?: React.ComponentProps<"div"> & {
-    [key: `data-${string}`]: string;
-  };
+  containerProps?: React.ComponentProps<"div"> & { [key: `data-${string}`]: string };
 }) {
-  const { className: containerClassName, ...containerAttributes } =
-    containerProps ?? {};
+  const { className: containerClassName, ...containerAttributes } = containerProps ?? {};
   return (
     <div
       data-slot="table-container"
@@ -30,13 +27,7 @@ function Table({
 
 /** `TableHeader` UI 컴포넌트를 렌더링함 */
 function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
-  return (
-    <thead
-      data-slot="table-header"
-      className={cn("[&_tr]:border-b", className)}
-      {...props}
-    />
-  );
+  return <thead data-slot="table-header" className={cn("[&_tr]:border-b", className)} {...props} />;
 }
 
 /** `TableBody` UI 컴포넌트를 렌더링함 */
@@ -55,10 +46,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
   return (
     <tfoot
       data-slot="table-footer"
-      className={cn(
-        "border-t bg-muted/50 font-medium [&>tr]:last:border-b-0",
-        className,
-      )}
+      className={cn("border-t bg-muted/50 font-medium [&>tr]:last:border-b-0", className)}
       {...props}
     />
   );
@@ -97,20 +85,14 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
   return (
     <td
       data-slot="table-cell"
-      className={cn(
-        "p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0",
-        className,
-      )}
+      className={cn("p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0", className)}
       {...props}
     />
   );
 }
 
 /** `TableCaption` UI 컴포넌트를 렌더링함 */
-function TableCaption({
-  className,
-  ...props
-}: React.ComponentProps<"caption">) {
+function TableCaption({ className, ...props }: React.ComponentProps<"caption">) {
   return (
     <caption
       data-slot="table-caption"
@@ -120,13 +102,4 @@ function TableCaption({
   );
 }
 
-export {
-  Table,
-  TableHeader,
-  TableBody,
-  TableFooter,
-  TableHead,
-  TableRow,
-  TableCell,
-  TableCaption,
-};
+export { Table, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableCell, TableCaption };

@@ -13,12 +13,8 @@ export default function InvestmentCodeBlockFixture(): React.JSX.Element {
       <DocsCodeBlock data-line-numbers title="analysis.ts">
         <code>
           <span className="line">const marginOfSafety = 0.3;</span>
-          <span className="line">
-            const estimatedValue = cashFlow / discountRate;
-          </span>
-          <span className="line">
-            const entryPrice = estimatedValue * (1 - marginOfSafety);
-          </span>
+          <span className="line">const estimatedValue = cashFlow / discountRate;</span>
+          <span className="line">const entryPrice = estimatedValue * (1 - marginOfSafety);</span>
         </code>
       </DocsCodeBlock>
     </main>

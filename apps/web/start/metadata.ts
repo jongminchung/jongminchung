@@ -1,6 +1,4 @@
-type Image =
-  | string
-  | { url: string; width?: number; height?: number; alt?: string };
+type Image = string | { url: string; width?: number; height?: number; alt?: string };
 type Social = {
   title?: string;
   description?: string;
@@ -43,19 +41,12 @@ export function pageHead(origin: string, defaults: Metadata, page: Metadata) {
   const values = { ...defaults, ...page };
   const title =
     typeof values.title === "string"
-      ? page.title &&
-        typeof defaults.title === "object" &&
-        "template" in defaults.title
+      ? page.title && typeof defaults.title === "object" && "template" in defaults.title
         ? defaults.title.template.replace("%s", values.title)
         : values.title
-      : values.title &&
-        ("absolute" in values.title
-          ? values.title.absolute
-          : values.title.default);
+      : values.title && ("absolute" in values.title ? values.title.absolute : values.title.default);
   const meta: Array<
-    | { title: string }
-    | { name: string; content: string }
-    | { property: string; content: string }
+    { title: string } | { name: string; content: string } | { property: string; content: string }
   > = [];
   const links: Array<{
     rel: string;
@@ -82,8 +73,7 @@ export function pageHead(origin: string, defaults: Metadata, page: Metadata) {
     );
   }
   const { alternates, openGraph, twitter } = values;
-  if (alternates?.canonical)
-    links.push({ rel: "canonical", href: absolute(alternates.canonical) });
+  if (alternates?.canonical) links.push({ rel: "canonical", href: absolute(alternates.canonical) });
   for (const [hrefLang, href] of Object.entries(alternates?.languages ?? {})) {
     links.push({ rel: "alternate", hrefLang, href: absolute(href) });
   }
@@ -98,18 +88,13 @@ export function pageHead(origin: string, defaults: Metadata, page: Metadata) {
     property("og:site_name", openGraph.siteName);
     property("og:url", openGraph.url && absolute(openGraph.url));
     property("og:locale", openGraph.locale);
-    for (const locale of openGraph.alternateLocale ?? [])
-      property("og:locale:alternate", locale);
+    for (const locale of openGraph.alternateLocale ?? []) property("og:locale:alternate", locale);
     property("article:published_time", openGraph.publishedTime);
     property("article:modified_time", openGraph.modifiedTime);
-    for (const author of openGraph.authors ?? [])
-      property("article:author", author);
+    for (const author of openGraph.authors ?? []) property("article:author", author);
     for (const tag of openGraph.tags ?? []) property("article:tag", tag);
     for (const image of openGraph.images ?? []) {
-      property(
-        "og:image",
-        absolute(typeof image === "string" ? image : image.url),
-      );
+      property("og:image", absolute(typeof image === "string" ? image : image.url));
       if (typeof image === "object") {
         property("og:image:width", image.width?.toString());
         property("og:image:height", image.height?.toString());
@@ -125,10 +110,7 @@ export function pageHead(origin: string, defaults: Metadata, page: Metadata) {
       twitter.description ?? openGraph?.description ?? values.description,
     );
     for (const image of twitter.images ?? []) {
-      name(
-        "twitter:image",
-        absolute(typeof image === "string" ? image : image.url),
-      );
+      name("twitter:image", absolute(typeof image === "string" ? image : image.url));
       if (typeof image === "object") name("twitter:image:alt", image.alt);
     }
   }

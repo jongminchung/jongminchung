@@ -1,15 +1,10 @@
 import type { Locale } from "../content-contracts.ts";
-import type {
-  InvestmentNoteManifestEntry,
-  InvestmentSourceKind,
-} from "./content.ts";
+import type { InvestmentNoteManifestEntry, InvestmentSourceKind } from "./content.ts";
 import { investmentSeriesSlug } from "./routing.ts";
 import { loadInvestmentContent, readInvestmentNotes } from "./source.ts";
 
 /** `getInvestmentNotes` 데이터를 조회함 */
-export function getInvestmentNotes(
-  locale: Locale,
-): readonly InvestmentNoteManifestEntry[] {
+export function getInvestmentNotes(locale: Locale): readonly InvestmentNoteManifestEntry[] {
   return publishedInvestmentNotes(readInvestmentNotes(), locale);
 }
 
@@ -22,10 +17,7 @@ export function getNotesBySource(
 }
 
 /** `getNotesByTag` tag에 속한 공개 투자 노트를 반환함 */
-export function getNotesByTag(
-  locale: Locale,
-  tag: string,
-): readonly InvestmentNoteManifestEntry[] {
+export function getNotesByTag(locale: Locale, tag: string): readonly InvestmentNoteManifestEntry[] {
   return getInvestmentNotes(locale).filter((note) => note.tags.includes(tag));
 }
 
@@ -36,9 +28,7 @@ export function getNotesBySeriesSlug(
 ): readonly InvestmentNoteManifestEntry[] {
   const normalizedSlug = investmentSeriesSlug(slug);
   return getInvestmentNotes(locale).filter(
-    (note) =>
-      note.series !== undefined &&
-      investmentSeriesSlug(note.series) === normalizedSlug,
+    (note) => note.series !== undefined && investmentSeriesSlug(note.series) === normalizedSlug,
   );
 }
 
@@ -52,8 +42,7 @@ export async function loadInvestmentNote(locale: Locale, id: string) {
   const metadata = findInvestmentNote(locale, id);
   if (metadata === null) return null;
   const compiled = await loadInvestmentContent(locale, id);
-  if (compiled === null)
-    throw new Error(`Missing compiled investment note ${locale}/${id}.`);
+  if (compiled === null) throw new Error(`Missing compiled investment note ${locale}/${id}.`);
   return Object.freeze({
     metadata,
     Content: compiled.body,
@@ -66,9 +55,7 @@ function publishedInvestmentNotes(
   notes: readonly InvestmentNoteManifestEntry[],
   locale: Locale,
 ): readonly InvestmentNoteManifestEntry[] {
-  return notes.filter(
-    (note) => note.locale === locale && note.status === "published",
-  );
+  return notes.filter((note) => note.locale === locale && note.status === "published");
 }
 
 /** source 종류에 맞는 투자 노트를 반환함 */

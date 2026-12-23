@@ -43,19 +43,10 @@ export function toSearchItems(
     const pageTitle = plainText(page.content);
     const [type = "Blog", ...breadcrumbs] = page.breadcrumbs ?? [];
     const badge =
-      type === "Blog"
-        ? "Blog"
-        : isDocumentKind(type)
-          ? documentKindLabel(locale, type)
-          : "Docs";
-    const group =
-      breadcrumbs.length === 0 ? copy.resultGroupBlog : breadcrumbs.join(" · ");
+      type === "Blog" ? "Blog" : isDocumentKind(type) ? documentKindLabel(locale, type) : "Docs";
+    const group = breadcrumbs.length === 0 ? copy.resultGroupBlog : breadcrumbs.join(" · ");
     const matchLabel =
-      match.type === "page"
-        ? copy.title
-        : match.type === "heading"
-          ? copy.heading
-          : copy.body;
+      match.type === "page" ? copy.title : match.type === "heading" ? copy.heading : copy.body;
     return {
       href: match.url,
       label: pageTitle,

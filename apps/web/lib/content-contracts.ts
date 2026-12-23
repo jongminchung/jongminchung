@@ -21,10 +21,7 @@ export function uniqueStringArraySchema(
   return (
     options.allowEmpty === true
       ? arraySchema
-      : arraySchema.min(
-          1,
-          `Metadata field "${field}" must be an array of strings.`,
-        )
+      : arraySchema.min(1, `Metadata field "${field}" must be an array of strings.`)
   )
     .transform((values) => values.map((value) => value.trim()))
     .superRefine((values, context) => {
@@ -58,11 +55,7 @@ export const credentialFreeHttpsUrlSchema = z
       });
       return;
     }
-    if (
-      url.protocol !== "https:" ||
-      url.username !== "" ||
-      url.password !== ""
-    ) {
+    if (url.protocol !== "https:" || url.username !== "" || url.password !== "") {
       context.addIssue({
         code: "custom",
         message: "must be a credential-free HTTPS URL.",

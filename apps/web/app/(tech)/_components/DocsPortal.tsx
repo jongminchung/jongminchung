@@ -17,7 +17,7 @@ import {
   getDocsCategory,
   type DocsCategoryId,
 } from "#lib/tech/docs";
-import Link from "#navigation";
+import { Link } from "#navigation";
 
 function CategoryCard({
   locale,
@@ -32,10 +32,7 @@ function CategoryCard({
   const categoryDocuments = documentsForDocsCategory(documents, categoryId);
   const text = getTechMessages(locale).docs;
   return (
-    <Link
-      className="group block rounded-lg no-underline"
-      href={createDocsHref(locale, categoryId)}
-    >
+    <Link className="group block rounded-lg no-underline" href={createDocsHref(locale, categoryId)}>
       <Card className="h-full min-h-[228px] gap-0 border p-6 ring-0 transition-[border-color,background-color] group-hover:border-input group-hover:bg-muted/35 has-data-[slot=card-footer]:pb-6">
         <CardHeader className="gap-0 p-0">
           <div className="flex min-h-6 items-center justify-between gap-4">
@@ -49,9 +46,7 @@ function CategoryCard({
           </CardTitle>
         </CardHeader>
         <CardContent className="p-0 pt-3">
-          <CardDescription className="leading-6">
-            {category.description}
-          </CardDescription>
+          <CardDescription className="leading-6">{category.description}</CardDescription>
         </CardContent>
         <CardFooter className="mt-auto gap-1 border-0 bg-transparent p-0 pt-7">
           {text.explore}
@@ -87,10 +82,7 @@ export function DocsLandingPage({
           {text.description}
         </p>
       </header>
-      <section
-        aria-labelledby="docs-categories"
-        className="mt-14 border-t pt-10"
-      >
+      <section aria-labelledby="docs-categories" className="mt-14 border-t pt-10">
         <h2
           className="mb-5 text-[28px] leading-tight font-semibold tracking-[-.025em]"
           id="docs-categories"
@@ -99,12 +91,7 @@ export function DocsLandingPage({
         </h2>
         <div className="grid grid-cols-2 gap-5 max-[680px]:grid-cols-1">
           {docsCategoryIds.map((id) => (
-            <CategoryCard
-              categoryId={id}
-              documents={documents}
-              key={id}
-              locale={locale}
-            />
+            <CategoryCard categoryId={id} documents={documents} key={id} locale={locale} />
           ))}
         </div>
       </section>

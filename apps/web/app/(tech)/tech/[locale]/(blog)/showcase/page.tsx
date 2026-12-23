@@ -7,9 +7,7 @@ import type { PageProps } from "#start/page-props";
 import { DocsShell } from "#tech-components/DocsShell";
 import { ShowcasePage } from "#tech-components/ShowcasePage";
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/tech/[locale]/showcase">) {
+export async function generateMetadata({ params }: PageProps<"/tech/[locale]/showcase">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const text = getTechMessages(locale).metadata;
@@ -23,18 +21,12 @@ export async function generateMetadata({
   });
 }
 
-export default async function Page({
-  params,
-}: PageProps<"/tech/[locale]/showcase">) {
+export default async function Page({ params }: PageProps<"/tech/[locale]/showcase">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const alternate = alternateLocale(locale);
   return (
-    <DocsShell
-      active="showcase"
-      alternateHref={`/${alternate}/showcase`}
-      locale={locale}
-    >
+    <DocsShell active="showcase" alternateHref={`/${alternate}/showcase`} locale={locale}>
       <ShowcasePage locale={locale} />
     </DocsShell>
   );

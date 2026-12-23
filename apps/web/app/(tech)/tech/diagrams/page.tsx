@@ -1,5 +1,5 @@
 import { listStandaloneExcalidrawAssets } from "#lib/tech/excalidraw-files";
-import Link from "#navigation";
+import { Link } from "#navigation";
 import type { Metadata } from "#start/metadata";
 
 export const metadata: Metadata = {

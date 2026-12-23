@@ -1,8 +1,4 @@
-import {
-  Alert,
-  AlertDescription,
-  AlertTitle,
-} from "@jongminchung/ui/components/alert";
+import { Alert, AlertDescription, AlertTitle } from "@jongminchung/ui/components/alert";
 import {
   Card as CardPrimitive,
   CardContent,
@@ -11,15 +7,9 @@ import {
   CardTitle,
 } from "@jongminchung/ui/components/card";
 import { cn } from "@jongminchung/ui/lib/utils";
-import {
-  CircleCheck,
-  CircleX,
-  Info,
-  Lightbulb,
-  TriangleAlert,
-} from "lucide-react";
+import { CircleCheck, CircleX, Info, Lightbulb, TriangleAlert } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
-import Link from "#navigation";
+import { Link } from "#navigation";
 
 /**
  * Fumadocs UI 16.15.1의 https://fumadocs.dev/docs/ui/components source pattern을 기준으로 함
@@ -46,8 +36,7 @@ export function Callout({
   readonly title?: string;
   readonly type?: CalloutType | "tip" | "warn";
 }) {
-  const normalizedType =
-    type === "tip" ? "info" : type === "warn" ? "warning" : type;
+  const normalizedType = type === "tip" ? "info" : type === "warn" ? "warning" : type;
   const Icon = calloutIcons[normalizedType];
   return (
     <Alert
@@ -89,18 +78,12 @@ export function Step({ children }: { readonly children: ReactNode }) {
 }
 
 /** Fumadocs Cards 패턴의 반응형 문서 카드 목록을 렌더링함 */
-export function Cards({
-  className,
-  ...props
-}: ComponentProps<"div">): React.JSX.Element {
+export function Cards({ className, ...props }: ComponentProps<"div">): React.JSX.Element {
   return (
     <div
       {...props}
       data-docs-cards="true"
-      className={cn(
-        "my-6 grid grid-cols-2 gap-3 max-[680px]:grid-cols-1",
-        className,
-      )}
+      className={cn("my-6 grid grid-cols-2 gap-3 max-[680px]:grid-cols-1", className)}
     />
   );
 }
@@ -123,13 +106,9 @@ export function Card({
         <CardTitle>
           <h3 className="m-0">{title}</h3>
         </CardTitle>
-        {description === undefined ? null : (
-          <CardDescription>{description}</CardDescription>
-        )}
+        {description === undefined ? null : <CardDescription>{description}</CardDescription>}
       </CardHeader>
-      {children === undefined ? null : (
-        <CardContent className="p-0">{children}</CardContent>
-      )}
+      {children === undefined ? null : <CardContent className="p-0">{children}</CardContent>}
     </CardPrimitive>
   );
   return href === undefined ? (

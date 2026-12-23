@@ -25,17 +25,13 @@ describe("멀티사이트 host와 locale 라우팅", () => {
 
   it("[실패] host를 정규화하고 미등록 host를 거부함", () => {
     expect(normalizeHost("TECH.JAMIE.KR:443")).toBe("tech.jamie.kr");
-    expect(
-      resolveSite(normalizeHost("tech.jamie.kr, ingress.local")),
-    ).toBeNull();
+    expect(resolveSite(normalizeHost("tech.jamie.kr, ingress.local"))).toBeNull();
     expect(resolveSite("unknown.example")).toBeNull();
   });
 
   it("[성공] Vercel이 발급한 배포 hostname만 식별함", () => {
     expect(isVercelDeploymentHost("jongminchung-web.vercel.app")).toBe(true);
-    expect(
-      isVercelDeploymentHost("jongminchung-web-git-docs.vercel.app:443"),
-    ).toBe(true);
+    expect(isVercelDeploymentHost("jongminchung-web-git-docs.vercel.app:443")).toBe(true);
     expect(isVercelDeploymentHost("vercel.app.example.com")).toBe(false);
     expect(isVercelDeploymentHost("tech.jamie.kr")).toBe(false);
   });
@@ -55,9 +51,7 @@ describe("멀티사이트 host와 locale 라우팅", () => {
     expect(parseLocalSiteOverride("test", "tech")).toBeNull();
     expect(parseLocalSiteOverride("development", undefined)).toBeNull();
     expect(parseLocalSiteOverride("development", "invest")).toBe("invest");
-    expect(() => parseLocalSiteOverride("development", "docs")).toThrow(
-      /JAMIE_LOCAL_SITE/u,
-    );
+    expect(() => parseLocalSiteOverride("development", "docs")).toThrow(/JAMIE_LOCAL_SITE/u);
   });
 
   it("[성공] 저장된 locale을 브라우저 언어보다 우선함", () => {
@@ -84,13 +78,9 @@ describe("멀티사이트 host와 locale 라우팅", () => {
   });
 
   it("[성공] 공용 font stylesheet와 source를 자산 경로로 처리함", () => {
-    expect(
-      isSharedAssetPath("/fonts/pretendard-variable/dynamic-subset.css"),
-    ).toBe(true);
-    expect(
-      isSharedAssetPath(
-        "/fonts/pretendard-variable/PretendardVariable.subset.91.woff2",
-      ),
-    ).toBe(true);
+    expect(isSharedAssetPath("/fonts/pretendard-variable/dynamic-subset.css")).toBe(true);
+    expect(isSharedAssetPath("/fonts/pretendard-variable/PretendardVariable.subset.91.woff2")).toBe(
+      true,
+    );
   });
 });

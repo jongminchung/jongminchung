@@ -6,25 +6,21 @@ import { describe, expect, it } from "vite-plus/test";
 const repositoryRoot = resolve(import.meta.dirname, "../../..");
 
 async function readJson(path: string): Promise<Record<string, unknown>> {
-  return JSON.parse(
-    await readFile(resolve(repositoryRoot, path), "utf8"),
-  ) as Record<string, unknown>;
+  return JSON.parse(await readFile(resolve(repositoryRoot, path), "utf8")) as Record<
+    string,
+    unknown
+  >;
 }
 
 async function sourceFiles(pattern: string): Promise<string[]> {
   const files: string[] = [];
-  for await (const file of glob(pattern, { cwd: repositoryRoot }))
-    files.push(file);
+  for await (const file of glob(pattern, { cwd: repositoryRoot })) files.push(file);
   return files.toSorted();
 }
 
 describe("공유 UI architecture 계약", () => {
   it("공유 UI가 Base UI 기반 shadcn 소스와 설정을 소유함", async () => {
-    const paths = [
-      "package.json",
-      "packages/ui/package.json",
-      "apps/web/package.json",
-    ];
+    const paths = ["package.json", "packages/ui/package.json", "apps/web/package.json"];
     const manifests = await Promise.all(paths.map(readJson));
     expect(manifests[1]?.dependencies).toHaveProperty("@base-ui/react");
     expect(manifests[1]?.dependencies).toHaveProperty("cmdk");
@@ -32,9 +28,7 @@ describe("공유 UI architecture 계약", () => {
     for (const manifest of manifests) {
       for (const group of [manifest.dependencies, manifest.devDependencies]) {
         const names = Object.keys(group ?? {});
-        expect(
-          names.filter((name) => /^@(?:mui|material-ui|emotion)\//u.test(name)),
-        ).toEqual([]);
+        expect(names.filter((name) => /^@(?:mui|material-ui|emotion)\//u.test(name))).toEqual([]);
       }
     }
 
@@ -54,10 +48,7 @@ describe("공유 UI architecture 계약", () => {
   });
 
   it("루트와 workspace는 ESM 패키지로 선언함", async () => {
-    const paths = [
-      "package.json",
-      ...(await sourceFiles("{apps,packages}/*/package.json")),
-    ];
+    const paths = ["package.json", ...(await sourceFiles("{apps,packages}/*/package.json"))];
     for (const path of paths) {
       const manifest = await readJson(path);
       expect(manifest.type, path).toBe("module");
@@ -104,22 +95,15 @@ describe("공유 UI architecture 계약", () => {
 
 // manifest와 편집기가 서로 다른 경로를 가리키는 변경을 막음.
 it("모든 UI 공개 source 경로를 TypeScript에서 해석함", async () => {
-  const command = spawnSync(
-    "vp",
-    ["exec", "tsc", "--showConfig", "-p", "tsconfig.json"],
-    {
-      cwd: repositoryRoot,
-    },
-  );
+  const command = spawnSync("vp", ["exec", "tsc", "--showConfig", "-p", "tsconfig.json"], {
+    cwd: repositoryRoot,
+  });
   expect(command.status, command.stderr.toString()).toBe(0);
   const config = JSON.parse(command.stdout.toString()) as {
     compilerOptions: { paths: Record<string, string[]> };
   };
   const manifest = await readJson("packages/ui/package.json");
-  const exports = manifest.exports as Record<
-    string,
-    string | { source: string }
-  >;
+  const exports = manifest.exports as Record<string, string | { source: string }>;
   for (const [subpath, target] of Object.entries(exports)) {
     if (subpath === "./package.json") continue;
     const source = typeof target === "string" ? target : target.source;
@@ -134,8 +118,7 @@ it("모든 UI 공개 source 경로를 TypeScript에서 해석함", async () => {
 });
 
 // 앱의 제품 표현 selector만 금지한다. 공용 primitive의 상태·size API는 유지한다.
-const productVariantSelector =
-  /(?:data-\[variant\s*=|\[data-variant(?:\s*=|\]))/u;
+const productVariantSelector = /(?:data-\[variant\s*=|\[data-variant(?:\s*=|\]))/u;
 
 it.each([
   ["data-[variant=engineering]:p-4", true],
@@ -149,9 +132,7 @@ it.each([
 });
 
 it("앱에서 제품별 data-variant 스타일을 다시 도입하지 않음", async () => {
-  const files = await sourceFiles(
-    "apps/*/{app,components,src}/**/*.{ts,tsx,css}",
-  );
+  const files = await sourceFiles("apps/*/{app,components,src}/**/*.{ts,tsx,css}");
   const violations = await Promise.all(
     files
       .filter((file) => !/\.(?:test|spec)\.[cm]?[jt]sx?$/u.test(file))

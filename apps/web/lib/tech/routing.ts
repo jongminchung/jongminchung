@@ -1,8 +1,4 @@
-import {
-  createDocsPageHref,
-  type DocsArea,
-  type Locale,
-} from "../content-model.ts";
+import { createDocsPageHref, type DocsArea, type Locale } from "../content-model.ts";
 
 export const legacyDocsSeriesIds = [
   "cilium-gateway-api",
@@ -37,28 +33,18 @@ const legacyVscodeArticles: Readonly<Record<string, string>> = {
 export const legacyVscodeArticleIds = Object.keys(legacyVscodeArticles);
 
 /** 이전 VS Code 블로그 주소를 Docs의 canonical 주소로 연결함 */
-export function legacyVscodeArticleHref(
-  locale: Locale,
-  id: string,
-): string | null {
-  const slug = Object.hasOwn(legacyVscodeArticles, id)
-    ? legacyVscodeArticles[id]
-    : undefined;
+export function legacyVscodeArticleHref(locale: Locale, id: string): string | null {
+  const slug = Object.hasOwn(legacyVscodeArticles, id) ? legacyVscodeArticles[id] : undefined;
   return slug === undefined ? null : createDocsPageHref(locale, "vscode", slug);
 }
 
 /** 해체된 Docs Series 식별자를 판별함 */
-export function isLegacyDocsSeriesId(
-  value: string,
-): value is LegacyDocsSeriesId {
+export function isLegacyDocsSeriesId(value: string): value is LegacyDocsSeriesId {
   return legacyDocsSeriesIds.includes(value as LegacyDocsSeriesId);
 }
 
 /** 과거 Series URL의 단일 308 목적지를 반환함 */
-export function docsOverviewForSeries(
-  locale: Locale,
-  series: LegacyDocsSeriesId,
-): string {
+export function docsOverviewForSeries(locale: Locale, series: LegacyDocsSeriesId): string {
   const [area, slug] = docsOverviewByLegacySeries[series];
   return createDocsPageHref(locale, area, slug);
 }

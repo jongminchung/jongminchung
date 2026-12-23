@@ -34,12 +34,12 @@ describe("Tech code block", () => {
   it("[성공] 문서에서 복사를 명시적으로 끌 수 있음", () => {
     const html = renderToStaticMarkup(
       <DocsCodeBlock allowCopy={false}>
-        <code>pnpm run build</code>
+        <code>vp run build</code>
       </DocsCodeBlock>,
     );
 
     expect(html).not.toContain('<span class="sr-only">Copy Text</span>');
-    expect(html).toContain("pnpm run build");
+    expect(html).toContain("vp run build");
   });
 
   it("[성공] 호출자가 다른 스타일을 전달해도 코드 타이포 리듬을 보존함", () => {
@@ -55,7 +55,7 @@ describe("Tech code block", () => {
           },
         }}
       >
-        <code>pnpm run test</code>
+        <code>vp run test</code>
       </DocsCodeBlock>,
     );
 

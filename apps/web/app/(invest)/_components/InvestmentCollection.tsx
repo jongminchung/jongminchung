@@ -1,9 +1,6 @@
 import { EditorialIndex } from "#components/EditorialIndex";
 import { StructuredData } from "#components/StructuredData";
-import {
-  parseEditorialQuery,
-  type EditorialSearchParams,
-} from "#lib/editorial";
+import { parseEditorialQuery, type EditorialSearchParams } from "#lib/editorial";
 import { toInvestmentEditorialItem } from "#lib/editorial-adapters";
 import type { InvestmentNoteManifestEntry } from "#lib/invest/content";
 import { getInvestmentMessages } from "#lib/invest/copy";

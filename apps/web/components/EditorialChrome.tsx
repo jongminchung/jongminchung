@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Link from "#navigation";
+import { Link } from "#navigation";
 import { EditorialMobileNavigation } from "./EditorialMobileNavigation";
 import {
   EditorialNavigationMenu,
@@ -149,9 +149,7 @@ export function EditorialFooter({
           </ul>
         </section>
       ))}
-      <p className="col-span-full m-0 border-t pt-4 max-[640px]:col-auto">
-        {note}
-      </p>
+      <p className="col-span-full m-0 border-t pt-4 max-[640px]:col-auto">{note}</p>
     </footer>
   );
 }

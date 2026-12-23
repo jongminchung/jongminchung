@@ -1,9 +1,6 @@
-import Image, { type ImageProps } from "#image";
+import { Image, type ImageProps } from "#image";
 
-type EditorialImageProps = Omit<
-  ImageProps,
-  "fetchPriority" | "loading" | "preload"
-> &
+type EditorialImageProps = Omit<ImageProps, "fetchPriority" | "loading" | "preload"> &
   Readonly<{
     eager?: boolean;
   }>;

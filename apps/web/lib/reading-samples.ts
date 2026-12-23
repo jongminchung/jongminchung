@@ -19,12 +19,10 @@ export async function getReadingSamples(locale: Locale) {
       const entry = readingSamples.find(
         (sample) => sample.info.path === `${locale}/${feature}.mdx`,
       );
-      if (!entry)
-        throw new Error(`Missing reading sample: ${locale}/${feature}`);
+      if (!entry) throw new Error(`Missing reading sample: ${locale}/${feature}`);
       const content = await entry.load();
       const source = content._exports.readingSource;
-      if (typeof source !== "string")
-        throw new Error(`Missing MDX source: ${entry.info.path}`);
+      if (typeof source !== "string") throw new Error(`Missing MDX source: ${entry.info.path}`);
       return {
         feature,
         title: entry.title,

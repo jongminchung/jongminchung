@@ -10,9 +10,7 @@ function PreviewCard({ ...props }: PreviewCardPrimitive.Root.Props) {
 
 /** `PreviewCardTrigger` UI 컴포넌트를 렌더링함 */
 function PreviewCardTrigger({ ...props }: PreviewCardPrimitive.Trigger.Props) {
-  return (
-    <PreviewCardPrimitive.Trigger data-slot="preview-card-trigger" {...props} />
-  );
+  return <PreviewCardPrimitive.Trigger data-slot="preview-card-trigger" {...props} />;
 }
 
 /** `PreviewCardContent` UI 컴포넌트를 렌더링함 */

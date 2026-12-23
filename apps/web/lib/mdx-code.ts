@@ -13,14 +13,12 @@ export type MdxCodeBlock =
   | Readonly<{ kind: "excalidraw"; source: string }>;
 
 function codeText(value: unknown): string {
-  if (typeof value === "string" || typeof value === "number")
-    return String(value);
+  if (typeof value === "string" || typeof value === "number") return String(value);
   if (Array.isArray(value)) return value.map(codeText).join("");
   if (typeof value !== "object" || value === null) return "";
   if (!("props" in value)) return "";
   const props = value.props;
-  if (typeof props !== "object" || props === null || !("children" in props))
-    return "";
+  if (typeof props !== "object" || props === null || !("children" in props)) return "";
   return codeText(props.children);
 }
 

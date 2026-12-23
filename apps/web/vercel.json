@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "pnpm run build",
+  "buildCommand": "cd ../.. && PATH=\"$PWD/node_modules/.bin:$PATH\" vp run @jongminchung/web#build",
   "framework": "tanstack-start",
-  "installCommand": "npx --yes pnpm@12.23.0 install --frozen-lockfile"
+  "installCommand": "cd ../.. && npm exec --yes --package=vite-plus@1.7.0 -- vp install --frozen-lockfile"
 }

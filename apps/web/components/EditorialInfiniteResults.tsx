@@ -10,7 +10,7 @@ import {
   useTransition,
 } from "react";
 import type { EditorialItem, paginateEditorialItems } from "#lib/editorial";
-import Link from "#navigation";
+import { Link } from "#navigation";
 import { EditorialCard } from "./EditorialCard";
 
 export interface EditorialInfiniteResultsProps {
@@ -52,14 +52,9 @@ export function EditorialInfiniteResults({
   useEffect(() => {
     if (loadedLocation === null || navigationPendingRef.current) return;
     const current = new URL(window.location.href);
-    if (`${current.pathname}${current.search}` !== loadedLocation.source)
-      return;
+    if (`${current.pathname}${current.search}` !== loadedLocation.source) return;
     // 목록 렌더가 커밋된 뒤 동기화하여 진행 중인 브라우저 탐색을 취소하지 않음.
-    window.history.replaceState(
-      null,
-      "",
-      `${loadedLocation.destination}${current.hash}`,
-    );
+    window.history.replaceState(null, "", `${loadedLocation.destination}${current.hash}`);
   }, [loadedLocation]);
 
   async function loadMore(): Promise<void> {
@@ -74,20 +69,15 @@ export function EditorialInfiniteResults({
       const endpoint = new URL(destination);
       endpoint.pathname = `${endpoint.pathname}/articles`;
       const response = await fetch(endpoint, { signal: controller.signal });
-      if (!response.ok)
-        throw new Error(`Article request failed: ${response.status}`);
-      const page = (await response.json()) as ReturnType<
-        typeof paginateEditorialItems
-      >;
+      if (!response.ok) throw new Error(`Article request failed: ${response.status}`);
+      const page = (await response.json()) as ReturnType<typeof paginateEditorialItems>;
       if (controller.signal.aborted || navigationPendingRef.current) return;
       const loadedHref = `${destination.pathname}${destination.search}`;
       destination.searchParams.set("page", String(page.page + 1));
       startTransition(() => {
         setItems((previous) => [...previous, ...page.items]);
         setLoadedLocation({ source, destination: loadedHref });
-        setNextHref(
-          page.hasMore ? `${destination.pathname}${destination.search}` : null,
-        );
+        setNextHref(page.hasMore ? `${destination.pathname}${destination.search}` : null);
       });
     } catch {
       if (!controller.signal.aborted) setFailed(true);
@@ -104,12 +94,7 @@ export function EditorialInfiniteResults({
   });
   useEffect(() => {
     const sentinel = sentinelRef.current;
-    if (
-      nextHref === null ||
-      failed ||
-      sentinel === null ||
-      !("IntersectionObserver" in window)
-    )
+    if (nextHref === null || failed || sentinel === null || !("IntersectionObserver" in window))
       return;
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -163,8 +148,7 @@ export function EditorialInfiniteResults({
     }
 
     document.addEventListener("click", preserveNavigation, true);
-    return () =>
-      document.removeEventListener("click", preserveNavigation, true);
+    return () => document.removeEventListener("click", preserveNavigation, true);
   }, []);
 
   return (
@@ -211,10 +195,7 @@ export function EditorialInfiniteResults({
             {loadMoreLabel}
           </Link>
         ) : (
-          <span
-            className="font-mono text-caption text-muted-foreground"
-            role="status"
-          >
+          <span className="font-mono text-caption text-muted-foreground" role="status">
             {endLabel}
           </span>
         )}

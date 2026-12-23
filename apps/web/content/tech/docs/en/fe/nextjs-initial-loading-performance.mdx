@@ -128,8 +128,8 @@ The shared dynamic subset stylesheet is `59,318 bytes` decoded and about `14.7 K
 Initial JavaScript decoded in the same navigation is `673,144 bytes` for Home, `1,024,160 bytes` for Tech, and `823,237 bytes` for Invest. Network transfer is `212,202`, `336,306`, and `263,502 bytes`, respectively. `initial-transfer-budget.json` keeps independent transfer and decoded caps to catch wider client boundaries without confusing compressed network cost with parse input.
 
 ```bash
-pnpm --filter @jongminchung/web run build
-pnpm --filter @jongminchung/web exec playwright test app/initial-transfer.e2e.test.ts --project tech-chromium
+vp run @jongminchung/web#build
+vp exec --filter @jongminchung/web playwright test app/initial-transfer.e2e.test.ts --project tech-chromium
 ```
 
 ## Completion criteria

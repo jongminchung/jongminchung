@@ -18,33 +18,25 @@ export async function expectNoHorizontalOverflow(page: Page): Promise<void> {
           .map((element) => {
             const identifier = element.id
               ? `#${element.id}`
-              : [element.tagName.toLowerCase(), ...element.classList]
-                  .slice(0, 4)
-                  .join(".");
+              : [element.tagName.toLowerCase(), ...element.classList].slice(0, 4).join(".");
             const bounds = element.getBoundingClientRect();
             return `${identifier} (${Math.round(bounds.left)}..${Math.round(bounds.right)})`;
           });
 
-        return [
-          `document (${root.clientWidth}..${root.scrollWidth})`,
-          ...offenders,
-        ];
+        return [`document (${root.clientWidth}..${root.scrollWidth})`, ...offenders];
       }),
     )
     .toEqual([]);
 }
 
 /** 요소가 viewport 안에서 독립적인 가로 스크롤 영역을 제공하는지 검증함 */
-export async function expectContainedHorizontalScroller(
-  locator: Locator,
-): Promise<void> {
+export async function expectContainedHorizontalScroller(locator: Locator): Promise<void> {
   await expect
     .poll(() =>
       locator.evaluate((element) => ({
         contained:
           element.getBoundingClientRect().left >= 0 &&
-          element.getBoundingClientRect().right <=
-            document.documentElement.clientWidth,
+          element.getBoundingClientRect().right <= document.documentElement.clientWidth,
         scrollable: element.scrollWidth > element.clientWidth,
       })),
     )
@@ -52,10 +44,7 @@ export async function expectContainedHorizontalScroller(
 }
 
 /** 시각 비교 전에 font와 현재 viewport 이미지를 안정화하고 스냅샷을 검증함 */
-export async function expectPageToMatchScreenshot(
-  page: Page,
-  snapshotName: string,
-): Promise<void> {
+export async function expectPageToMatchScreenshot(page: Page, snapshotName: string): Promise<void> {
   await page.evaluate(async () => {
     await document.fonts.ready;
     const viewportImages = [...document.images].filter((image) => {
@@ -67,9 +56,7 @@ export async function expectPageToMatchScreenshot(
         bounds.left < window.innerWidth
       );
     });
-    await Promise.all(
-      viewportImages.map((image) => image.decode().catch(() => undefined)),
-    );
+    await Promise.all(viewportImages.map((image) => image.decode().catch(() => undefined)));
   });
   await expect(page).toHaveScreenshot(snapshotName, { timeout: 30_000 });
 }
@@ -86,8 +73,6 @@ export async function expectNoAccessibilityViolations(
   expect(
     impacts === undefined
       ? violations
-      : violations.filter((violation) =>
-          impacts.includes(violation.impact ?? ""),
-        ),
+      : violations.filter((violation) => impacts.includes(violation.impact ?? "")),
   ).toEqual([]);
 }

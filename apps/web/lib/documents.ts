@@ -8,11 +8,7 @@ import {
   type DocsPageManifestEntry,
   type Locale,
 } from "./content-model.ts";
-import {
-  loadBlogContent,
-  loadDocsContent,
-  readTechContentSnapshot,
-} from "./content-repository.ts";
+import { loadBlogContent, loadDocsContent, readTechContentSnapshot } from "./content-repository.ts";
 
 export interface LoadedDocument {
   readonly metadata: ContentManifestEntry;
@@ -24,9 +20,7 @@ export interface LoadedDocument {
 }
 
 /** validation·evidence용 전체 source 문서를 반환함 */
-export async function getSourceDocuments(): Promise<
-  readonly ContentManifestEntry[]
-> {
+export async function getSourceDocuments(): Promise<readonly ContentManifestEntry[]> {
   return readTechContentSnapshot().sourceTech.documents;
 }
 
@@ -36,16 +30,12 @@ export async function getDocuments(): Promise<readonly ContentManifestEntry[]> {
 }
 
 /** 전체 Blog 글을 반환함 */
-export async function getBlogPosts(): Promise<
-  readonly BlogPostManifestEntry[]
-> {
+export async function getBlogPosts(): Promise<readonly BlogPostManifestEntry[]> {
   return readTechContentSnapshot().publishedTech.blogPosts;
 }
 
 /** 전체 Docs 페이지를 반환함 */
-export async function getDocsPages(): Promise<
-  readonly DocsPageManifestEntry[]
-> {
+export async function getDocsPages(): Promise<readonly DocsPageManifestEntry[]> {
   return readTechContentSnapshot().publishedTech.docsPages;
 }
 
@@ -67,20 +57,15 @@ export async function getLocalizedDocsPages(locale: Locale) {
 export async function findDocument(locale: string, id: string) {
   if (!isLocale(locale)) return null;
   return (
-    (await getDocuments()).find(
-      (document) => document.locale === locale && document.id === id,
-    ) ?? null
+    (await getDocuments()).find((document) => document.locale === locale && document.id === id) ??
+    null
   );
 }
 
 /** locale과 ID로 Blog 글만 조회함 */
 export async function findBlogPost(locale: string, id: string) {
   if (!isLocale(locale)) return null;
-  return (
-    (await getBlogPosts()).find(
-      (post) => post.locale === locale && post.id === id,
-    ) ?? null
-  );
+  return (await getBlogPosts()).find((post) => post.locale === locale && post.id === id) ?? null;
 }
 
 /** locale과 route slugs로 Docs 페이지만 조회함 */
@@ -101,10 +86,7 @@ function countSharedTags(
   right: Pick<ContentManifestEntry, "tags">,
 ): number {
   const rightTags = new Set(right.tags);
-  return left.tags.reduce(
-    (count, tag) => count + (rightTags.has(tag) ? 1 : 0),
-    0,
-  );
+  return left.tags.reduce((count, tag) => count + (rightTags.has(tag) ? 1 : 0), 0);
 }
 
 /** `rankRelatedDocuments` 결과를 계산함 */
@@ -135,9 +117,7 @@ export function rankRelatedDocuments(
           sharedTags,
           sameSeries,
           orderDistance: sameSeries
-            ? Math.abs(
-                (candidate.seriesOrder ?? 0) - (current.seriesOrder ?? 0),
-              )
+            ? Math.abs((candidate.seriesOrder ?? 0) - (current.seriesOrder ?? 0))
             : Number.POSITIVE_INFINITY,
         },
       ];
@@ -155,18 +135,9 @@ export function rankRelatedDocuments(
 }
 
 /** `getRelatedDocuments` 데이터를 조회함 */
-export async function getRelatedDocuments(
-  locale: Locale,
-  id: string,
-  limit = 3,
-) {
-  const [current, documents] = await Promise.all([
-    findDocument(locale, id),
-    getDocuments(),
-  ]);
-  return current === null
-    ? []
-    : rankRelatedDocuments(current, documents, limit);
+export async function getRelatedDocuments(locale: Locale, id: string, limit = 3) {
+  const [current, documents] = await Promise.all([findDocument(locale, id), getDocuments()]);
+  return current === null ? [] : rankRelatedDocuments(current, documents, limit);
 }
 
 /** `loadDocument` 데이터를 조회함 */
@@ -190,8 +161,7 @@ export async function loadDocument(locale: Locale, id: string) {
       : loadDocsContent(locale, [...metadata.slugs]),
     getRelatedDocuments(locale, id),
   ]);
-  if (ContentModule === null)
-    throw new Error(`Missing compiled content for ${locale}/${id}.`);
+  if (ContentModule === null) throw new Error(`Missing compiled content for ${locale}/${id}.`);
   const index = seriesDocuments.findIndex((document) => document.id === id);
   return Object.freeze({
     metadata,
@@ -219,9 +189,7 @@ export async function loadDocsPage(locale: Locale, slugs: readonly string[]) {
   if (page === null) return null;
   const ContentModule = await loadDocsContent(locale, [...slugs]);
   if (ContentModule === null)
-    throw new Error(
-      `Missing compiled docs content for ${locale}/${slugs.join("/")}.`,
-    );
+    throw new Error(`Missing compiled docs content for ${locale}/${slugs.join("/")}.`);
   return Object.freeze({
     metadata: page,
     Content: ContentModule.body,

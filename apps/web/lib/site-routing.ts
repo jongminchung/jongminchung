@@ -29,8 +29,7 @@ const developmentHosts: Readonly<Record<string, SiteId>> = {
 };
 
 const loopbackHosts = new Set(["localhost", "127.0.0.1", "::1"]);
-const vercelDeploymentHostPattern =
-  /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.vercel\.app$/u;
+const vercelDeploymentHostPattern = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.vercel\.app$/u;
 
 /** `parseLocalSiteOverride` 개발 환경의 사이트 선택값을 검증함 */
 export function parseLocalSiteOverride(
@@ -60,17 +59,10 @@ export function isVercelDeploymentHost(host: string): boolean {
 }
 
 /** `resolveSite` 공개 기능을 제공함 */
-export function resolveSite(
-  host: string,
-  localSiteOverride: SiteId | null = null,
-): SiteId | null {
-  if (Object.hasOwn(productionHosts, host))
-    return productionHosts[host] ?? null;
-  if (localSiteOverride !== null && loopbackHosts.has(host))
-    return localSiteOverride;
-  return Object.hasOwn(developmentHosts, host)
-    ? (developmentHosts[host] ?? null)
-    : null;
+export function resolveSite(host: string, localSiteOverride: SiteId | null = null): SiteId | null {
+  if (Object.hasOwn(productionHosts, host)) return productionHosts[host] ?? null;
+  if (localSiteOverride !== null && loopbackHosts.has(host)) return localSiteOverride;
+  return Object.hasOwn(developmentHosts, host) ? (developmentHosts[host] ?? null) : null;
 }
 
 /** `localeFromPath` 공개 기능을 제공함 */
@@ -89,38 +81,24 @@ export function selectLocale(
   const preferences = (acceptLanguage ?? "")
     .split(",")
     .map((entry, order) => {
-      const [languageRange = "", ...parameters] = entry
-        .trim()
-        .toLowerCase()
-        .split(";");
+      const [languageRange = "", ...parameters] = entry.trim().toLowerCase().split(";");
       let quality = 1;
       let hasInvalidQuality = false;
       for (const parameter of parameters) {
         if (!/^\s*q\s*=/u.test(parameter)) continue;
-        const match = /^\s*q\s*=\s*(\d(?:\.\d{0,3})?|\.\d{1,3})\s*$/u.exec(
-          parameter,
-        );
+        const match = /^\s*q\s*=\s*(\d(?:\.\d{0,3})?|\.\d{1,3})\s*$/u.exec(parameter);
         if (match === null) {
           hasInvalidQuality = true;
           break;
         }
         quality = Number(match[1]);
       }
-      if (
-        hasInvalidQuality ||
-        !Number.isFinite(quality) ||
-        quality <= 0 ||
-        quality > 1
-      ) {
+      if (hasInvalidQuality || !Number.isFinite(quality) || quality <= 0 || quality > 1) {
         return null;
       }
       const primaryLanguage = languageRange.split("-", 1)[0];
       return {
-        locale: isLocale(primaryLanguage)
-          ? primaryLanguage
-          : languageRange === "*"
-            ? "en"
-            : null,
+        locale: isLocale(primaryLanguage) ? primaryLanguage : languageRange === "*" ? "en" : null,
         order,
         quality,
       };
@@ -134,9 +112,7 @@ export function selectLocale(
         readonly quality: number;
       } => preference !== null && preference.locale !== null,
     )
-    .sort(
-      (left, right) => right.quality - left.quality || left.order - right.order,
-    );
+    .sort((left, right) => right.quality - left.quality || left.order - right.order);
 
   return preferences[0]?.locale ?? "en";
 }
@@ -152,8 +128,6 @@ export function isSharedAssetPath(pathname: string): boolean {
     pathname.startsWith("/assets/") ||
     pathname === "/icon.svg" ||
     pathname.startsWith("/excalidraw-assets/") ||
-    /\.(?:avif|css|excalidraw|gif|ico|jpe?g|mp4|png|svg|webm|webp|woff2?)$/u.test(
-      pathname,
-    )
+    /\.(?:avif|css|excalidraw|gif|ico|jpe?g|mp4|png|svg|webm|webp|woff2?)$/u.test(pathname)
   );
 }

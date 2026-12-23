@@ -1,12 +1,12 @@
 FROM node:26.13.1-alpine AS dependencies
 
 WORKDIR /workspace
-RUN npm install --global pnpm@12.23.0
 COPY . .
-RUN pnpm install --frozen-lockfile
+RUN npm exec --yes --package=vite-plus@1.7.0 -- vp install --frozen-lockfile
 
 FROM dependencies AS builder
-RUN pnpm --filter @jongminchung/web run build
+ENV PATH="/workspace/node_modules/.bin:${PATH}"
+RUN vp run @jongminchung/web#build
 
 FROM node:26.13.1-alpine AS runner
 

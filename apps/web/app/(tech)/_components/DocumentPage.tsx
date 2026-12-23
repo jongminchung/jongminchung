@@ -2,11 +2,7 @@ import { cn } from "@jongminchung/ui/lib/utils";
 import { EditorialArticle } from "#components/EditorialArticle";
 import { EditorialImage } from "#components/EditorialImage";
 import { StructuredData } from "#components/StructuredData";
-import {
-  createTechArticleImageHref,
-  displayTitleFor,
-  type Locale,
-} from "#lib/content-model";
+import { createTechArticleImageHref, displayTitleFor, type Locale } from "#lib/content-model";
 import type { LoadedDocument } from "#lib/documents";
 import { documentOutlineLabelsFor } from "#lib/i18n-messages";
 import { articleProseClassName } from "#lib/mdx-styles";

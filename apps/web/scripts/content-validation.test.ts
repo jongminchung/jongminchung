@@ -1,9 +1,5 @@
 import { describe, expect, test } from "vite-plus/test";
-import type {
-  BlogPostMetadata,
-  DocsPageMetadata,
-  Locale,
-} from "../lib/content-model.ts";
+import type { BlogPostMetadata, DocsPageMetadata, Locale } from "../lib/content-model.ts";
 import {
   validateBlogPosts,
   validateDocsPages,
@@ -117,28 +113,22 @@ describe("Blog·Docs 콘텐츠 계약", () => {
   test("분리된 collection의 완전한 번역 쌍을 허용함", () => {
     expect(() => validateBlogPosts(localizedBlogPosts())).not.toThrow();
     expect(() => validateDocsPages(localizedDocsPages())).not.toThrow();
-    expect(() =>
-      validateTechContent(localizedBlogPosts(), localizedDocsPages()),
-    ).not.toThrow();
+    expect(() => validateTechContent(localizedBlogPosts(), localizedDocsPages())).not.toThrow();
   });
 
   test("새 번역 쌍을 추가해도 콘텐츠 개수를 고정하지 않음", () => {
     const posts = Array.from({ length: 35 }, (_, index) =>
-      (["ko", "en"] as const).map((locale) =>
-        createBlogPost(locale, `post-${index}`),
-      ),
+      (["ko", "en"] as const).map((locale) => createBlogPost(locale, `post-${index}`)),
     ).flat();
     const pages = (["ko", "en"] as const).flatMap((locale) =>
       (["rke2spray", "fe", "be", "k8s", "vscode"] as const).map((area) =>
         createDocsPage(locale, `${area}-article`, { area }),
       ),
     );
-    expect(() =>
-      validateTechContent(posts, pages, { requireAreas: true }),
-    ).not.toThrow();
-    expect(() =>
-      validateTechContent(posts, localizedDocsPages(), { requireAreas: true }),
-    ).toThrow("missing area");
+    expect(() => validateTechContent(posts, pages, { requireAreas: true })).not.toThrow();
+    expect(() => validateTechContent(posts, localizedDocsPages(), { requireAreas: true })).toThrow(
+      "missing area",
+    );
   });
 
   test("공개 문서에서 초안 링크는 거부하고 초안 간 링크는 허용함", () => {
@@ -148,16 +138,10 @@ describe("Blog·Docs 콘텐츠 계약", () => {
     }));
     const posts = localizedBlogPosts().map((post) => ({
       ...post,
-      extractedReferences: [
-        { href: `/${post.metadata.locale}/docs/fe/docs-page#section` },
-      ],
+      extractedReferences: [{ href: `/${post.metadata.locale}/docs/fe/docs-page#section` }],
     }));
-    expect(() => validateTechContent(posts, drafts)).toThrow(
-      "broken internal link",
-    );
-    expect(() =>
-      validateTechContent(posts, localizedDocsPages()),
-    ).not.toThrow();
+    expect(() => validateTechContent(posts, drafts)).toThrow("broken internal link");
+    expect(() => validateTechContent(posts, localizedDocsPages())).not.toThrow();
     expect(() =>
       validateTechContent(
         posts.map((post) => ({
@@ -244,8 +228,7 @@ describe("Blog·Docs 콘텐츠 계약", () => {
 });
 
 describe("투자 노트 계약", () => {
-  const notes = () =>
-    (["ko", "en"] as const).map((locale) => createInvestmentNote(locale));
+  const notes = () => (["ko", "en"] as const).map((locale) => createInvestmentNote(locale));
 
   test("완전한 번역 쌍을 허용하고 경로 오류를 거부함", () => {
     expect(() => validateInvestmentNotes(notes())).not.toThrow();
@@ -262,9 +245,7 @@ describe("투자 노트 계약", () => {
       ...note,
       body: "<SourceSummary>Source</SourceSummary>",
     }));
-    expect(() => validateInvestmentNotes(legacy)).toThrow(
-      "must use ordinary Markdown",
-    );
+    expect(() => validateInvestmentNotes(legacy)).toThrow("must use ordinary Markdown");
     expect(() => validateInvestmentNotes(legacy, false)).not.toThrow();
   });
 });

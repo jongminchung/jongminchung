@@ -20,10 +20,7 @@ export function publishedContentOnly<T extends PublicationMetadata>(
   return Object.freeze(values.filter(isPublishedContent));
 }
 
-function publicNodes(
-  nodes: readonly Node[],
-  publicUrls: ReadonlySet<string>,
-): Node[] {
+function publicNodes(nodes: readonly Node[], publicUrls: ReadonlySet<string>): Node[] {
   const output: Node[] = [];
   for (const node of nodes) {
     if (node.type === "page") {
@@ -36,9 +33,7 @@ function publicNodes(
     }
     const children = publicNodes(node.children, publicUrls);
     const index =
-      node.index !== undefined && publicUrls.has(node.index.url)
-        ? node.index
-        : undefined;
+      node.index !== undefined && publicUrls.has(node.index.url) ? node.index : undefined;
     if (children.length === 0 && index === undefined) continue;
     const folder: Folder = { ...node, children };
     if (index === undefined) delete folder.index;
@@ -49,16 +44,11 @@ function publicNodes(
 }
 
 /** Fumadocs page tree에서 비공개 page와 빈 folder를 제거함 */
-export function publicPageTree(
-  tree: Root,
-  publicUrls: ReadonlySet<string>,
-): Root {
+export function publicPageTree(tree: Root, publicUrls: ReadonlySet<string>): Root {
   return {
     ...tree,
     children: publicNodes(tree.children, publicUrls),
-    ...(tree.fallback === undefined
-      ? {}
-      : { fallback: publicPageTree(tree.fallback, publicUrls) }),
+    ...(tree.fallback === undefined ? {} : { fallback: publicPageTree(tree.fallback, publicUrls) }),
   };
 }
 
@@ -70,8 +60,7 @@ export function publicPageTreeForArea(
 ): Root {
   const published = publicPageTree(tree, publicUrls);
   const folder = published.children.find(
-    (node): node is Folder =>
-      node.type === "folder" && node.$id?.endsWith(`:${area}`) === true,
+    (node): node is Folder => node.type === "folder" && node.$id?.endsWith(`:${area}`) === true,
   );
   if (folder === undefined)
     throw new Error(`Missing Fumadocs page tree root for Docs area ${area}.`);

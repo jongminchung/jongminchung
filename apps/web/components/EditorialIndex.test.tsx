@@ -6,7 +6,7 @@ import type { EditorialCopy, EditorialItem } from "#lib/editorial";
 import type { EditorialCardProps } from "./EditorialCard";
 
 vi.mock("#navigation", () => ({
-  default: (props: ComponentProps<"a">) => <a {...props}>{props.children}</a>,
+  Link: (props: ComponentProps<"a">) => <a {...props}>{props.children}</a>,
   useSearchParams: () => new URLSearchParams(),
 }));
 
@@ -65,23 +65,17 @@ describe("EditorialIndex tag browser", () => {
     const document = new Window().document;
     document.body.innerHTML = markup;
 
-    const browser = document.querySelector(
-      '[data-editorial-tag-browser="true"]',
-    );
+    const browser = document.querySelector('[data-editorial-tag-browser="true"]');
     const panel = document.querySelector('[data-editorial-tag-panel="true"]');
     expect(browser?.hasAttribute("open")).toBe(false);
     expect(browser?.textContent).toContain("Browse tags · 3");
     expect(browser?.classList.contains("browser-contract")).toBe(true);
-    expect(
-      browser?.querySelector('[data-editorial-tag-chevron="true"]'),
-    ).not.toBeNull();
+    expect(browser?.querySelector('[data-editorial-tag-chevron="true"]')).not.toBeNull();
     expect(panel?.querySelectorAll("a")).toHaveLength(3);
     expect(panel?.querySelectorAll("a.expanded-contract")).toHaveLength(3);
     expect(panel?.querySelector("a")?.children).toHaveLength(2);
     expect(
-      document.querySelectorAll(
-        '[data-editorial-quick-tags="true"] a.quick-contract',
-      ),
+      document.querySelectorAll('[data-editorial-quick-tags="true"] a.quick-contract'),
     ).toHaveLength(8);
   });
 
@@ -102,9 +96,7 @@ describe("EditorialIndex tag browser", () => {
     const selectedTag = document.querySelector(
       '[data-editorial-quick-tags="true"] a[aria-current="page"]',
     );
-    const browser = document.querySelector(
-      '[data-editorial-tag-browser="true"]',
-    );
+    const browser = document.querySelector('[data-editorial-tag-browser="true"]');
     expect(selectedTag?.textContent).toContain("tag-9");
     expect(browser?.hasAttribute("open")).toBe(false);
     expect(browser?.textContent).toContain("Browse tags · 2");

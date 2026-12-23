@@ -25,11 +25,7 @@
     }
 
     .diff.remove {
-      background: color-mix(
-        in oklab,
-        var(--annotation-caution) 15%,
-        transparent
-      );
+      background: color-mix(in oklab, var(--annotation-caution) 15%, transparent);
     }
 
     .diff::before {
@@ -75,9 +71,7 @@
   }
 
   @media (forced-colors: active) {
-    .reading-code
-      [data-docs-code-block]
-      :is(figcaption, code span, .line::after, .diff::before) {
+    .reading-code [data-docs-code-block] :is(figcaption, code span, .line::after, .diff::before) {
       color: CanvasText;
     }
 

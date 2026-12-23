@@ -11,19 +11,13 @@ import {
   readPenpotConfig,
   redactCredentials,
 } from "./penpot-connection.mjs";
-import {
-  designDifferences,
-  readDesignTokens,
-  syncDesignTokens,
-} from "./penpot-design.mjs";
+import { designDifferences, readDesignTokens, syncDesignTokens } from "./penpot-design.mjs";
 
 async function main() {
   const config = readPenpotConfig();
   const designConfig = config.designSystem;
   if (!designConfig.penpotFileId || !designConfig.penpotPageId)
-    throw new Error(
-      "Set the jongminchung project, file, and foundation page IDs in penpot.json.",
-    );
+    throw new Error("Set the jongminchung project, file, and foundation page IDs in penpot.json.");
   const sync = process.argv.includes("--sync-tokens");
   const check = sync || process.argv.includes("--check");
   const { client, redact } = await connectPenpot(config);
@@ -32,9 +26,7 @@ async function main() {
 
     if (check) {
       const expected = readDesignTokens(designConfig);
-      const synchronizedColors = sync
-        ? await syncDesignTokens(client, designConfig, expected)
-        : [];
+      const synchronizedColors = sync ? await syncDesignTokens(client, designConfig, expected) : [];
       if (sync) design = await inspectPenpot(client, config);
       const differences = designDifferences(designConfig, design, expected);
       process.stdout.write(
@@ -45,10 +37,7 @@ async function main() {
             pages: design.pages,
             components: design.components,
             foundationColorsMatched:
-              Object.values(expected).reduce(
-                (count, tokens) => count + tokens.length,
-                0,
-              ) -
+              Object.values(expected).reduce((count, tokens) => count + tokens.length, 0) -
               differences.missingColors.length -
               differences.mismatchedColors.length,
             synchronizedColors,
@@ -113,9 +102,7 @@ async function main() {
   };
   function handleClose() {
     void close().catch((error) => {
-      process.stderr.write(
-        `Penpot MCP shutdown failed: ${redact(error.message)}\n`,
-      );
+      process.stderr.write(`Penpot MCP shutdown failed: ${redact(error.message)}\n`);
       process.exitCode = 1;
     });
   }
@@ -128,8 +115,6 @@ async function main() {
 try {
   await main();
 } catch (error) {
-  process.stderr.write(
-    `Penpot MCP startup failed: ${redactCredentials(error.message)}\n`,
-  );
+  process.stderr.write(`Penpot MCP startup failed: ${redactCredentials(error.message)}\n`);
   process.exitCode = 1;
 }

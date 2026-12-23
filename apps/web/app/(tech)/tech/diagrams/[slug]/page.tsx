@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { findStandaloneExcalidrawAsset } from "#lib/tech/excalidraw-files";
-import Link from "#navigation";
+import { Link } from "#navigation";
 import type { Metadata } from "#start/metadata";
 import { notFound } from "#start/navigation.server";
 import type { PageProps } from "#start/page-props";

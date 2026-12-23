@@ -1,27 +1,16 @@
 "use client";
 
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
-import {
-  InputGroup,
-  InputGroupInput,
-} from "@jongminchung/ui/components/input-group";
+import { InputGroup, InputGroupInput } from "@jongminchung/ui/components/input-group";
 import { cn } from "@jongminchung/ui/lib/utils";
 import { CheckIcon } from "lucide-react";
 
 const Combobox = ComboboxPrimitive.Root;
 
-function ComboboxInput({
-  className,
-  children,
-  disabled,
-  ...props
-}: ComboboxPrimitive.Input.Props) {
+function ComboboxInput({ className, children, disabled, ...props }: ComboboxPrimitive.Input.Props) {
   return (
     <InputGroup className={cn("w-auto", className)}>
-      <ComboboxPrimitive.Input
-        render={<InputGroupInput disabled={disabled} />}
-        {...props}
-      />
+      <ComboboxPrimitive.Input render={<InputGroupInput disabled={disabled} />} {...props} />
       {children}
     </InputGroup>
   );
@@ -40,11 +29,7 @@ function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
   );
 }
 
-function ComboboxItem({
-  className,
-  children,
-  ...props
-}: ComboboxPrimitive.Item.Props) {
+function ComboboxItem({ className, children, ...props }: ComboboxPrimitive.Item.Props) {
   return (
     <ComboboxPrimitive.Item
       data-slot="combobox-item"
@@ -68,25 +53,12 @@ function ComboboxItem({
 
 function ComboboxGroup({ className, ...props }: ComboboxPrimitive.Group.Props) {
   return (
-    <ComboboxPrimitive.Group
-      data-slot="combobox-group"
-      className={cn(className)}
-      {...props}
-    />
+    <ComboboxPrimitive.Group data-slot="combobox-group" className={cn(className)} {...props} />
   );
 }
 
 function ComboboxCollection({ ...props }: ComboboxPrimitive.Collection.Props) {
-  return (
-    <ComboboxPrimitive.Collection data-slot="combobox-collection" {...props} />
-  );
+  return <ComboboxPrimitive.Collection data-slot="combobox-collection" {...props} />;
 }
 
-export {
-  Combobox,
-  ComboboxCollection,
-  ComboboxGroup,
-  ComboboxInput,
-  ComboboxItem,
-  ComboboxList,
-};
+export { Combobox, ComboboxCollection, ComboboxGroup, ComboboxInput, ComboboxItem, ComboboxList };

@@ -12,12 +12,9 @@ import type { MetadataRoute } from "#start/metadata";
 
 const origin = siteOrigins.invest;
 
-function latestUpdate(
-  notes: readonly { readonly updatedAt: string }[],
-): string | undefined {
-  return notes.toSorted((left, right) =>
-    right.updatedAt.localeCompare(left.updatedAt),
-  )[0]?.updatedAt;
+function latestUpdate(notes: readonly { readonly updatedAt: string }[]): string | undefined {
+  return notes.toSorted((left, right) => right.updatedAt.localeCompare(left.updatedAt))[0]
+    ?.updatedAt;
 }
 
 function alternates(
@@ -40,8 +37,7 @@ function localizedAlternates(
   alternatePath?: string,
 ): ReturnType<typeof alternates> {
   const paths: Partial<Record<Locale, string>> = { [locale]: currentPath };
-  if (alternatePath !== undefined)
-    paths[alternateLocale(locale)] = alternatePath;
+  if (alternatePath !== undefined) paths[alternateLocale(locale)] = alternatePath;
   return alternates(paths.ko, paths.en);
 }
 
@@ -90,9 +86,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
           alternates: localizedAlternates(
             locale,
             createInvestmentSourceHref(locale, kind),
-            otherMatching.length >= 2
-              ? createInvestmentSourceHref(otherLocale, kind)
-              : undefined,
+            otherMatching.length >= 2 ? createInvestmentSourceHref(otherLocale, kind) : undefined,
           ),
         },
       ];
@@ -100,45 +94,33 @@ export default function sitemap(): MetadataRoute.Sitemap {
   );
   const tags = locales.flatMap((locale) => {
     const localeNotes = notesByLocale[locale];
-    return [...new Set(localeNotes.flatMap((note) => note.tags))].flatMap(
-      (tag) => {
-        const matching = localeNotes.filter((note) => note.tags.includes(tag));
-        if (matching.length < 2) return [];
-        const otherLocale = alternateLocale(locale);
-        const otherMatching = notesByLocale[otherLocale].filter((note) =>
-          note.tags.includes(tag),
-        );
-        return [
-          {
-            url: `${origin}${createInvestmentTagHref(locale, tag)}`,
-            lastModified: latestUpdate(matching),
-            alternates: localizedAlternates(
-              locale,
-              createInvestmentTagHref(locale, tag),
-              otherMatching.length >= 2
-                ? createInvestmentTagHref(otherLocale, tag)
-                : undefined,
-            ),
-          },
-        ];
-      },
-    );
+    return [...new Set(localeNotes.flatMap((note) => note.tags))].flatMap((tag) => {
+      const matching = localeNotes.filter((note) => note.tags.includes(tag));
+      if (matching.length < 2) return [];
+      const otherLocale = alternateLocale(locale);
+      const otherMatching = notesByLocale[otherLocale].filter((note) => note.tags.includes(tag));
+      return [
+        {
+          url: `${origin}${createInvestmentTagHref(locale, tag)}`,
+          lastModified: latestUpdate(matching),
+          alternates: localizedAlternates(
+            locale,
+            createInvestmentTagHref(locale, tag),
+            otherMatching.length >= 2 ? createInvestmentTagHref(otherLocale, tag) : undefined,
+          ),
+        },
+      ];
+    });
   });
   const series = locales.flatMap((locale) => {
     const localeNotes = notesByLocale[locale];
     return [
-      ...new Set(
-        localeNotes.flatMap((note) =>
-          note.series === undefined ? [] : [note.series],
-        ),
-      ),
+      ...new Set(localeNotes.flatMap((note) => (note.series === undefined ? [] : [note.series]))),
     ].flatMap((name) => {
       const matching = localeNotes.filter((note) => note.series === name);
       if (matching.length < 2) return [];
       const otherLocale = alternateLocale(locale);
-      const otherMatching = notesByLocale[otherLocale].filter(
-        (note) => note.series === name,
-      );
+      const otherMatching = notesByLocale[otherLocale].filter((note) => note.series === name);
       return [
         {
           url: `${origin}${createInvestmentSeriesHref(locale, name)}`,
@@ -146,9 +128,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
           alternates: localizedAlternates(
             locale,
             createInvestmentSeriesHref(locale, name),
-            otherMatching.length >= 2
-              ? createInvestmentSeriesHref(otherLocale, name)
-              : undefined,
+            otherMatching.length >= 2 ? createInvestmentSeriesHref(otherLocale, name) : undefined,
           ),
         },
       ];
@@ -157,9 +137,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const noteEntries = locales.flatMap((locale) =>
     notesByLocale[locale].map((note) => {
       const otherLocale = alternateLocale(locale);
-      const hasOther = notesByLocale[otherLocale].some(
-        (candidate) => candidate.id === note.id,
-      );
+      const hasOther = notesByLocale[otherLocale].some((candidate) => candidate.id === note.id);
       return {
         url: `${origin}${note.href}`,
         lastModified: note.updatedAt,

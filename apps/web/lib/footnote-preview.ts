@@ -32,9 +32,7 @@ export function createFootnotePreviewHtml(
   for (const element of preview.querySelectorAll("[id]")) {
     element.removeAttribute("id");
   }
-  for (const backReference of preview.querySelectorAll(
-    "[data-footnote-backref]",
-  )) {
+  for (const backReference of preview.querySelectorAll("[data-footnote-backref]")) {
     backReference.remove();
   }
   for (const link of preview.querySelectorAll<HTMLAnchorElement>("a[href]")) {

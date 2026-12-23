@@ -10,9 +10,7 @@ interface SourceExport {
 }
 
 const packageRoot = resolve(import.meta.dirname, "..");
-const manifest = JSON.parse(
-  await readFile(resolve(packageRoot, "package.json"), "utf8"),
-) as {
+const manifest = JSON.parse(await readFile(resolve(packageRoot, "package.json"), "utf8")) as {
   readonly name: string;
   readonly exports: Record<string, string | SourceExport>;
 };
@@ -29,16 +27,12 @@ for (const [subpath, target] of Object.entries(manifest.exports)) {
     );
     continue;
   }
-  const sources = await Array.fromAsync(
-    glob(target.source, { cwd: packageRoot }),
-  );
+  const sources = await Array.fromAsync(glob(target.source, { cwd: packageRoot }));
   for (const source of sources) {
     const sourcePattern: string = target.source.replace(/^\.\//u, "");
     const star = sourcePattern.indexOf("*");
     const wildcard =
-      star < 0
-        ? ""
-        : source.slice(star, source.length - (sourcePattern.length - star - 1));
+      star < 0 ? "" : source.slice(star, source.length - (sourcePattern.length - star - 1));
     const specifier = manifest.name + subpath.slice(1).replace("*", wildcard);
     const resolveTarget = (pattern: string): string =>
       resolve(packageRoot, pattern.replace("*", wildcard));
@@ -47,15 +41,15 @@ for (const [subpath, target] of Object.entries(manifest.exports)) {
     await access(resolveTarget(target.import));
     assert.equal(
       import.meta.resolve(specifier),
-      pathToFileURL(resolveTarget(sourceMode ? target.source : target.import))
-        .href,
+      pathToFileURL(resolveTarget(sourceMode ? target.source : target.import)).href,
       specifier,
     );
-    if (!sourceMode) await import(specifier);
+    if (!sourceMode) {
+      const namespace = await import(specifier);
+      assert.ok(!Object.hasOwn(namespace, "default"), `${specifier} must use named exports`);
+    }
     verified++;
   }
 }
 assert.ok(verified > 0, "No public source modules were checked");
-console.log(
-  `Verified ${verified} UI exports in ${sourceMode ? "source" : "Node ESM"} mode`,
-);
+console.log(`Verified ${verified} UI exports in ${sourceMode ? "source" : "Node ESM"} mode`);

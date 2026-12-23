@@ -10,10 +10,7 @@ import {
   type DocsPageMetadata,
   type Locale,
 } from "./content-model.ts";
-import {
-  validateTechContent,
-  type ValidatedContentSource,
-} from "./content-validation.ts";
+import { validateTechContent, type ValidatedContentSource } from "./content-validation.ts";
 import { blogSource, docsSource } from "./fumadocs-source.ts";
 import { publishedContentOnly } from "./tech/publication.ts";
 
@@ -146,8 +143,7 @@ function createTechContentSnapshot(): TechContentSnapshot {
 
 /** Fumadocs 컬렉션을 검증된 제품 도메인 스냅샷으로 변환함 */
 export function readTechContentSnapshot(): TechContentSnapshot {
-  if (process.env.NODE_ENV === "development")
-    return createTechContentSnapshot();
+  if (process.env.NODE_ENV === "development") return createTechContentSnapshot();
   productionSnapshot ??= createTechContentSnapshot();
   return productionSnapshot;
 }

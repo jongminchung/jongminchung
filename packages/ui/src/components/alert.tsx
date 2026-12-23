@@ -48,10 +48,7 @@ function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /** `AlertDescription` UI 컴포넌트를 렌더링함 */
-function AlertDescription({
-  className,
-  ...props
-}: React.ComponentProps<"div">) {
+function AlertDescription({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="alert-description"
@@ -67,11 +64,7 @@ function AlertDescription({
 /** `AlertAction` UI 컴포넌트를 렌더링함 */
 function AlertAction({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div
-      data-slot="alert-action"
-      className={cn("absolute top-2 right-2", className)}
-      {...props}
-    />
+    <div data-slot="alert-action" className={cn("absolute top-2 right-2", className)} {...props} />
   );
 }
 

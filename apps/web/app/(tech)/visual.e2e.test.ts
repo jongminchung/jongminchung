@@ -1,8 +1,5 @@
 import { expect, test } from "@playwright/test";
-import {
-  expectNoHorizontalOverflow,
-  expectPageToMatchScreenshot,
-} from "../../e2e-assertions";
+import { expectNoHorizontalOverflow, expectPageToMatchScreenshot } from "../../e2e-assertions";
 
 const cases = [
   {
@@ -92,13 +89,8 @@ test.describe("Tech 시각 회귀", () => {
       );
       await page.goto(visualCase.path);
 
-      await expect(page.locator("html")).toHaveAttribute(
-        "data-theme",
-        visualCase.theme,
-      );
-      await expect(
-        page.getByRole("heading", { level: 1, name: visualCase.heading }),
-      ).toBeVisible();
+      await expect(page.locator("html")).toHaveAttribute("data-theme", visualCase.theme);
+      await expect(page.getByRole("heading", { level: 1, name: visualCase.heading })).toBeVisible();
       await expect(page.getByRole("main")).toBeVisible();
       await expectNoHorizontalOverflow(page);
       await expectPageToMatchScreenshot(page, `${visualCase.name}.png`);

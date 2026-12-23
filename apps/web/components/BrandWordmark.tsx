@@ -21,9 +21,7 @@ export function BrandWordmark({
     >
       <span>jongminchung</span>
       {suffix === undefined ? null : (
-        <span className="-mt-[.18em] text-[.5em] font-semibold tracking-[-.035em]">
-          {suffix}
-        </span>
+        <span className="-mt-[.18em] text-[.5em] font-semibold tracking-[-.035em]">{suffix}</span>
       )}
     </span>
   );
