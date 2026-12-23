@@ -21,6 +21,7 @@
     "penpot:sync-tokens": "node scripts/penpot-mcp.mjs --sync-tokens"
   },
   "devDependencies": {
+    "oxlint-tsgolint": "catalog:",
     "@jongminchung/generate-article-image-skill": "file:.agents/skills/generate-article-image",
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:",

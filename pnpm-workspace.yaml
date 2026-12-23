@@ -3,6 +3,7 @@ packages:
   - "packages/*"
 
 catalog:
+  oxlint-tsgolint: 7.1.2000
   "@base-ui/react": 1.9.0
   "class-variance-authority": 0.7.1
   "cmdk": 1.1.1
@@ -41,7 +42,7 @@ catalog:
   "tailwindcss": 4.3.5
   "tailwind-merge": 3.7.1
   "tsx": 4.23.15
-  "typescript": 7.0.2
+  "typescript": 7.1.2
   "unist-util-visit": 5.2.0
   "use-intl": 4.15.1
   "vite-plus": 1.7.0
@@ -54,6 +55,7 @@ catalogs:
     tailwindcss: ^4.3.3
 
 overrides:
+  "vite-plus>tsrs": "-"
   # Fumadocs의 Next 어댑터는 이 앱에서 로드하지 않는다.
   "fumadocs-core>next": "-"
   "fumadocs-mdx>next": "-"
@@ -79,3 +81,7 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - mdast-util-to-markdown@2.2.4
+
+# Let Oxlint resolve oxlint-tsgolint instead of forcing the bundled tsrs-lint.
+patchedDependencies:
+  vite-plus@1.7.0: patches/vite-plus.patch

@@ -260,7 +260,7 @@ pnpm run check
 
 ### arc42 8 · TypeScript·콘텐츠·국제화 계약을 이해함
 
-- **TypeScript `7.0.2`는 `strict`, `noUncheckedIndexedAccess`, `noUnusedLocals`, `noUnusedParameters`, `verbatimModuleSyntax`로 경계를 강제함**
+- **TypeScript `7.1.2`는 `strict`, `noUncheckedIndexedAccess`, `noUnusedLocals`, `noUnusedParameters`, `verbatimModuleSyntax`로 경계를 강제함**
     - root·Web typecheck는 emit 없이 오류를 찾음
     - 공개 package build만 `tsconfig.build.json`을 통해 ESM JavaScript와 declaration을 emit함
     - type assertion으로 오류를 숨기기보다 외부 입력을 Zod나 type guard에서 좁힘

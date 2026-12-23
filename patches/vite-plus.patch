@@ -1,0 +1,13 @@
+--- a/dist/bin.js
++++ b/dist/bin.js
+@@ -1677,10 +1677,8 @@
+ 	const oxlintPackageRoot = dirname(dirname(oxlintMainPath));
+ 	const binPath = join(oxlintPackageRoot, "bin", "oxlint");
+-	const tsrsLintPath = resolveLintBackendExecutable(join(dirname(resolveBundled("tsrs/package.json")), "bin", "tsrs-lint"), import.meta.url);
+ 	return {
+ 		binPath,
+ 		envs: {
+ 			...DEFAULT_ENVS,
+-			OXLINT_TSGOLINT_PATH: tsrsLintPath,
+ 			[CONFIG_METADATA_ENV]: "1"
+ 		}
