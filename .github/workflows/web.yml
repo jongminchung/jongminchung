@@ -82,6 +82,7 @@ jobs:
       - if: steps.changes.outputs.web == 'true'
         run: vp run @jongminchung/web#build
       - if: steps.changes.outputs.web == 'true'
+        working-directory: apps/web
         run: vp exec playwright install --with-deps chromium
       - if: steps.changes.outputs.web == 'true'
         run: vp run @jongminchung/web#test:e2e

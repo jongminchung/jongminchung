@@ -135,7 +135,7 @@
 
 - **실패 분석에는 Playwright 산출물을 사용함**
   - CI: 첫 재시도에서 trace를 기록하고, 실패한 test의 screenshot·video와 HTML report를 생성함
-  - 로컬: `vp exec playwright test --config apps/web/playwright.config.ts --debug` 또는 `vp exec playwright show-report apps/web/playwright-report`로 재현·분석함
+  - 로컬: `apps/web`에서 `vp exec playwright test --debug` 또는 `vp exec playwright show-report playwright-report`로 재현·분석함
 
 ## 공식 참고 문서
 

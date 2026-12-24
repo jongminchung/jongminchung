@@ -24,7 +24,7 @@ pnpm·Node·Vite+ 버전, 발생 URL·Host·언어, 마지막 정상 시점을 �
 
 ## 브라우저 테스트 실패
 
-1. Chromium이 없으면 `vp exec playwright install --with-deps chromium`을 실행한다.
+1. Chromium이 없으면 `apps/web`에서 `vp exec playwright install --with-deps chromium`을 실행한다.
 2. 로컬 3100 서버를 자신이 실행했는지 확인한다. Playwright는 기존 서버를 재사용하므로
    자신의 오래된 서버를 종료한 뒤 다시 실행한다.
 3. 실패한 테스트만 이름으로 재현한다. 아래 `검색할 테스트 이름`은 실제 실패 이름으로 바꾼다.
