@@ -8,7 +8,7 @@
   [font asset manifest](../../apps/web/font-assets.json),
   [Pretendard dynamic subset CSS](../../apps/web/public/fonts/pretendard-variable/dynamic-subset.css),
   [Pretendard Std source](../../apps/web/app/fonts/PretendardStdVariable.woff2),
-  [root layout](../../apps/web/app/root-layout.tsx),
+  [root layout](https://github.com/jongminchung/jongminchung/blob/262af08bf89a12ac7c0a6db8ca9846347f2b01a6/apps/web/app/root-layout.tsx),
   [shared typography tokens](../../packages/ui/src/styles/theme.css),
   [initial transfer test](../../apps/web/app/initial-transfer.e2e.test.ts),
   [initial transfer budget](../../apps/web/initial-transfer-budget.json)

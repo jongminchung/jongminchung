@@ -8,7 +8,7 @@
 - 기준 commit: `f8ece16`
 - 영향 범위:
   [DocumentCard](<../../../../apps/web/app/(tech)/_components/DocumentCard.tsx>),
-  [site proxy](../../../../apps/web/proxy.ts),
+  [site proxy](https://github.com/jongminchung/jongminchung/blob/262af08bf89a12ac7c0a6db8ca9846347f2b01a6/apps/web/proxy.ts),
   [OG route](<../../../../apps/web/app/(tech)/tech/og/[locale]/[...slug]/route.tsx>),
   [Web E2E](<../../../../apps/web/app/(tech)/document-discovery.e2e.test.ts>)
 - 참고 OSS:

@@ -33,8 +33,8 @@ vp run @jongminchung/web#build
 ```
 
 마지막 명령은 테스트 fixture용 build와 별도로 일반 배포 build를 확인한다.
-`PLAYWRIGHT_TEST`를 배포 환경에 설정하지 않는다. Vercel과 컨테이너의 build 출력
-차이는 [next.config.ts](../../apps/web/next.config.ts)가 결정한다.
+`PLAYWRIGHT_TEST`를 배포 환경에 설정하지 않는다. Vercel과 컨테이너의 build 출력은
+[Web 배포 가이드](../../apps/web/DEPLOYMENT.md)에서 확인한다.
 
 [Web workflow](../../.github/workflows/web.yml)는 검증과 주간 콘텐츠 보고서를 실행한다.
 이 workflow가 성공했다는 사실만으로 운영 배포가 완료되었다고 판단하지 않는다.

@@ -7,7 +7,7 @@
 - 기준일: 2026-08-19
 - 기준 commit: `f8ece16`
 - 영향 범위:
-  [Web Next 설정](../../../../apps/web/next.config.ts),
+  [Web Next 설정](https://github.com/jongminchung/jongminchung/blob/262af08bf89a12ac7c0a6db8ca9846347f2b01a6/apps/web/next.config.ts),
   [Web scripts](../../../../apps/web/package.json),
   [UI package](../../../../packages/ui/package.json),
   [공용 TypeScript 설정](../../../../tsconfig.base.json)

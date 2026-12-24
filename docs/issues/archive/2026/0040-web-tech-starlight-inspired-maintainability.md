@@ -17,7 +17,7 @@
   [Tech Docs page route](<../../../../apps/web/app/(tech)/tech/[locale]/docs/[[...slug]]/page.tsx>),
   [Docs shell](<../../../../apps/web/app/(tech)/_components/DocsShell.tsx>),
   [Tech search provider](<../../../../apps/web/app/(tech)/_components/SearchPalette.tsx>),
-  [Fumadocs provider](<../../../../apps/web/app/(tech)/_components/TechFumadocsProvider.tsx>),
+  [Fumadocs provider](<https://github.com/jongminchung/jongminchung/blob/fa5211306d26a6d764c4031f64963e0bf7e3de01/apps/web/app/(tech)/_components/TechFumadocsProvider.tsx>),
   [Tech copy](../../../../apps/web/lib/tech/copy.ts)
 - 공식 근거:
   [Astro islands](https://docs.astro.build/en/concepts/islands/),

@@ -5,7 +5,7 @@
 - 기준일: 2026-08-20
 - 영향 범위:
   [site routing](../../apps/web/lib/site-routing.ts),
-  [Home metadata](<../../apps/web/app/(home)/home/[locale]/layout.tsx>),
+  [Home metadata](<https://github.com/jongminchung/jongminchung/blob/262af08bf89a12ac7c0a6db8ca9846347f2b01a6/apps/web/app/(home)/home/[locale]/layout.tsx>),
   [Tech RSS](<../../apps/web/app/(tech)/tech/[locale]/rss.xml/route.ts>),
   [Invest RSS](<../../apps/web/app/(invest)/invest/[locale]/rss.xml/route.ts>),
   [metadata route tests](../../apps/web/app/metadata-routes.test.ts)

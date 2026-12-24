@@ -24,6 +24,11 @@ const result = spawnSync(
     "--offline",
     "--no-progress",
     "--include-fragments=anchor-only",
+    // Web build validates public routes. Reading fixtures share anchors on the showcase page.
+    "--exclude-path",
+    "apps/web/content",
+    "--exclude-path",
+    "apps/web/fixtures/reading",
     "--extensions",
     "md,html",
     ".",

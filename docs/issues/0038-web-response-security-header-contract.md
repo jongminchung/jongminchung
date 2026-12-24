@@ -4,9 +4,9 @@
 - 우선순위: P2
 - 기준일: 2026-08-20
 - 영향 범위:
-  [Next configuration](../../apps/web/next.config.ts),
-  [multi-site proxy](../../apps/web/proxy.ts),
-  [root layout scripts](../../apps/web/app/root-layout.tsx),
+  [Next configuration](https://github.com/jongminchung/jongminchung/blob/262af08bf89a12ac7c0a6db8ca9846347f2b01a6/apps/web/next.config.ts),
+  [multi-site proxy](https://github.com/jongminchung/jongminchung/blob/262af08bf89a12ac7c0a6db8ca9846347f2b01a6/apps/web/proxy.ts),
+  [root layout scripts](https://github.com/jongminchung/jongminchung/blob/262af08bf89a12ac7c0a6db8ca9846347f2b01a6/apps/web/app/root-layout.tsx),
   [deployment contract](../../apps/web/DEPLOYMENT.md),
   [Web workflow](../../.github/workflows/web.yml)
 
