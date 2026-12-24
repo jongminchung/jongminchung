@@ -1,6 +1,6 @@
 @source "../components/**/*.{ts,tsx}";
 @source not "../components/**/*.{test,spec}.{ts,tsx}";
-@source "../mdx-components.tsx";
+@source "../markdown-components.tsx";
 
 :where(:root) {
   --font-family-body:

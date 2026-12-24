@@ -6,7 +6,7 @@ import { StructuredData } from "#components/StructuredData";
 import { displayTitleFor, isLocale, type DocumentKind, type Locale } from "#lib/content-model";
 import { docsSource } from "#lib/fumadocs-source";
 import { documentOutlineLabelsFor } from "#lib/i18n-messages";
-import { docsProseClassName } from "#lib/mdx-styles";
+import { docsProseClassName } from "#lib/markdown-styles";
 import { createDocsArticleStructuredData } from "#lib/structured-data";
 import { getTechMessages } from "#lib/tech/copy";
 import { getDocsCategory } from "#lib/tech/docs";
@@ -14,7 +14,7 @@ import { loadResolvedTechDocsPage, resolveTechDocsPage } from "#lib/tech/docs-pa
 import { documentKindLabel } from "#lib/tech/document-kind";
 import { techPageMetadata } from "#lib/tech/metadata";
 import { publicPageTreeForArea } from "#lib/tech/publication";
-import { docsMdxComponents } from "#mdx-components";
+import { docsMarkdownComponents } from "#markdown-components";
 import { Link } from "#navigation";
 import { notFound, permanentRedirect } from "#start/navigation.server";
 import type { PageProps } from "#start/page-props";
@@ -38,8 +38,8 @@ const kindLabel: Readonly<Record<DocumentKind, string>> = {
   explanation: "Explanation",
 };
 
-const docsPageMdxComponents = {
-  ...docsMdxComponents,
+const docsPageMarkdownComponents = {
+  ...docsMarkdownComponents,
   Arc42CoverageMap,
   C4ArchitectureMap,
   ObservabilityPipelineFlow,
@@ -49,7 +49,7 @@ const docsPageMdxComponents = {
 
 function editHref(locale: Locale, slugs: readonly string[]): string {
   const path = slugs.length === 0 ? "index" : slugs.join("/");
-  return `https://github.com/jongminchung/jongminchung/edit/main/apps/web/content/tech/docs/${locale}/${path}.mdx`;
+  return `https://github.com/jongminchung/jongminchung/edit/main/apps/web/content/tech/docs/${locale}/${path}.md`;
 }
 
 /** Docs canonical·hreflang·TechArticle 메타데이터를 생성함 */
@@ -154,7 +154,7 @@ export default async function TechDocsPage({
               <Link href={editHref(locale, metadata.slugs)}>{text.edit}</Link>
             </div>
             <div className={docsProseClassName(locale)} data-docs-prose="true" lang={locale}>
-              <Content components={docsPageMdxComponents} />
+              <Content components={docsPageMarkdownComponents} />
             </div>
             {(previous || next) && (
               <nav

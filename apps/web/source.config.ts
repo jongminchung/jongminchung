@@ -1,5 +1,4 @@
-import { applyMdxPreset, defineCollections, defineConfig, defineDocs } from "fumadocs-mdx/config";
-import { z, type RefinementCtx } from "zod";
+import { type RefinementCtx } from "zod";
 import {
   blogPostFrontmatterSchema,
   blogPostMetadataSchema,
@@ -15,12 +14,6 @@ import {
   type ContentEntry,
 } from "./lib/content-validation.ts";
 import { investmentNoteMetadataSchema, type InvestmentNoteMetadata } from "./lib/invest/content.ts";
-import { remarkKrokiUrl } from "./lib/remark-kroki-url.ts";
-import {
-  remarkReadingAnnotations,
-  readingStructureOptions,
-} from "./lib/remark-reading-annotations.ts";
-import { remarkReadingSource } from "./lib/remark-reading-source.ts";
 import { parseBlogContentPath, parseDocsContentPath } from "./lib/tech/content-path.ts";
 
 function collectionPath(path: string, collectionRoot: string): string {
@@ -39,7 +32,7 @@ function addValidationIssue(context: RefinementCtx, validate: () => void) {
   }
 }
 
-function blogSchema({ path, source }: { path: string; source: string }) {
+export function blogSchema({ path, source }: { path: string; source: string }) {
   const relativePath = collectionPath(path, "tech/blog");
   const identity = parseBlogContentPath(relativePath);
   return blogPostFrontmatterSchema
@@ -55,7 +48,7 @@ function blogSchema({ path, source }: { path: string; source: string }) {
     });
 }
 
-function docsSchema({ path, source }: { path: string; source: string }) {
+export function docsSchema({ path, source }: { path: string; source: string }) {
   const relativePath = collectionPath(path, "tech/docs");
   return docsPageFrontmatterSchema
     .transform(({ overview, ...frontmatter }) => ({
@@ -73,7 +66,7 @@ function docsSchema({ path, source }: { path: string; source: string }) {
     });
 }
 
-function investmentSchema({ path, source }: { path: string; source: string }) {
+export function investmentSchema({ path, source }: { path: string; source: string }) {
   return investmentNoteMetadataSchema.superRefine((metadata, context) => {
     const entry: ContentEntry<InvestmentNoteMetadata> = {
       metadata,
@@ -83,77 +76,3 @@ function investmentSchema({ path, source }: { path: string; source: string }) {
     addValidationIssue(context, () => validateInvestmentNoteEntry(entry));
   });
 }
-
-// CLI의 링크·검색 데이터 추출에는 렌더링 전용 구문 강조가 필요하지 않음
-const metadataOnly = process.env.JAMIE_MDX_METADATA_ONLY === "1";
-
-function techMdxOptions(preserveSource = false) {
-  return applyMdxPreset({
-    remarkStructureOptions: readingStructureOptions,
-    rehypeCodeOptions: metadataOnly
-      ? false
-      : {
-          addLanguageClass: true,
-          fallbackLanguage: "plaintext",
-          langAlias: { excalidraw: "plaintext" },
-          themes: { light: "github-light", dark: "github-dark" },
-        },
-    remarkPlugins: (plugins) => [
-      ...(preserveSource ? [remarkReadingSource] : []),
-      remarkReadingAnnotations,
-      remarkKrokiUrl,
-      ...plugins,
-    ],
-  });
-}
-
-export const blogCollection = defineCollections({
-  type: "doc",
-  dir: "content/tech/blog",
-  files: ["**/*.mdx"],
-  async: true,
-  mdxOptions: techMdxOptions(),
-  schema: blogSchema,
-  postprocess: { extractLinkReferences: true },
-});
-
-export const docsCollection = defineDocs({
-  dir: "content/tech/docs",
-  docs: {
-    files: ["**/*.mdx"],
-    async: true,
-    mdxOptions: techMdxOptions(),
-    schema: docsSchema,
-    postprocess: { extractLinkReferences: true },
-  },
-});
-
-export const investmentCollection = defineCollections({
-  type: "doc",
-  dir: "content/invest",
-  files: ["**/notes/*.mdx"],
-  async: true,
-  mdxOptions: applyMdxPreset({
-    remarkStructureOptions: readingStructureOptions,
-    ...(metadataOnly ? { rehypeCodeOptions: false } : {}),
-    remarkPlugins: (plugins) => [remarkReadingAnnotations, ...plugins],
-  }),
-  schema: investmentSchema,
-  postprocess: { extractLinkReferences: true },
-});
-
-// Showcase와 브라우저 테스트가 공유함. 콘텐츠 검색·RSS·사이트맵에는 연결하지 않음.
-export const readingSamples = defineCollections({
-  type: "doc",
-  dir: "fixtures/reading",
-  files: ["**/*.mdx"],
-  async: true,
-  mdxOptions: techMdxOptions(true),
-  schema: z.object({
-    title: z.string(),
-    purpose: z.string(),
-    caution: z.string(),
-  }),
-});
-
-export default defineConfig();

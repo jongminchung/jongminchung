@@ -19,9 +19,9 @@ function localizedPath(
   return Object.freeze({ locale, segments: Object.freeze(rest) });
 }
 
-function mdxSlug(filename: string, relativePath: string): string {
-  if (!filename.endsWith(".mdx")) throw new Error(`${relativePath}: content file must use .mdx.`);
-  const slug = filename.slice(0, -".mdx".length);
+function markdownSlug(filename: string, relativePath: string): string {
+  if (!filename.endsWith(".md")) throw new Error(`${relativePath}: content file must use .md.`);
+  const slug = filename.slice(0, -".md".length);
   if (!DOCUMENT_ID_PATTERN.test(slug))
     throw new Error(`${relativePath}: content filename must be a slug.`);
   return slug;
@@ -34,7 +34,7 @@ export function parseBlogContentPath(
   const { locale, segments } = localizedPath(relativePath, [2]);
   const filename = segments[0];
   if (filename === undefined) throw new Error(`${relativePath}: Blog filename is required.`);
-  const id = mdxSlug(filename, relativePath);
+  const id = markdownSlug(filename, relativePath);
   if (id === "index") throw new Error(`${relativePath}: Blog index files are not supported.`);
   return Object.freeze({ locale, id });
 }
@@ -47,7 +47,7 @@ export function parseDocsContentPath(
   const { locale, segments } = localizedPath(relativePath, [2, 3]);
   if (segments.length === 1) {
     const filename = segments[0];
-    if (filename !== "index.mdx") throw new Error(`${relativePath}: Docs root must use index.mdx.`);
+    if (filename !== "index.md") throw new Error(`${relativePath}: Docs root must use index.md.`);
     if (overview) throw new Error(`${relativePath}: root overview is derived from path.`);
     return Object.freeze({ locale, id: "docs-overview" });
   }
@@ -57,7 +57,7 @@ export function parseDocsContentPath(
   if (!areaResult.success) throw new Error(`${relativePath}: unsupported Docs area.`);
   if (filename === undefined) throw new Error(`${relativePath}: Docs filename is required.`);
   const area = areaResult.data;
-  const slug = mdxSlug(filename, relativePath);
+  const slug = markdownSlug(filename, relativePath);
   if (slug === "index") {
     if (overview) throw new Error(`${relativePath}: area overview is derived from path.`);
     return Object.freeze({ locale, area, id: `${area}-overview` });

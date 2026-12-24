@@ -40,19 +40,19 @@ git diff -- pnpm-lock.yaml pnpm-workspace.yaml package.json apps packages
 한 lane으로 유지한다. 여러 lane을 결합해야 하면 결합 이유와 lane별 rollback 단위를 변경 설명에
 기록한다.
 
-| Lane      | 대표 범위                             | 최소 검증                                                  |
-| --------- | ------------------------------------- | ---------------------------------------------------------- |
-| framework | React, TanStack Start, MDX runtime    | Web build, Web E2E                                         |
-| UI        | Tailwind CSS, shadcn/ui, Base UI      | UI test, Web build, 영향받는 interaction test              |
-| test      | Vite+ test, Playwright, axe, coverage | reporter·fixture test, 대표 unit·integration·browser suite |
-| tooling   | TypeScript, Oxc, content tooling      | `vp run check`, 영향받는 package build                     |
+| Lane      | 대표 범위                               | 최소 검증                                                  |
+| --------- | --------------------------------------- | ---------------------------------------------------------- |
+| framework | React, TanStack Start, Markdown runtime | Web build, Web E2E                                         |
+| UI        | Tailwind CSS, shadcn/ui, Base UI        | UI test, Web build, 영향받는 interaction test              |
+| test      | Vite+ test, Playwright, axe, coverage   | reporter·fixture test, 대표 unit·integration·browser suite |
+| tooling   | TypeScript, Oxc, content tooling        | `vp run check`, 영향받는 package build                     |
 
 Vite+ 갱신 시 `vp exec vp toolchain vitest`로 내장 Vitest 버전을 확인하고 `pnpm-workspace.yaml`의 Vite·Vitest override, Vite peer 허용 버전과 `@vitest/coverage-v8` 버전을 함께 맞춘다.
 
 dependency PR 설명에는 **lane**, 주요 release note와 migration 유무, 실행한 최소 검증,
 major update의 rollback 조건을 포함한다.
 TypeScript는 tooling lane에 속하지만
-[호환성 보고서](../apps/web/content/tech/docs/ko/fe/typescript-7-compatibility.mdx)의 재감사 없이 갱신하지 않는다.
+[호환성 보고서](../apps/web/content/tech/docs/ko/fe/typescript-7-compatibility.md)의 재감사 없이 갱신하지 않는다.
 
 1. package가 이미 catalog에 있으면 루트 `pnpm-workspace.yaml#catalog`의 버전만 변경한다.
 2. 새 외부 직접 의존성은 catalog와 소비 workspace의 `package.json`에 추가한다.
@@ -101,19 +101,19 @@ vp run links:check
 둘 다 없으면 설치 안내와 함께 실패한다. 선택한 runtime의 실행 실패는 그대로 보고한다.
 Markdown과 HTML의 로컬 링크·anchor만 검사하며 외부 URL에는 network request를 보내지 않는다.
 image를 일시적으로 바꿔 검증할 때는 `LYCHEE_IMAGE` 환경 변수를 사용한다.
-Web MDX의 app route는 기존 content validation과 build가 별도로 검증한다.
+Web Markdown의 app route는 기존 content validation과 build가 별도로 검증한다.
 
 ## 생성물 관리
 
-| 대상                 | 원본                             | 갱신                                                   | 검증                           |
-| -------------------- | -------------------------------- | ------------------------------------------------------ | ------------------------------ |
-| Web 콘텐츠 원본      | `content/tech`, `content/invest` | MDX 직접 수정                                          | Next.js build와 route contract |
-| Fumadocs entry       | `source.config.ts`와 MDX 원본    | Web install·build lifecycle                            | Web typecheck·build            |
-| Excalidraw 정적 자산 | Excalidraw source asset          | Web `dev`·`build` lifecycle                            | Web `build`                    |
-| Playwright snapshot  | 렌더링 결과                      | `vp run @jongminchung/web#test:e2e --update-snapshots` | visual test와 diff 직접 검토   |
+| 대상                 | 원본                               | 갱신                                                   | 검증                           |
+| -------------------- | ---------------------------------- | ------------------------------------------------------ | ------------------------------ |
+| Web 콘텐츠 원본      | `content/tech`, `content/invest`   | Markdown 직접 수정                                     | Next.js build와 route contract |
+| Fumadocs entry       | `source.config.ts`와 Markdown 원본 | Web install·build lifecycle                            | Web typecheck·build            |
+| Excalidraw 정적 자산 | Excalidraw source asset            | Web `dev`·`build` lifecycle                            | Web `build`                    |
+| Playwright snapshot  | 렌더링 결과                        | `vp run @jongminchung/web#test:e2e --update-snapshots` | visual test와 diff 직접 검토   |
 
 - `.source`는 Fumadocs가 생성하는 비커밋 산출물이므로 직접 수정하지 않음
-  - 새 MDX 추가 후 `vp run @jongminchung/web#postinstall` 또는 Web `build`로 다시 생성함
+  - 새 Markdown 추가 후 `vp run @jongminchung/web#postinstall` 또는 Web `build`로 다시 생성함
 - PlantUML은 Kroki GET URL만 빌드하므로 Web build가 Kroki 네트워크 상태에 의존하지 않음
 
 ## GitHub Actions

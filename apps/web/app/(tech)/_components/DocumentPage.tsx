@@ -5,10 +5,10 @@ import { StructuredData } from "#components/StructuredData";
 import { createTechArticleImageHref, displayTitleFor, type Locale } from "#lib/content-model";
 import type { LoadedDocument } from "#lib/documents";
 import { documentOutlineLabelsFor } from "#lib/i18n-messages";
-import { articleProseClassName } from "#lib/mdx-styles";
+import { articleProseClassName } from "#lib/markdown-styles";
 import { createTechArticleStructuredData } from "#lib/structured-data";
 import { getTechMessages } from "#lib/tech/copy";
-import { articleMdxComponents } from "#mdx-components";
+import { articleMarkdownComponents } from "#markdown-components";
 import { DocumentOutline } from "./DocumentOutline";
 import { DocumentPageHeader } from "./DocumentPageHeader";
 import { DocumentPager } from "./DocumentPager";
@@ -129,7 +129,7 @@ export function DocumentPage({
                 />
               </>
             ) : null}
-            <Content components={articleMdxComponents} />
+            <Content components={articleMarkdownComponents} />
           </div>
           <RelatedDocuments documents={document.related} locale={locale} />
           <DocumentPager locale={locale} previous={previous} next={next} />

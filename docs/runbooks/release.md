@@ -91,7 +91,7 @@ vp run @jongminchung/ui#test:node
 vp run @jongminchung/ui#publish:dry-run
 ```
 
-`--ignore-scripts` 설치 후 Web 작업으로 돌아갈 때는 Web `postinstall`로 MDX entry를
+`--ignore-scripts` 설치 후 Web 작업으로 돌아갈 때는 Web `postinstall`로 Markdown entry를
 생성한다. dry-run의 포함 파일·ESM JavaScript·타입 선언·공개 export를 확인한다.
 
 workflow는 UI를 Node 24·26에서 검사하고, 게시할 정확한 tarball을 먼저

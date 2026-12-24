@@ -82,14 +82,14 @@ vp run test:e2e
 | ---------------------------- | ----------------------------------------------------------------------- |
 | Markdown·설정 문서           | `make check`, `vp run links:check`, 명령 직접 확인                      |
 | React·CSS·공용 UI            | 해당 workspace typecheck·test, 관련 Playwright, `DESIGN_SYSTEM.md` 계약 |
-| Next.js route·MDX 파이프라인 | 해당 앱 typecheck·test·build, core E2E                                  |
+| Next.js route·Markdown 파이프라인 | 해당 앱 typecheck·test·build, core E2E                                  |
 | 공용 패키지                  | 해당 패키지 typecheck·test·build, 소비 앱 typecheck                     |
 | 웹 브랜드·파비콘             | Web typecheck·build, 관련 visual snapshot 확인                          |
 | 릴리스·배포                  | `check:full`과 해당 dry-run·릴리스 가이드                               |
 
 ## 생성물과 외부 소스
 
-Web 콘텐츠는 Next.js Server Component와 route handler가 MDX 원본에서 직접 읽는다.
+Web 콘텐츠는 Next.js Server Component와 route handler가 Markdown 원본에서 직접 읽는다.
 
 ### Web 콘텐츠
 
@@ -147,7 +147,7 @@ vp install
 1. 해당 `package.json`, `vite.config.ts`, `pnpm-lock.yaml`의 일관성
 2. native install script가 필요하면 `allowBuilds`에 최소 범위만 추가했는지
 3. dependency lane, 현재 버전과 검토한 공식 release note
-4. TypeScript 변경이면 [TypeScript 7 호환성 보고서](../apps/web/content/tech/docs/ko/fe/typescript-7-compatibility.mdx)의 현재 정책
+4. TypeScript 변경이면 [TypeScript 7 호환성 보고서](../apps/web/content/tech/docs/ko/fe/typescript-7-compatibility.md)의 현재 정책
 5. 관련 workspace 검사와 `vp run check:full`
 
 `vp run audit`는 registry advisory database를 조회하므로 네트워크가 필요하다. 기본

@@ -44,7 +44,7 @@ vp run @jongminchung/web#dev:tech
 | 변경                   | 실행할 검사                                                                           | 성공 판단                                          |
 | ---------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------- |
 | `docs` Markdown만 수정 | `vp run check`, `vp run links:check`                                                  | 형식·정적 검사와 로컬 링크·anchor 오류 없음        |
-| MDX 원본 수정          | Web `typecheck`, `test`, `build`                                                      | 번역·schema·본문·경로 검증 통과, 두 언어 화면 확인 |
+| Markdown 원본 수정          | Web `typecheck`, `test`, `build`                                                      | 번역·schema·본문·경로 검증 통과, 두 언어 화면 확인 |
 | Web 코드 수정          | Web `typecheck`, `test`, `test:e2e`, 루트 `check`                                     | 규칙 검사와 해당 브라우저 시나리오 통과            |
 | 공용 UI 수정           | UI `typecheck`, `test:coverage`, `test:node`, Web `typecheck`, 관련 E2E, 루트 `check` | 소스와 배포 import, 소비 화면 확인                 |
 | Oxfmt·Oxlint 설정 수정 | 루트 `check`                                                                          | 로컬 설정과 전체 검사 통과                         |

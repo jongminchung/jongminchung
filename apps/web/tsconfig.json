@@ -9,7 +9,7 @@
     "incremental": true,
     "types": ["node", "vite-plus/client"]
   },
-  "include": ["**/*.ts", "**/*.tsx", "**/*.mdx"],
+  "include": ["**/*.ts", "**/*.tsx"],
   "exclude": [
     "node_modules",
     ".next",

@@ -6,7 +6,7 @@
 
 - **이 저장소는 pnpm 모노레포이며 `apps/web`, `packages/ui`의 두 workspace에서 Node.js와 Vite+ 검사를 사용함**
 - **Web은 React 19와 Next.js 16 App Router로 구현된 단일 배포물이며 요청 Host에 따라 Home·Tech Docs·Invest 사이트를 분리함**
-- **콘텐츠는 외부 CMS나 데이터베이스가 아니라 저장소의 MDX·Excalidraw 원본이며 Fumadocs와 Zod가 빌드 시 구조와 게시 계약을 검증함**
+- **콘텐츠는 외부 CMS나 데이터베이스가 아니라 저장소의 Markdown·Excalidraw 원본이며 Fumadocs와 Zod가 빌드 시 구조와 게시 계약을 검증함**
 - **스타일은 Tailwind CSS 4의 CSS-first 방식과 `@jongminchung/ui`의 semantic token과 shadcn/ui 컴포넌트를 사용하며 제품 조합은 `apps/web`이 소유함**
 - **일상 변경은 가장 가까운 workspace 검사 후 `vp run check`로 닫고 route·UI·배포 변경은 build와 Playwright E2E까지 검증함**
 - **이 문서는 arc42의 12개 관점과 C4의 Context·Container·Component 관점을 연결하며 모든 다이어그램은 수정 가능한 PlantUML 원본을 가짐**
@@ -17,7 +17,7 @@
 
 - **처음 참여하는 개발자는 이 절의 설치와 실행을 먼저 완료한 뒤 C4 Context → Container → Component 순서로 구조를 좁혀 읽는 방식이 적합함**
   - 프론트엔드 작업자는 `arc42 5`, `arc42 6`, 기술 스택의 React·Next.js·Tailwind CSS 항목을 우선 확인함
-  - 콘텐츠 작업자는 `arc42 5`, MDX 콘텐츠 흐름, 콘텐츠 변경 검증 항목을 우선 확인함
+  - 콘텐츠 작업자는 `arc42 5`, Markdown 콘텐츠 흐름, 콘텐츠 변경 검증 항목을 우선 확인함
   - 운영·릴리스 작업자는 `arc42 7`, `arc42 9`, 유지보수 실행 절차를 우선 확인함
 - **arc42는 문서의 누락을 줄이는 목차이고 C4는 구조를 확대·축소해 보는 표기법이며 PlantUML은 그 관점을 코드로 보관하는 수단임**
   - [arc42 공식 문서](https://docs.arc42.org/home/)는 목표부터 용어집까지 12개 절의 책임을 정의함
@@ -26,7 +26,7 @@
   - [Kroki 공식 문서](https://docs.kroki.io/kroki/)는 PlantUML을 포함한 여러 다이어그램 형식의 HTTP 렌더링 API를 설명함
 - **다이어그램은 Kroki의 공개 SVG URL로 표시되며 렌더 서비스가 응답하지 않아도 같은 위치의 `.puml` 원본을 읽고 수정할 수 있음**
   - URL에는 deflate·base64url로 인코딩된 다이어그램 원문이 포함되므로 공개 저장소에 둘 수 없는 값을 다이어그램에 기록하면 안 됨
-  - `apps/web`의 MDX에서는 `lib/remark-kroki-url.ts`가 `plantuml` 코드 블록을 같은 방식의 이미지 URL로 변환함
+  - `apps/web`의 Markdown에서는 `lib/remark-kroki-url.ts`가 `plantuml` 코드 블록을 같은 방식의 이미지 URL로 변환함
 
 ### 개발 환경을 저장소 계약과 일치시킴
 
@@ -79,7 +79,7 @@ vp run @jongminchung/web#dev:invest
   - `apps/web/lib/site-routing.ts`에서 Host·locale·cookie 규칙을 확인함
   - `apps/web/app/(tech)/tech/[locale]/docs/[[...slug]]/page.tsx`에서 Server Component 조합을 확인함
   - `apps/web/lib/content-repository.ts`에서 검증된 콘텐츠 snapshot 경계를 확인함
-  - `apps/web/source.config.ts`에서 MDX collection·Zod schema·PlantUML plugin을 확인함
+  - `apps/web/source.config.ts`에서 Markdown collection·Zod schema·PlantUML plugin을 확인함
   - `packages/ui/src/styles/globals.css`에서 Tailwind source와 공통 theme 진입점을 확인함
 - **기본 상태 확인은 가장 가까운 Web 검사와 저장소 전체 검사로 완료함**
 
@@ -95,7 +95,7 @@ vp run check
 
 - **제품 목표는 하나의 코드베이스에서 개인 프로필, 이중 언어 기술 콘텐츠, 투자 노트를 일관된 경험으로 제공하고 공용 UI·도구 계약을 다른 프로젝트에도 배포하는 것임**
   - 방문자는 Home·Tech·Invest의 공개 콘텐츠와 검색·RSS·sitemap·OG metadata를 소비함
-  - 콘텐츠 작성자는 한국어·영어 MDX와 출처·검증일·게시 상태를 관리함
+  - 콘텐츠 작성자는 한국어·영어 Markdown와 출처·검증일·게시 상태를 관리함
   - 프론트엔드 유지보수자는 route·React component·스타일·접근성·성능을 관리함
   - 패키지 소비자는 `@jongminchung/ui`의 ESM·CSS 공개 subpath를 사용함
   - 운영자는 GitHub Actions, Vercel 또는 standalone container, GitHub Packages를 관리함
@@ -149,7 +149,7 @@ vp run check
 - **공용 UI는 배포 가능한 package로 만들되 Web에서는 source-first로 연결함**
   - 빠른 내부 변경과 동일 graph typecheck는 `workspace:*`, `transpilePackages`, TypeScript path로 제공함
   - 외부 소비 계약은 package `exports`, peer dependency, build output과 dry-run으로 별도 검증함
-- **다이어그램은 원본을 코드로 보존하고 제품 MDX에서는 build 네트워크 호출 없이 렌더 URL만 생성함**
+- **다이어그램은 원본을 코드로 보존하고 제품 Markdown에서는 build 네트워크 호출 없이 렌더 URL만 생성함**
   - 빌드는 PlantUML renderer의 가용성에 의존하지 않음
   - 실제 SVG 표시는 방문자의 Kroki 접근 가능성에 의존함
 
@@ -161,7 +161,7 @@ vp run check
   - `apps/web`은 제품 route, 제품 component, 콘텐츠 domain rule, metadata와 배포물을 소유함
   - `packages/ui`는 제품 중립 primitive, `cn`, semantic token, 기본 theme와 Tailwind 진입점을 소유함
   - 루트 `vite.config.ts`가 Vite+의 포맷·린트 설정을 소유함
-  - `apps/web/content`는 사람이 수정하는 MDX 원본을 소유함
+  - `apps/web/content`는 사람이 수정하는 Markdown 원본을 소유함
   - 루트 script와 GitHub Actions는 여러 workspace를 묶는 검증·게시 흐름을 소유함
 - ![jongminchung 컨테이너 C4 Level 2](https://kroki.io/plantuml/svg/eNp1VF1PG0cUffevuPUTqdxGiniqqorgOEDLl7DpxxNa1lN74t0da3YWY0WVLDAVStyGStCYxKZGIg1UVHWxk10p9GV_jmf2P_TOGoPT0KddzdxzP845c6dcYXDh2VbiI-qYlpcn8Hl68m56ci3NHGFQh_AvEglBhUXgEXMKNkYVPacA6t1ptNNQ7b6s70LoQ3oS5skGseBeIjF__7ul1dzafOZhbm1lbmY2N3EnkVgm3GXOxAZ1qWA8BUnZPZPngTraS94ZXdpYcFgU7wdBVz0_x_vQV62Oel2Tvb7abQ4B2aoriL2W2RQTJc5KFOO_0t8k_ixbhiNWF-Yh-_UMyE5D_rQvfzt_H1Q2zJJRIC6Gz1Ax663D8tWJzjDotlQ7AHmxr1p1cMo2cFKgruBVzDJKM808J2_w6gQnZRYPVUXoeyTJP07lTiA7u9EzrA-PEwDXtE5UyDrGT40D7uKZrr9INsWnj7C5FWKYIgW5aplkTU7LQt_OMleowxpYzDQsotp1kG_ryFZ00Bz0OjDLbBL6OWIWQ3_O2SCugOhwX571B71LUE9b6slJtNMCzjxB5Cs86rQGvTfRwSnONt6fiX_EwepJ9U8z2tlTQQfUyz3ZC3QTCw--TcGX2aXFFGQ2sQ-a50YleSXbbge0tPVW6MtgXx63Bn4Q-tGuVhOQkehJoAeQT0_QQOrXPl7Lo9N4kl5_0K992IxHP-DKi8UeMWRQq0KdPKSz2RRMGy6B1bm4nd4bdA-UObWpoBvIjEts9Ac1QbAScdBcnbp6_idoWrZrqn2p2_g_TgxPMNsQlDmalk5NHb1SPzYAx5LPDpFlXXHac0Ag6ylYZHkSy4iOrFY4LRTx8Mpu902dxR0B1MHfWh6NgKgZRIdNiBqn0dYJ-l61mzC4qKmt89AfXDRQwli2467qHAxb_CGRWCHWzdsaWgsBSC9yDZrlF2exd3K55SwidPj4a7sRG4XV2uBIaqsL0c-Bev1LcvhMbsENK8VeCn2T2WXmYJrQzzMdBdzDvXFbjhh3U9Q1i6hKPOXvbYheogLv-lED98slCnTcjV40NP6hZxt5ZrqATY4nit3hMo-b5JPvKUfHu9562RBFoNgRj19NhfGSi8-efPbxOHS0Pa6Xhl5pf2HDNVhdmddmVW9b_2Vu3AZDBgS-UJzBLIW-51AkACkiBR7HhP66R6186GfuZW5JEDc_htfeuYaUvXWLusUrmA4d21yZ7ELoo-G1d-X2jtr2YegP3a_eWmXOBDOZFW-t2aVvcCXPZBYf4DqeIk5eb_1_AUf0mts)
   - 수정 원본은 [`diagrams/onboarding-containers.puml`](diagrams/onboarding-containers.puml)임
@@ -173,11 +173,11 @@ vp run check
 
 ### arc42 5 · C4 Component로 Web 내부 책임을 추적함
 
-- **Web 요청은 proxy → route → domain rule → content repository·MDX loader → UI 순서로 해석함**
+- **Web 요청은 proxy → route → domain rule → content repository·Markdown loader → UI 순서로 해석함**
   - `app/`은 HTTP와 Next.js route convention을 소유함
   - `lib/`은 locale·routing·검색·콘텐츠 validation처럼 UI에 독립적인 규칙을 소유함
   - `components/`와 route group의 `_components/`는 제품 화면 조합을 소유함
-  - `source.config.ts`와 `lib/fumadocs-source.ts`는 MDX compile·load 경계를 소유함
+  - `source.config.ts`와 `lib/fumadocs-source.ts`는 Markdown compile·load 경계를 소유함
 - ![Web 애플리케이션 내부 C4 Level 3](https://kroki.io/plantuml/svg/eNptVV1P40YUffevuPVTUgXyUB6rim1gl62guyJBu-1L5NhDmMqesewxAa0qZSFbsWwkQkuqQB0UHrpapFRKE1inKrzk59jj_1CNPxI--ubx3I_jc8-5XrSZYjHH0KUvMFF1R0PwdWEhX1goF6hhUoII-0aSGGY6gleoArzdC0-awcc-v6nz7hV_14Fg7yr4XIeJB4UFWEXbSIevJGn1yQ8vNkrl1eWnpfL682crpUxWkl4iy6Yks41tzKiVAzkYXAb9MT9vyVmpQAlTMEFWeXmHZSoWrdkoihk3g-4NPxvwXl3OgbxSWlvNwXqxAKayq1NFy4GqY0QYfKdsK0XVwiZ7VE6lhCHCciCvLb2eeMs7qqJjzVJqwP9oBaOxKKyYpp2voUp-Gjx9YzoVHauPqtpbioW0DZwDefEnSqoGJuqWQ6p5B4uC60hRGZgWNjDD24if1qGkYL2GiQaFYhH8UYO3b-WsdKfst9QhmmLtZmqo8qhsDVXkLLyRAKbTyZgW3dkVtFBb9KI7u6J19DDP7BzYmKE5izoMk-o8s-UkNPjzBraogSYeQ-rWxMNkG9ksuHAhbF_xRjdsd_xRD3SqKjoCC2nYQiqDoNMKDk_SmYuy4rJmYYZERX7QCX9_H7Y_ydl7IKNAOwfyE9OEdXGwkuSqRR3TTujPZwSkbER8PiOApc8xvPRk79oMGVmRpSu71GETz1SqaOLFNbcUounIEnwbiCmawpQIXM_1R9f_Aw6ZNBKkoLEQzx5mL6MueKqKudlNQudTx1A0qtqgUl1HKsOU8G4D_GGdf-wGLReCzwfBqA42UUx7izLu3gieg1E9PO08hqNRQ8FECP-oEVye8O4YfM_l_5ymQARHORBPgqH4KeYniogmNvFE-_33E0_4q-FCuN-KjuFBn5-3IHg3Dg_TwhHaUYPvDR6jMbSd2DRgYhPpmCDRxKaOpaJ5lZJNXI1ktpmQMJdcxdRsWpQwQ2EMWWICP1JNfHnMTKKwtaXX4ir2Cv_3KjzqB41meDgWkeLcbPLuzWNgjnAd77nhrwew8VzMWoBU0_uo_ewUC-fLfPl-gD-65m5vZtFIJheDsH2ZoEs2iz-89UeN6Pba5b80IRiecLcRjfG4J2elnyVpHemzzTZbXynxfP9t2Bnz82N-dilno-hp0F0P-4M6hEf9sP1JSIefnfDhX_HaK71M8pLwqakSN-ZjP-djQyeSENCDC1cgTXyaFEmzp3ITDgKDakifeKltUhmBPxz4o5sUTlwhzbznH3_Y5B9cAT2Ve0ToWTNteyc41tbMNSAgiEkGo3HQH4PA_ZubJEbBszUer23g3Vt_PBA5_LzF9wbAB2N-MXjwjZFWisjaRtbEK8QjnSoJwvYlb_ydpIjQO2v9oUBEJ7G6sWFSiz1oMxu6-EdNvPViYeLxRi_c7_Le21RLFUdsJ-Dd4-DDtVj-xZUXr8qry8-Wv1_KZKVFRDTxP_4P2HNK5Q)
   - 수정 원본은 [`diagrams/onboarding-web-components.puml`](diagrams/onboarding-web-components.puml)임
 - **새 기능은 route에서 모든 로직을 작성하기보다 규칙의 수명에 맞는 계층으로 분리함**
@@ -194,7 +194,7 @@ vp run check
   - [React Server Component 공식 문서](https://react.dev/reference/rsc/server-components)는 async server render와 client 상호작용 합성 모델을 설명함
 - **production의 콘텐츠 repository는 한 번 생성한 불변 snapshot을 재사용하고 development는 변경을 즉시 반영하기 위해 매번 다시 생성함**
   - snapshot 생성 중 frontmatter, locale 쌍, inventory와 publication 규칙이 검증됨
-  - MDX 본문은 Fumadocs의 async loader를 통해 필요한 page 단위로 로드됨
+  - Markdown 본문은 Fumadocs의 async loader를 통해 필요한 page 단위로 로드됨
 - ![문서 요청 런타임 시퀀스](https://kroki.io/plantuml/svg/eNptk89LG0EUx-_zVzw8tZAYWkoPAcViWy1VWuIPevAy7o66ZndmmX1b4y3UHLR6SCFWGnbTCtJWSCFoijm0F_-czOz_UGZMjJHe9jGf79v5vvedmQipxDjwCXroM1Dtnq4loJsNffEL1NdOtlfVrRpcXwGVzpPHUIo5egGDVY_tEEIdFBJU59zoWnWgEcQRkySkEj3HCylHUL0jlf7RzY7-VjXAuhQ795mJUIrK7iRGE4awxfj5szCEkoiRSQjpJrOYNPU4Nis4Mo4gWSgiD4XcvSFvy3H8ZRxQVzgRLD5_B76gLpOWD9zKGPhairJnDsrmgxDjEfLTQytFQOZsTW7TwGOTZVmwLW9GSAaIoa2tIsy9WIZCWViqsMEKnFVwO8o_errG50WE95oRq7ojN8yUQXLgC4f6bKosIDvu6lo6Yu1oilAw3H__pU4TkGxHesiIha3qdkxF6F_-7neSYR4ChtSlSEGfdrLmERmR93WhFG7soCc4RJyG0ZZA0K22_tDWzfM17rL3zBdhwDjqk7quJepjA9SPM3Wxb7D-RVV_T0c3CtxKcWDz-iry401Qlz3V7tllPXhIArcC-ZHfEqMO2mU6IggFZxxzsPxmNgcbUnAMKCKTw-539ze_vLiQg9LSLIR01_TOQXZc081GdpyA43smU-sxd302Wmh-2ma9OJiR_lKFbK-u9w5g5RVknxJ9mBAR4uDG-qQOb33KcWVxAdThmU67-nO3f9VTrZ867YJu7ev0iADcCYxNWxF02tN_G6pxruoJLK3OwUppYRgvuIHG3SytzhHGXTLDuGue9j_zXKC2)
   - 수정 원본은 [`diagrams/onboarding-request-sequence.puml`](diagrams/onboarding-request-sequence.puml)임
 - **장애를 추적할 때는 요청 경계를 역순으로 좁힘**
@@ -265,11 +265,11 @@ vp run check
   - 공개 package build만 `tsconfig.build.json`을 통해 ESM JavaScript와 declaration을 emit함
   - type assertion으로 오류를 숨기기보다 외부 입력을 Zod나 type guard에서 좁힘
   - 공식 자료는 [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/), [`strict` 옵션](https://www.typescriptlang.org/tsconfig/strict), [TSConfig reference](https://www.typescriptlang.org/tsconfig/)임
-- **MDX는 Markdown 안에 JSX와 component를 사용할 수 있는 콘텐츠 형식이며 Fumadocs가 이를 type-safe collection으로 바꿈**
+- **Markdown는 Markdown 안에 JSX와 component를 사용할 수 있는 콘텐츠 형식이며 Fumadocs가 이를 type-safe collection으로 바꿈**
   - Tech Blog, Tech Docs, Invest Note는 서로 다른 collection과 metadata schema를 사용함
   - Fumadocs는 frontmatter, TOC, async body loader, page tree와 search source를 제공함
   - Zod는 build 전에 metadata와 registry가 기대한 모양인지 runtime에서 검증함
-  - 공식 자료는 [MDX 개요](https://mdxjs.com/docs/what-is-mdx/), [Fumadocs MDX collection](https://www.fumadocs.dev/docs/mdx/collections), [Zod 문서](https://zod.dev/)임
+  - 공식 자료는 [Markdown 개요](https://markdownjs.com/docs/what-is-markdown/), [Fumadocs Markdown collection](https://www.fumadocs.dev/docs/markdown/collections), [Zod 문서](https://zod.dev/)임
 - **한국어와 영어는 URL의 첫 segment와 metadata에 명시되며 `next-intl`은 request·provider message 계약을 제공함**
   - 공개 콘텐츠는 locale별 원본과 alternate page 관계를 유지해야 함
   - 사용자에게 보이는 공용 primitive 문구는 package에 영어 fallback으로 박지 않고 소비 site가 locale에 맞게 전달함
@@ -278,13 +278,13 @@ vp run check
   - Tech Docs는 `apps/web/content/tech/docs/{ko,en}`에 작성함
   - Tech Blog는 `apps/web/content/tech/blog/{ko,en}`에 작성함
   - Invest Note는 `apps/web/content/invest/{ko,en}/notes`와 `content/invest/templates`를 기준으로 작성함
-  - PlantUML은 Tech MDX의 `plantuml` fenced code block으로 작성하고 Excalidraw는 `public/diagrams` 자산 계약을 따름
+  - PlantUML은 Tech Markdown의 `plantuml` fenced code block으로 작성하고 Excalidraw는 `public/diagrams` 자산 계약을 따름
 
 ### arc42 8 · 테스트·정적 분석·의존성 자동화를 이해함
 
 - **Vite+의 `vp test`는 Vitest로 TypeScript·JSX·mock·coverage를 실행함**
   - unit은 `*.test.ts(x)`, integration은 `*.integration.test.ts(x)`를 사용하며 같은 workspace process에서 실행함
-  - Web 테스트는 공식 `fumadocs-mdx/vite` plugin으로 실제 MDX collection을 로드함
+  - Web 테스트는 공식 `fumadocs-markdown/vite` plugin으로 실제 Markdown collection을 로드함
   - coverage는 workspace별 `vite.config.ts`에서 파일별 line threshold와 LCOV 출력 위치를 관리함
   - 공식 자료는 [Vite+ test](https://github.com/voidzero-dev/vite-plus/blob/main/docs/guide/test.md), [Vitest coverage](https://vitest.dev/guide/coverage) 문서임
 - **Playwright `1.62.1`은 production build와 standalone server를 띄워 실제 Host·route·브라우저 동작을 검사함**
@@ -362,8 +362,8 @@ vp run check
 - **Client Component**는 `use client` entry 아래에서 state·event·browser API를 사용할 수 있는 component임
 - **Route group**은 `(tech)`처럼 URL에는 나타나지 않고 코드 구조와 layout 경계를 만드는 폴더임
 - **Rewrite**는 브라우저 URL을 유지한 채 서버 내부 route를 바꾸는 동작이며 redirect와 다름
-- **MDX**는 Markdown과 JSX·ES module 표현을 결합한 콘텐츠 형식임
-- **Fumadocs collection**은 MDX 파일 집합에 schema·compile·loader·page tree 계약을 부여한 단위임
+- **Markdown**는 Markdown과 JSX·ES module 표현을 결합한 콘텐츠 형식임
+- **Fumadocs collection**은 Markdown 파일 집합에 schema·compile·loader·page tree 계약을 부여한 단위임
 - **Semantic token**은 `primary`, `muted`, `border`처럼 실제 색상보다 UI 의미를 나타내는 CSS 변수임
 - **Primitive**는 제품 문구와 업무 의미를 갖지 않는 접근성·상호작용 중심 UI 부품임
 - **Product component**는 site navigation·문서 카드·투자 노트처럼 제품 의미와 조합을 소유하는 component임
@@ -439,7 +439,7 @@ vp run audit
   - architecture 경계 변경이면 ADR 필요 여부를 포함함
 - **첫 주의 학습 순서는 실행 가능한 결과를 기준으로 구성함**
   - 1일차에는 세 Host와 locale redirect를 실행하고 C4 Context·Container를 설명할 수 있어야 함
-  - 2일차에는 하나의 Tech Docs request를 proxy부터 MDX component까지 추적할 수 있어야 함
+  - 2일차에는 하나의 Tech Docs request를 proxy부터 Markdown component까지 추적할 수 있어야 함
   - 3일차에는 Tailwind token과 shared primitive·product component의 소유권을 구분할 수 있어야 함
   - 4일차에는 unit·integration·E2E 실패 artifact를 읽고 적절한 최소 검사를 선택할 수 있어야 함
   - 5일차에는 작은 수직 변경을 `vp run check`와 필요한 추가 gate까지 통과시킬 수 있어야 함

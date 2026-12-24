@@ -78,22 +78,22 @@ function validatePublishedBody(document: ContentEntry<DocMetadata>): void {
 
 /** 단일 Blog 글의 경로와 게시 가능한 본문 계약을 검증함 */
 export function validateBlogPostEntry(post: ContentEntry<BlogPostMetadata>): void {
-  const expectedPath = `${post.metadata.locale}/${post.metadata.id}.mdx`;
+  const expectedPath = `${post.metadata.locale}/${post.metadata.id}.md`;
   if (post.relativePath !== expectedPath)
     throw new Error(`${post.relativePath}: expected path ${expectedPath} from metadata.`);
   validatePublishedBody(post);
 }
 
 function expectedDocsPath(metadata: DocsPageMetadata): string {
-  if (metadata.id === "docs-overview") return `${metadata.locale}/index.mdx`;
+  if (metadata.id === "docs-overview") return `${metadata.locale}/index.md`;
   if (metadata.area === undefined)
     throw new Error(`${metadata.locale}/${String(metadata.id)}: Docs area is required.`);
   if (metadata.id === `${metadata.area}-overview`)
-    return `${metadata.locale}/${metadata.area}/index.mdx`;
+    return `${metadata.locale}/${metadata.area}/index.md`;
   const filename = metadata.id.endsWith("-overview")
     ? metadata.id.slice(0, -"-overview".length)
     : metadata.id;
-  return `${metadata.locale}/${metadata.area}/${filename}.mdx`;
+  return `${metadata.locale}/${metadata.area}/${filename}.md`;
 }
 
 /** 단일 Docs 페이지의 영역·Diátaxis·경로 계약을 검증함 */
@@ -106,7 +106,7 @@ export function validateDocsPageEntry(page: ContentEntry<DocsPageMetadata>): voi
 
 /** Docs 파일 상대 경로를 canonical 공개 URL로 변환함 */
 function docsHrefFromRelativePath(relativePath: string): string {
-  const [locale, ...segments] = relativePath.replace(/\.mdx$/u, "").split("/");
+  const [locale, ...segments] = relativePath.replace(/\.md$/u, "").split("/");
   if (locale === undefined || !locales.includes(locale as Locale))
     throw new Error(`Invalid localized docs path: ${relativePath}`);
   if (segments.at(-1) === "index") segments.pop();
@@ -244,7 +244,7 @@ export function validateInvestmentNoteEntry(
   note: ContentEntry<InvestmentNoteMetadata>,
   validateBody = true,
 ): void {
-  const expectedPath = `${note.metadata.locale}/notes/${note.metadata.id}.mdx`;
+  const expectedPath = `${note.metadata.locale}/notes/${note.metadata.id}.md`;
   if (note.relativePath !== expectedPath)
     throw new Error(`${note.relativePath}: expected ${expectedPath}.`);
   if (validateBody) validateInvestmentNoteBody(note.body, note.relativePath);

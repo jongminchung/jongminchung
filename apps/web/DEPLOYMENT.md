@@ -30,7 +30,7 @@ curl --fail https://<project>.vercel.app/ko/series/frontend-maintainability
 - 컨테이너는 공식 Node.js 이미지의 비루트 `node` 사용자로 `0.0.0.0:3000`에서 Nitro 서버를 실행함
 - readiness와 liveness probe는 Host에 의존하지 않는 `GET /healthz`를 사용함
 - 로컬 이미지는 저장소 루트 컨텍스트와 `apps/web/docker/Dockerfile`로 생성함
-- Fumadocs Config API가 `source.config.ts`에서 `.source`를 생성하며 `build`가 항상 최신 entry를 다시 생성함
+- Markdown 생성기가 `source.config.ts`의 스키마를 사용해 `.source`를 생성하며 `build`가 항상 최신 entry를 다시 생성함
 - PlantUML은 빌드 중 Kroki를 호출하지 않고 deflate·base64url로 인코딩된 `https://kroki.io/plantuml/svg/*` 이미지 URL로 출력함
 - 문서 독자의 브라우저가 Kroki 이미지를 조회하므로 외부 Kroki 장애는 빌드 실패가 아니라 이미지의 대체 텍스트 표시로 격리됨
 

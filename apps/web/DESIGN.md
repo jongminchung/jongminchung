@@ -17,7 +17,7 @@
 - **`tech`는 탐색형 문서의 rail, 검색, outline, 코드 가독성을 우선함**
   - desktop rail과 mobile sheet는 같은 탐색 구조와 focus return을 유지함
 - **`invest`는 일반 블로그형 본문과 문서 내 목차를 우선함**
-  - MDX는 별도 요약·작성자 의견 wrapper 없이 제목과 문단이 이어지는 읽기 흐름을 사용함
+  - Markdown는 별도 요약·작성자 의견 wrapper 없이 제목과 문단이 이어지는 읽기 흐름을 사용함
 - **세 사이트의 기본 surface는 OpenAI Docs형 neutral gray 계층으로 통일함**
   - `html[data-site="tech"]`와 `html[data-site="invest"]`는 light에서 white, dark에서 black page background을 공유함
   - `card`, text, border, action, focus를 포함한 semantic role은 제품별 색상 대신 같은 중립 token 값을 사용함
@@ -100,4 +100,4 @@
 | 실제 검색 composition 환경 검사    | `ui-primitives.e2e.test.ts`                                                                              | 390px dark, 1440px light, 1024px tablet, CSS zoom 200%, forced-colors 환경에서 긴 한글 결과·overflow·키보드 선택·ESC 복귀를 확인함. CSS zoom 검사는 OS나 브라우저 메뉴 확대를 직접 조작하는 검사가 아님. |
 | shadcn/ui와 Tailwind 토큰          | [디자인 시스템](../../DESIGN_SYSTEM.md)                                                                  | 서버와 브라우저에서 동일한 토큰과 레이어 순서를 적용함.                                                                                                                                                  |
 
-Fumadocs가 생성하는 MDX 내부 요소의 selector는 앱이 직접 소유한 JSX 자식과 구분함. `DocsMdxPrimitives`의 문단·제목 구조와 `DocsCodeBlock`의 생성된 code 요소에 대한 selector는 통합 경계로 유지함.
+Fumadocs가 생성하는 Markdown 내부 요소의 selector는 앱이 직접 소유한 JSX 자식과 구분함. `DocsMarkdownPrimitives`의 문단·제목 구조와 `DocsCodeBlock`의 생성된 code 요소에 대한 selector는 통합 경계로 유지함.

@@ -1,5 +1,5 @@
 import type { TOCItemType } from "fumadocs-core/toc";
-import type { MDXContent } from "mdx/types";
+import type { MarkdownContent } from "#lib/markdown/types";
 import {
   compareDocumentMetadata,
   isLocale,
@@ -12,7 +12,7 @@ import { loadBlogContent, loadDocsContent, readTechContentSnapshot } from "./con
 
 export interface LoadedDocument {
   readonly metadata: ContentManifestEntry;
-  readonly Content: MDXContent;
+  readonly Content: MarkdownContent;
   readonly toc: readonly TOCItemType[];
   readonly previous: ContentManifestEntry | null;
   readonly next: ContentManifestEntry | null;

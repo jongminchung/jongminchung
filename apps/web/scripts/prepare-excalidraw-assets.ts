@@ -86,10 +86,10 @@ async function collectScenes(): Promise<readonly GeneratedScene[]> {
       sourceName: asset.filePath,
     })),
   );
-  const mdxFiles = await listFiles(contentRoot, ".mdx");
+  const markdownFiles = await listFiles(contentRoot, ".md");
   const inlineScenes = (
     await Promise.all(
-      mdxFiles.map(async (path) => {
+      markdownFiles.map(async (path) => {
         const markdown = await readFile(path, "utf8");
         return findExcalidrawFences(markdown).map((fence) => ({
           source: fence.source,
@@ -131,7 +131,7 @@ async function writeScene(
   await writeFile(resolve(diagramRoot, `${scene.id}.${theme}.svg`), svg.outerHTML, "utf8");
 }
 
-/** Excalidraw 원본과 MDX fence에서 정적 SVG를 생성함 */
+/** Excalidraw 원본과 Markdown fence에서 정적 SVG를 생성함 */
 export async function prepareExcalidrawAssets(): Promise<number> {
   const scenes = await collectScenes();
   const exporter = await loadExporter();

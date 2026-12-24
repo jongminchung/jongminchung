@@ -117,7 +117,7 @@ describe("공통 디자인 토큰 계약", () => {
       expect(stylesheet).not.toMatch(/^\s*--[\w-]+\s*:/mu);
       expect(stylesheet).toContain('@import "@jongminchung/ui/globals.css";');
       expect(stylesheet).toContain('@import "../theme.css";');
-      expect(stylesheet).toMatch(/@source "\.\/\*\*\/\*\.\{ts,tsx(?:,mdx)?\}";/u);
+      expect(stylesheet).toMatch(/@source "\.\/\*\*\/\*\.\{ts,tsx(?:,markdown)?\}";/u);
       expect(stylesheet).toContain('@source not "./**/*.{test,spec}.{ts,tsx}";');
     }
   });
@@ -168,7 +168,7 @@ describe("공통 디자인 토큰 계약", () => {
     expect(sharedGlobals).toContain('@source not "../**/*.{test,spec}.{ts,tsx}";');
     expect(sharedGlobals).toContain('data-theme="dark"');
     expect(webTheme).toContain('@source "../components/**/*.{ts,tsx}";');
-    expect(webTheme).toContain('@source "../mdx-components.tsx";');
+    expect(webTheme).toContain('@source "../markdown-components.tsx";');
     expect(Object.hasOwn(uiPackage.exports, "./globals.css")).toBe(true);
     expect(Object.hasOwn(uiPackage.exports, "./root.css")).toBe(true);
     expect(sharedRootFacade).toContain("Deprecated compatibility facade");
@@ -176,15 +176,15 @@ describe("공통 디자인 토큰 계약", () => {
   });
 
   it("[성공] Tech와 Invest가 동일한 코드블록 CSS 계약을 사용함", () => {
-    const mdxTheme = read("apps/web/app/mdx-theme.css");
+    const markdownTheme = read("apps/web/app/markdown-theme.css");
     for (const stylesheet of [techDocumentStyles, investCodeStyles]) {
-      expect(stylesheet).toContain('@import "../mdx-theme.css";');
+      expect(stylesheet).toContain('@import "../markdown-theme.css";');
       expect(stylesheet).not.toContain("fumadocs-ui/css/preset.css");
     }
-    expect(mdxTheme).toContain('html[data-theme="dark"]');
-    expect(mdxTheme).toContain("[data-line-numbers]");
+    expect(markdownTheme).toContain('html[data-theme="dark"]');
+    expect(markdownTheme).toContain("[data-line-numbers]");
     expect(techDocsStyles).toContain(".docs-layout");
-    expect(techStyles).not.toContain('@import "../mdx-theme.css";');
+    expect(techStyles).not.toContain('@import "../markdown-theme.css";');
   });
 
   it("[성공] 승인된 semantic utility가 실제 CSS selector로 생성됨", async () => {

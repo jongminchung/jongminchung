@@ -1,7 +1,7 @@
 # 시리즈 글 작성하기
 
 시리즈는 Tech Blog 글을 등록된 ID와 회차로 묶는 기능이다. 각 편은
-[블로그 작성 절차](write-blog.md)에 따라 한영 MDX로 작성한다. 별도 시리즈 MDX
+[블로그 작성 절차](write-blog.md)에 따라 한영 Markdown로 작성한다. 별도 시리즈 Markdown
 폴더나 Docs `meta.json`으로 회차를 관리하지 않는다.
 
 ## 시리즈 구성 정하기
@@ -56,7 +56,7 @@ seriesOrder: 1
 rg -n '^series(Order)?:' apps/web/content/tech/blog
 ```
 
-각 편의 파일명은 독립된 글 ID다. 예를 들어 `cache-invalidation-notes.mdx`의 URL은
+각 편의 파일명은 독립된 글 ID다. 예를 들어 `cache-invalidation-notes.md`의 URL은
 시리즈에 넣어도 `/ko/cache-invalidation-notes`로 유지된다. 글 URL을 시리즈 아래로
 옮길 필요가 없다. 본문에서 이전·다음 편을 안내할 때도 각 글의 공개 URL을 사용한다.
 

@@ -44,15 +44,15 @@ host에만 적용된다.
 
 | 하려는 작업           | 먼저 수정할 곳                                                                                                 | 함께 확인할 것                                |
 | --------------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| Blog 글 추가·수정     | `content/tech/blog/{ko,en}/<id>.mdx`                                                                           | 두 언어의 ID·시리즈 순서, 목록·검색·본문      |
-| Docs 문서 추가·수정   | `content/tech/docs/{ko,en}/<area>/*.mdx`, 같은 폴더의 `meta.json`                                              | sidebar 순서, 내부 링크, 번역 문서            |
-| 투자 노트 추가·수정   | `content/invest/{ko,en}/notes/*.mdx`                                                                           | `content/invest/templates/` 양식, 출처·시리즈 |
+| Blog 글 추가·수정     | `content/tech/blog/{ko,en}/<id>.md`                                                                           | 두 언어의 ID·시리즈 순서, 목록·검색·본문      |
+| Docs 문서 추가·수정   | `content/tech/docs/{ko,en}/<area>/*.md`, 같은 폴더의 `meta.json`                                              | sidebar 순서, 내부 링크, 번역 문서            |
+| 투자 노트 추가·수정   | `content/invest/{ko,en}/notes/*.md`                                                                           | `content/invest/templates/` 양식, 출처·시리즈 |
 | 상단 메뉴·footer 변경 | Tech의 `_components/DocsShell.tsx`, Invest의 `_components/InvestmentLayout.tsx`, Home의 `_components/`         | 모바일 메뉴, 언어 전환, 링크 목적지           |
 | 공통 header·카드 변경 | `components/EditorialChrome.tsx`, `EditorialCard.tsx`                                                          | 세 사이트의 desktop·mobile 화면               |
 | 문구·번역 변경        | `lib/tech/copy.ts`, `lib/invest/copy.ts`, `lib/home/content.ts`; 검색 등 client 문구는 `messages/{ko,en}.json` | 같은 키의 두 언어, 접근성 이름                |
 | 검색 규칙 변경        | `lib/tech/search.ts`, `search-server.ts`, `search-results.ts`                                                  | 결과·오류 재시도·키보드 선택                  |
 | 테마·공용 버튼 변경   | 저장소의 `packages/ui/src/styles/`, `packages/ui/src/components/`                                              | 세 사이트와 공용 UI interaction fixture       |
-| 본문 스타일 변경      | `app/mdx-theme.css`, Tech의 `tech-document.css`·`tech-docs.css`, Invest의 `invest-code.css`                    | 직접 진입과 목록에서 본문으로 이동한 경우     |
+| 본문 스타일 변경      | `app/markdown-theme.css`, Tech의 `tech-document.css`·`tech-docs.css`, Invest의 `invest-code.css`                    | 직접 진입과 목록에서 본문으로 이동한 경우     |
 | 라이브러리 버전 변경  | `pnpm-workspace.yaml#catalog`, 소비 workspace manifest                                                         | lockfile, 공식 변경 내역, 전체 검사           |
 
 Client용 JSON과 서버용 `copy.ts`의 구분은 브라우저로 보내는 메시지 범위를 제한하기
@@ -62,7 +62,7 @@ Client용 JSON과 서버용 `copy.ts`의 구분은 브라우저로 보내는 메
 ## 콘텐츠와 라이브러리의 역할
 
 ```text
-content/**/*.mdx + source.config.ts
+content/**/*.md + source.config.ts
   → Fumadocs가 .source/ 생성
   → lib/fumadocs-source.ts가 collection 연결
   → lib/content-repository.ts가 검증·공개 상태 적용
@@ -73,7 +73,7 @@ content/**/*.mdx + source.config.ts
 - Zod schema와 `z.infer`가 frontmatter 검증과 타입을 함께 정의한다. 필드 추가는
   `lib/content-model.ts` 또는 `lib/invest/content.ts`에서 시작하고,
   `content-repository.ts`의 metadata 변환도 확인한다.
-- Next는 route 타입과 서버·클라이언트 경계를, Fumadocs는 MDX·검색 엔진·목차 관찰을
+- Next는 route 타입과 서버·클라이언트 경계를, Fumadocs는 Markdown·검색 엔진·목차 관찰을
   담당한다. 경로 타입을 수동으로 복제하거나 별도 목차 observer를 만들지 않는다.
 - `fumadocs-source.ts`의 `server-only`는 콘텐츠를 client에서 가져오는 실수를 빌드에서
   차단한다. Vite+ 테스트는 Vite 설정에서, Node 콘텐츠 CLI는 `scripts/register-content-plugin.ts` preload에서
@@ -90,12 +90,12 @@ content/**/*.mdx + source.config.ts
 
 | 생성물                                    | 원본                                        | 다시 만드는 명령                           |
 | ----------------------------------------- | ------------------------------------------- | ------------------------------------------ |
-| `.source/`                                | MDX와 `source.config.ts`                    | `vp run @jongminchung/web#postinstall`     |
+| `.source/`                                | Markdown와 `source.config.ts`                    | `vp run @jongminchung/web#postinstall`     |
 | `.next/types/`                            | `app/`의 route                              | `vp run @jongminchung/web#typecheck`       |
-| `generated/`, `public/excalidraw-assets/` | `public/diagrams/`와 MDX의 Excalidraw scene | Web `dev` 또는 `build`                     |
+| `generated/`, `public/excalidraw-assets/` | `public/diagrams/`와 Markdown의 Excalidraw scene | Web `dev` 또는 `build`                     |
 | Playwright 기준 이미지                    | 브라우저 렌더링                             | 의도한 디자인 변경에서만 diff 검토 후 갱신 |
 
-새 MDX 파일이 조회되지 않으면 `.source/`를 재생성한다. Excalidraw는 build 전에 SVG를
+새 Markdown 파일이 조회되지 않으면 `.source/`를 재생성한다. Excalidraw는 build 전에 SVG를
 생성한다. 검색은 별도 JSON 파일을 편집하지 않고 locale별 검색 route에서 제공한다.
 폰트 파생본은 [폰트 안내](../../apps/web/app/fonts/README.md)의 절차로 갱신한다.
 
@@ -120,7 +120,7 @@ Playwright는 3100 포트에 테스트 서버가 없으면 fixture를 포함한 
 | 실패한 검사               | 먼저 확인할 곳                                         |
 | ------------------------- | ------------------------------------------------------ |
 | `PageProps`·route 타입    | route 경로와 `.next/types/` 재생성                     |
-| frontmatter·번역 오류     | 오류에 표시된 MDX 경로와 schema 필드                   |
+| frontmatter·번역 오류     | 오류에 표시된 Markdown 경로와 schema 필드                   |
 | `server-only` import 오류 | Client Component가 콘텐츠 loader를 가져왔는지          |
 | Knip 의존성 오류          | 실제 import·CLI·생성 script 사용처; 자동 삭제하지 않기 |
 | 브라우저 interaction      | `apps/web/test-results/`의 screenshot·trace와 해당 E2E |

@@ -14,11 +14,11 @@ const preparedAssetIds = {
 export function preparedExcalidrawAssetId(src: string): string {
   const { slug } = parseExcalidrawAssetSrc(src);
   const id = preparedAssetIds[slug as keyof typeof preparedAssetIds];
-  if (id === undefined) throw new Error(`Excalidraw asset is not registered for MDX: ${src}`);
+  if (id === undefined) throw new Error(`Excalidraw asset is not registered for Markdown: ${src}`);
   return id;
 }
 
-/** 빌드에서 생성된 standalone Excalidraw SVG를 MDX에 light·dark 쌍으로 렌더링함 */
+/** 빌드에서 생성된 standalone Excalidraw SVG를 Markdown에 light·dark 쌍으로 렌더링함 */
 export function ExcalidrawAssetDiagram({
   ariaLabel,
   caption,

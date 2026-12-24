@@ -26,7 +26,7 @@
 ## 유지할 Vite+ 테스트
 
 - **콘텐츠 schema와 입력 검증 테스트는 유지함**
-  - 근거: MDX frontmatter와 투자 노트는 build·검색·route가 공유하는 데이터 경계임
+  - 근거: Markdown frontmatter와 투자 노트는 build·검색·route가 공유하는 데이터 경계임
   - 대상: `apps/web/lib/content-model.test.ts`, `apps/web/lib/invest/content.test.ts`, `apps/web/lib/tech/excalidraw-scene.test.ts`
   - 사례: 지원하지 않는 locale·field, 중복 tag·element ID, credential을 포함한 URL, 누락된 Excalidraw binary asset 거부가 해당함
 
@@ -88,7 +88,7 @@
 
 - **framework 설정은 소스 문자열 대신 실제 합성된 설정을 확인함**
   - 대상: `apps/web/next.config.test.ts`
-  - MDX·i18n plugin을 적용한 설정의 Compiler·Cache Components·TypeScript 정책을 확인함
+  - Markdown·i18n plugin을 적용한 설정의 Compiler·Cache Components·TypeScript 정책을 확인함
   - 특정 컴포넌트의 `use memo` 문구나 route 파일 목록을 고정하지 않음. Compiler 적용과 허용되지 않는 route 설정은 실제 Next build에서 검증함
 
 - **공용 목차는 브라우저에서 상태 일치를 확인함**
@@ -119,7 +119,7 @@
   - 명령: `vp run @jongminchung/web#test`
   - 근거: 빠른 규칙 검증으로 오류 위치를 콘텐츠 schema·routing·생성물 중 하나로 좁힐 수 있음
 
-- **route, Client Component, browser storage, MDX rendering 변경은 E2E를 추가 실행함**
+- **route, Client Component, browser storage, Markdown rendering 변경은 E2E를 추가 실행함**
   - 명령: `vp run @jongminchung/web#test:e2e`
   - 근거: Next.js 공식 가이드의 production server 기반 E2E 경계와 일치함
 

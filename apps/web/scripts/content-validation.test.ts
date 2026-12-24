@@ -32,8 +32,8 @@ function createBlogPost(
   return {
     metadata,
     body: `## ${metadata.title}\n`,
-    filePath: `/fixture/blog/${locale}/${id}.mdx`,
-    relativePath: `${locale}/${id}.mdx`,
+    filePath: `/fixture/blog/${locale}/${id}.md`,
+    relativePath: `${locale}/${id}.md`,
     extractedReferences: [],
   };
 }
@@ -62,8 +62,8 @@ function createDocsPage(
   return {
     metadata,
     body: `## ${metadata.title}\n`,
-    filePath: `/fixture/docs/${locale}/${metadata.area}/${id}.mdx`,
-    relativePath: `${locale}/${metadata.area}/${id}.mdx`,
+    filePath: `/fixture/docs/${locale}/${metadata.area}/${id}.md`,
+    relativePath: `${locale}/${metadata.area}/${id}.md`,
     extractedReferences: [],
   };
 }
@@ -103,8 +103,8 @@ function createInvestmentNote(
   return {
     metadata,
     body: `## ${locale} durable investing\n\nArticle body`,
-    filePath: `/fixture/${locale}/notes/${metadata.id}.mdx`,
-    relativePath: `${locale}/notes/${metadata.id}.mdx`,
+    filePath: `/fixture/${locale}/notes/${metadata.id}.md`,
+    relativePath: `${locale}/notes/${metadata.id}.md`,
     extractedReferences: [],
   };
 }
@@ -156,10 +156,10 @@ describe("Blog·Docs 콘텐츠 계약", () => {
   test("물리적 경로와 locale 누락을 보고함", () => {
     expect(() =>
       validateBlogPosts([
-        { ...createBlogPost("ko"), relativePath: "ko/wrong.mdx" },
+        { ...createBlogPost("ko"), relativePath: "ko/wrong.md" },
         createBlogPost("en"),
       ]),
-    ).toThrow("expected path ko/blog-post.mdx");
+    ).toThrow("expected path ko/blog-post.md");
     expect(() => validateDocsPages([createDocsPage("ko")])).toThrow(
       "Docs page docs-page is missing locales: en",
     );
@@ -235,9 +235,9 @@ describe("투자 노트 계약", () => {
     expect(() =>
       validateInvestmentNotes([
         createInvestmentNote("ko"),
-        { ...createInvestmentNote("en"), relativePath: "en/notes/wrong.mdx" },
+        { ...createInvestmentNote("en"), relativePath: "en/notes/wrong.md" },
       ]),
-    ).toThrow("expected en/notes/durable-investing.mdx");
+    ).toThrow("expected en/notes/durable-investing.md");
   });
 
   test("일반 Markdown을 허용하고 과거 구분 wrapper를 거부함", () => {

@@ -16,13 +16,12 @@ const features = [
 export async function getReadingSamples(locale: Locale) {
   return Promise.all(
     features.map(async (feature) => {
-      const entry = readingSamples.find(
-        (sample) => sample.info.path === `${locale}/${feature}.mdx`,
-      );
+      const entry = readingSamples.find((sample) => sample.info.path === `${locale}/${feature}.md`);
       if (!entry) throw new Error(`Missing reading sample: ${locale}/${feature}`);
       const content = await entry.load();
-      const source = content._exports.readingSource;
-      if (typeof source !== "string") throw new Error(`Missing MDX source: ${entry.info.path}`);
+      const source = content.source;
+      if (typeof source !== "string")
+        throw new Error(`Missing Markdown source: ${entry.info.path}`);
       return {
         feature,
         title: entry.title,

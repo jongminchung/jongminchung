@@ -44,8 +44,8 @@ function source(
       ...overrides,
     },
     body: sourceBody,
-    filePath: `/workspace/apps/web/content/invest/${locale}/notes/margin-of-safety.mdx`,
-    relativePath: `${locale}/notes/margin-of-safety.mdx`,
+    filePath: `/workspace/apps/web/content/invest/${locale}/notes/margin-of-safety.md`,
+    relativePath: `${locale}/notes/margin-of-safety.md`,
   };
 }
 
@@ -73,9 +73,9 @@ describe("Investment source collection", () => {
     expect(() =>
       createInvestmentNoteCollection([
         source("ko"),
-        { ...source("en"), relativePath: "en/notes/wrong-id.mdx" },
+        { ...source("en"), relativePath: "en/notes/wrong-id.md" },
       ]),
-    ).toThrow(/expected en\/notes\/margin-of-safety\.mdx/u);
+    ).toThrow(/expected en\/notes\/margin-of-safety\.md/u);
   });
 
   it("과거 구분 wrapper를 사용한 본문을 거부함", () => {

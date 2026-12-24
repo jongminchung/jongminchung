@@ -2,7 +2,7 @@ import { InvestmentNotePage } from "#invest-components/InvestmentNotePage";
 import { findInvestmentNote, getInvestmentNotes, loadInvestmentNote } from "#lib/invest/notes";
 import { alternateLocale, getLocaleProtocol } from "#lib/locale";
 import { isLocale, siteOrigins } from "#lib/site-routing";
-import { articleMdxComponents } from "#mdx-components";
+import { articleMarkdownComponents } from "#markdown-components";
 import type { Metadata } from "#start/metadata";
 import { notFound } from "#start/navigation.server";
 import type { PageProps } from "#start/page-props";
@@ -66,7 +66,7 @@ export default async function NotePage({
       related={getInvestmentNotes(locale)}
       toc={loaded.toc}
     >
-      <loaded.Content components={articleMdxComponents} />
+      <loaded.Content components={articleMarkdownComponents} />
     </InvestmentNotePage>
   );
 }

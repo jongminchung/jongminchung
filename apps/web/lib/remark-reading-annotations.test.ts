@@ -1,6 +1,6 @@
 import type { Root } from "mdast";
 import { describe, expect, test } from "vite-plus/test";
-import { remarkReadingAnnotations, readingStructureOptions } from "./remark-reading-annotations";
+import { remarkReadingAnnotations } from "./remark-reading-annotations";
 
 function quote(text: string): Root {
   return {
@@ -14,7 +14,7 @@ function quote(text: string): Root {
   };
 }
 
-describe("MDX 읽기 주석", () => {
+describe("Markdown 읽기 주석", () => {
   for (const [kind, title] of [
     ["NOTE", "참고"],
     ["TIP", "팁"],
@@ -25,15 +25,11 @@ describe("MDX 읽기 주석", () => {
     test(`${kind} 표식만 제거하고 한국어 제목과 본문을 보존함`, () => {
       const tree = quote(`[!${kind}]\n본문`);
       remarkReadingAnnotations()(tree, {
-        path: "/content/tech/blog/ko/example.mdx",
+        path: "/content/tech/blog/ko/example.md",
       });
       expect(tree.children[0]).toMatchObject({
-        type: "mdxJsxFlowElement",
-        name: "MarkdownAlert",
-        attributes: [
-          { name: "kind", value: kind?.toLowerCase() },
-          { name: "title", value: title },
-        ],
+        type: "blockquote",
+        data: { hName: "MarkdownAlert", hProperties: { kind: kind?.toLowerCase(), title } },
         children: [{ type: "paragraph", children: [{ type: "text", value: "본문" }] }],
       });
     });
@@ -72,13 +68,10 @@ describe("MDX 읽기 주석", () => {
     ];
     node.children.push(...content);
     remarkReadingAnnotations()(tree, {
-      path: "content/invest/en/notes/example.mdx",
+      path: "content/invest/en/notes/example.md",
     });
     expect(tree.children[0]).toMatchObject({
-      attributes: [
-        { name: "kind", value: "note" },
-        { name: "title", value: "Note" },
-      ],
+      data: { hProperties: { kind: "note", title: "Note" } },
       children: content,
     });
   });
@@ -95,101 +88,4 @@ describe("MDX 읽기 주석", () => {
       expect(tree).toEqual(before);
     }
   });
-  test("inline/flow mark의 속성과 자식을 보존해 Highlight로 연결함", () => {
-    const tree: Root = {
-      type: "root",
-      children: [
-        {
-          type: "paragraph",
-          children: [
-            {
-              type: "mdxJsxTextElement",
-              name: "mark",
-              attributes: [],
-              children: [{ type: "text", value: "핵심" }],
-            },
-          ],
-        },
-        {
-          type: "mdxJsxFlowElement",
-          name: "mark",
-          attributes: [],
-          children: [],
-        },
-      ],
-    };
-    remarkReadingAnnotations()(tree, {});
-    expect(tree.children[0]).toMatchObject({
-      children: [{ name: "Highlight", children: [{ value: "핵심" }] }],
-    });
-    expect(tree.children[1]).toMatchObject({ name: "Highlight" });
-  });
-});
-
-test("native 읽기 요소의 속성과 문서 구조를 유지함", () => {
-  for (const [name, component] of [
-    ["details", "Details"],
-    ["summary", "Summary"],
-    ["dl", "Glossary"],
-    ["dt", "Term"],
-    ["dd", "Definition"],
-  ]) {
-    const tree: Root = {
-      type: "root",
-      children: [
-        {
-          type: "mdxJsxFlowElement",
-          name: name ?? null,
-          attributes: [{ type: "mdxJsxAttribute", name: "id", value: "definition" }],
-          children: [],
-        },
-      ],
-    };
-    remarkReadingAnnotations()(tree, {});
-    expect(tree.children[0]).toMatchObject({
-      name: component,
-      attributes: [{ name: "id", value: "definition" }],
-    });
-  }
-});
-
-test("용어·직접 JSX 설명을 색인하면서 중첩 제목·문단을 가리지 않음", () => {
-  const base = {
-    type: "mdxJsxFlowElement" as const,
-    name: "Definition",
-    attributes: [],
-  };
-  expect(
-    readingStructureOptions.mdxTypes({
-      ...base,
-      type: "mdxJsxTextElement",
-      children: [{ type: "text", value: "용어 정의" }],
-    }),
-  ).toBe(true);
-  expect(
-    readingStructureOptions.mdxTypes({
-      ...base,
-      children: [
-        {
-          type: "heading",
-          depth: 3,
-          children: [{ type: "text", value: "제목" }],
-        },
-      ],
-    }),
-  ).toBe(false);
-  expect(
-    readingStructureOptions.mdxTypes({
-      ...base,
-      children: [{ type: "paragraph", children: [{ type: "text", value: "문단" }] }],
-    }),
-  ).toBe(false);
-  expect(
-    readingStructureOptions.mdxTypes({
-      ...base,
-      name: "Unrelated",
-      type: "mdxJsxTextElement",
-      children: [{ type: "text", value: "기존 동작" }],
-    }),
-  ).toBe(false);
 });

@@ -1,6 +1,6 @@
 ---
 name: generate-article-image
-description: Generate, regenerate, or review canonical editorial images for Jongmin Chung web articles from a user-provided MDX file path. Use for article artwork under apps/web/public/tech/articles or apps/web/public/invest, including requests for thumbnails, hero images, or OpenAI Developer Blog-like art direction. Prompt for the article path when it is missing. Do not use for Excalidraw diagrams, screenshots, or general site UI assets.
+description: Generate, regenerate, or review canonical editorial images for Jongmin Chung web articles from a user-provided Markdown file path. Use for article artwork under apps/web/public/tech/articles or apps/web/public/invest, including requests for thumbnails, hero images, or OpenAI Developer Blog-like art direction. Prompt for the article path when it is missing. Do not use for Excalidraw diagrams, screenshots, or general site UI assets.
 ---
 
 # Generate article images
@@ -12,14 +12,14 @@ article-to-prompt map. Run every command from the repository root with
 ## Resolve the article contract
 
 - Require one concrete source path matching one of these forms
-  - `apps/web/content/tech/blog/<locale>/<article-id>.mdx`
-  - `apps/web/content/invest/<locale>/notes/<article-id>.mdx`
-- If the path is missing, ask only for the source `MDX` path before proceeding
+  - `apps/web/content/tech/blog/<locale>/<article-id>.md`
+  - `apps/web/content/invest/<locale>/notes/<article-id>.md`
+- If the path is missing, ask only for the source `Markdown` path before proceeding
 - Resolve the locale pair, canonical output, image contract, and bundled
   references with the CLI
 
 ```bash
-vp exec generate-article-image prepare --article <mdx-path>
+vp exec generate-article-image prepare --article <markdown-path>
 ```
 
 - Treat the returned JSON as the source of truth
@@ -48,7 +48,7 @@ vp exec generate-article-image prepare --article <mdx-path>
 
 ```bash
 vp exec generate-article-image prepare \
-  --article <mdx-path> \
+  --article <markdown-path> \
   --reference composition=<filename> \
   --reference palette=<filename> \
   --reference material=<filename>
@@ -73,7 +73,7 @@ vp exec generate-article-image prepare \
 
 ```bash
 vp exec generate-article-image analyze \
-  --article <mdx-path> \
+  --article <markdown-path> \
   --input <generated-image-path> \
   --reference composition=<filename> \
   --reference palette=<filename> \
@@ -100,7 +100,7 @@ vp exec generate-article-image analyze \
 
 ```bash
 vp exec generate-article-image finalize \
-  --article <mdx-path> \
+  --article <markdown-path> \
   --input <generated-image-path> \
   --reference composition=<filename> \
   --reference palette=<filename> \
@@ -116,7 +116,7 @@ vp exec generate-article-image finalize \
 - Verify the canonical asset and repository state
 
 ```bash
-vp exec generate-article-image validate --article <mdx-path>
+vp exec generate-article-image validate --article <markdown-path>
 git diff --check
 git status --short
 ```

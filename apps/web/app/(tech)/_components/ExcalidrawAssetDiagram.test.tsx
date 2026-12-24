@@ -10,7 +10,7 @@ const appRoot = process.cwd().endsWith("/apps/web")
   : resolve(process.cwd(), "apps/web");
 const diagramsRoot = resolve(appRoot, "public/diagrams");
 
-describe("MDX standalone Excalidraw asset", () => {
+describe("Markdown standalone Excalidraw asset", () => {
   it.each(["rke2-gitops-ownership", "rke2spray-kubespray-execution-models"])(
     "생성 SVG ID가 %s 원본 hash와 일치함",
     async (slug) => {

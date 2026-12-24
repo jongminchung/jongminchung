@@ -27,7 +27,6 @@
     {
       "description": "Keep dependency updates within the framework lane.",
       "matchPackageNames": [
-        "@mdx-js/**",
         "@next/**",
         "@tanstack/react-query",
         "next",

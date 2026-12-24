@@ -1,6 +1,5 @@
 import { deflateSync } from "node:zlib";
-import type { Code, Root } from "mdast";
-import type { MdxJsxFlowElement } from "mdast-util-mdx-jsx";
+import type { Code, Root, Image } from "mdast";
 import { visit } from "unist-util-visit";
 
 export interface KrokiUrlOptions {
@@ -17,17 +16,8 @@ export function encodeKrokiDiagram(source: string): string {
   return deflateSync(Buffer.from(source, "utf8"), { level: 9 }).toString("base64url");
 }
 
-function krokiImage(alt: string, url: string): MdxJsxFlowElement {
-  return {
-    type: "mdxJsxFlowElement",
-    name: "img",
-    attributes: [
-      { type: "mdxJsxAttribute", name: "alt", value: alt },
-      { type: "mdxJsxAttribute", name: "src", value: url },
-      { type: "mdxJsxAttribute", name: "loading", value: "lazy" },
-    ],
-    children: [],
-  };
+function krokiImage(alt: string, url: string): Image {
+  return { type: "image", alt, url, data: { hProperties: { loading: "lazy" } } };
 }
 
 /** PlantUML 코드 블록을 빌드 네트워크 호출이 없는 Kroki 이미지 URL로 변환함 */

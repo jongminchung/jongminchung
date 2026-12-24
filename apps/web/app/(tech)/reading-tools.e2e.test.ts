@@ -8,7 +8,7 @@ for (const [locale, mode, theme, width, forcedColors] of [
   ["en", "article", "dark", 1280, "none"],
   ["ko", "docs", "dark", 390, "active"],
 ] as const) {
-  test(`실제 MDX 읽기 도구 ${locale}/${mode}/${theme}/${forcedColors}`, async ({
+  test(`실제 Markdown 읽기 도구 ${locale}/${mode}/${theme}/${forcedColors}`, async ({
     page,
   }, testInfo) => {
     await page.setViewportSize({ width, height: 900 });

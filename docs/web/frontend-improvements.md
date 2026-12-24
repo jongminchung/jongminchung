@@ -19,13 +19,13 @@
 | React·shadcn/ui | 검색창에 `Base UI`의 `initialFocus`·`finalFocus`를 사용함            | 초점 이동의 effect·ref·animation-frame 중복 제어를 줄임                        |
 | TypeScript      | `next-intl`의 `AppConfig`를 메시지 원본으로 보강함                   | 잘못된 namespace·key·locale을 컴파일 단계에서 발견함                           |
 | Tailwind        | 공용 코드블록 CSS와 Tech의 Docs layout CSS를 구분함                  | 사용하지 않는 Home·Notebook·Flux layout의 utility 생성을 제외함                |
-| MDX             | 데이터 추출용 CLI에서 렌더링 전용 구문 강조를 생략함                 | 콘텐츠 검사와 Next 빌드 사이의 중복 작업을 줄임                                |
+| Markdown        | 데이터 추출용 CLI에서 렌더링 전용 구문 강조를 생략함                 | 콘텐츠 검사와 Next 빌드 사이의 중복 작업을 줄임                                |
 
 - [검색창 로딩](<../../apps/web/app/(tech)/_components/SearchPalette.tsx>), [검색창 UI](<../../apps/web/app/(tech)/_components/SearchDialog.tsx>), [이미지](../../apps/web/components/EditorialImage.tsx), [폰트 재생성](../../apps/web/app/fonts/README.md)에 구현 경계를 기록함
 - Invest 코드블록 CSS는 노트 본문의 layout으로 옮겨 노트 목록 링크의 미리 읽기에 포함되지 않도록 함
-- [코드블록 CSS](../../apps/web/app/mdx-theme.css)는 Web 앱이 소유하며 공용 `packages/ui`에 제품별 스타일을 추가하지 않음
+- [코드블록 CSS](../../apps/web/app/markdown-theme.css)는 Web 앱이 소유하며 공용 `packages/ui`에 제품별 스타일을 추가하지 않음
 - `@fumadocs/tailwind`는 기존 전이 의존성 0.1.1을 직접 선언하여 사용한 typography plugin의 의존성을 명시함
-- 데이터 추출 모드는 `JAMIE_MDX_METADATA_ONLY=1`인 CLI에만 적용하며 실제 Next 페이지에는 원래 구문 강조를 유지함
+- Markdown 빌드 시 구문 강조 결과와 검색 데이터를 생성함
 - 폰트 파생본은 `Jamie Latin`으로 명명하며 원본 저작권·라이선스와 가변 weight·hinting을 보존함
 - 공식 API 근거는 [Next lazy loading](https://nextjs.org/docs/app/guides/lazy-loading), [Base UI Dialog](https://base-ui.com/react/components/dialog), [next-intl TypeScript](https://next-intl.dev/docs/workflows/typescript), [Tailwind source detection](https://tailwindcss.com/docs/detecting-classes-in-source-files)임
 
@@ -35,7 +35,7 @@
 - 주간 콘텐츠 보고서의 업로드 경로를 workspace의 실제 출력 경로로 수정함
 - 보고서 파일이 누락되면 artifact 단계가 실패하도록 명시함
 - 글 목록의 이미지 검사는 새 글 추가로 대상이 다음 페이지로 이동해도 탐색하도록 수정함
-- 전체 MDX corpus를 처리하는 검색 통합 검사에 제한된 별도 시간 예산을 부여함
+- 전체 Markdown corpus를 처리하는 검색 통합 검사에 제한된 별도 시간 예산을 부여함
 
 ## 1차 개선 당시 브라우저 전송량
 

@@ -150,7 +150,7 @@ export async function resolveTechDocsPage(
   return resolveCachedTechDocsPage(locale, slugs.join("/"));
 }
 
-/** 이미 해석된 Docs article의 MDX 본문만 로드함 */
+/** 이미 해석된 Docs article의 Markdown 본문만 로드함 */
 export async function loadResolvedTechDocsPage(
   model: Extract<ResolvedTechDocsPage, { kind: "article" }>,
 ): Promise<LoadedDocument> {

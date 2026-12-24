@@ -8,7 +8,7 @@ import {
   TelemetryStorageLifecycle,
 } from "./PlatformArchitectureVisuals";
 
-describe("플랫폼 아키텍처 MDX 시각화", () => {
+describe("플랫폼 아키텍처 Markdown 시각화", () => {
   it("C4 수준과 한국어 소유권 경계를 렌더링함", () => {
     const context = renderToStaticMarkup(<C4ArchitectureMap level="context" locale="ko" />);
     const container = renderToStaticMarkup(<C4ArchitectureMap level="container" locale="ko" />);

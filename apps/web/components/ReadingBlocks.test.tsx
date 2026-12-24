@@ -13,7 +13,7 @@ import {
   CodeNote,
 } from "./ReadingBlocks";
 
-describe("MDX 읽기 블록", () => {
+describe("Markdown 읽기 블록", () => {
   test("native 펼침 상태·용어 anchor·재정의 class를 보존함", () => {
     const html = renderToStaticMarkup(
       <Details open className="my-2">

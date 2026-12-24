@@ -197,7 +197,7 @@ function parseArticlePath(repositoryPath: string): {
   kind: ArticleKind;
 } {
   const techMatch = repositoryPath.match(
-    /^apps\/web\/content\/tech\/blog\/(?:en|ko)\/([^/]+)\.mdx$/,
+    /^apps\/web\/content\/tech\/blog\/(?:en|ko)\/([^/]+)\.md$/,
   );
   if (techMatch !== null) {
     const id = techMatch[1] ?? fail(`Cannot derive tech article ID: ${repositoryPath}`);
@@ -208,7 +208,7 @@ function parseArticlePath(repositoryPath: string): {
   }
 
   const investmentMatch = repositoryPath.match(
-    /^apps\/web\/content\/invest\/(?:en|ko)\/notes\/([^/]+)\.mdx$/,
+    /^apps\/web\/content\/invest\/(?:en|ko)\/notes\/([^/]+)\.md$/,
   );
   if (investmentMatch !== null) {
     const id = investmentMatch[1] ?? fail(`Cannot derive investment article ID: ${repositoryPath}`);
@@ -219,7 +219,7 @@ function parseArticlePath(repositoryPath: string): {
   }
 
   return fail(
-    `Unsupported article path: ${repositoryPath}. Pass one tech blog or investment note MDX file`,
+    `Unsupported article path: ${repositoryPath}. Pass one tech blog or investment note Markdown file`,
   );
 }
 
@@ -246,8 +246,8 @@ export async function resolveArticleContext(
   const locales = ["en", "ko"] as const;
   const sourcePaths = locales.map((locale) =>
     article.kind === "tech"
-      ? join(repositoryRoot, `apps/web/content/tech/blog/${locale}/${article.id}.mdx`)
-      : join(repositoryRoot, `apps/web/content/invest/${locale}/notes/${article.id}.mdx`),
+      ? join(repositoryRoot, `apps/web/content/tech/blog/${locale}/${article.id}.md`)
+      : join(repositoryRoot, `apps/web/content/invest/${locale}/notes/${article.id}.md`),
   );
 
   for (const sourcePath of sourcePaths) {
@@ -585,10 +585,10 @@ export async function finalizeImage(
 
 function printUsage(): void {
   process.stdout.write(`Usage:
-  vp exec generate-article-image prepare --article <mdx-path> [--reference <role>=<filename> ...]
-  vp exec generate-article-image analyze --article <mdx-path> --input <generated-image> --reference <role>=<filename> ...
-  vp exec generate-article-image finalize --article <mdx-path> --input <generated-image> --reference <role>=<filename> ...
-  vp exec generate-article-image validate --article <mdx-path>
+  vp exec generate-article-image prepare --article <markdown-path> [--reference <role>=<filename> ...]
+  vp exec generate-article-image analyze --article <markdown-path> --input <generated-image> --reference <role>=<filename> ...
+  vp exec generate-article-image finalize --article <markdown-path> --input <generated-image> --reference <role>=<filename> ...
+  vp exec generate-article-image validate --article <markdown-path>
 
 Required reference roles: composition, palette, material
 Optional reference roles: contrast, motion

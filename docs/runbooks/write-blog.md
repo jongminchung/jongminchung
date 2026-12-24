@@ -11,25 +11,25 @@ Tech Blog는 경험과 근거를 바탕으로 하나의 주장을 설명하는 �
 실험·코드·출처로 답한다. 요약인 `description`에는 독자가 얻을 결과를 적는다.
 
 1. 소문자 영문·숫자·하이픈으로 ID를 정한다. 예: `cache-invalidation-notes`.
-2. `apps/web/content/tech/blog/ko/cache-invalidation-notes.mdx`와
-   `apps/web/content/tech/blog/en/cache-invalidation-notes.mdx`를 만든다.
-3. 같은 ID가 Blog나 Docs에 이미 없는지 검색한다. Blog는 하위 폴더와 `index.mdx`를
+2. `apps/web/content/tech/blog/ko/cache-invalidation-notes.md`와
+   `apps/web/content/tech/blog/en/cache-invalidation-notes.md`를 만든다.
+3. 같은 ID가 Blog나 Docs에 이미 없는지 검색한다. Blog는 하위 폴더와 `index.md`를
    지원하지 않는다. 파일명이 공개 URL이므로 발행 후에는 가급적 유지한다.
 
 ```sh
-rg --files apps/web/content/tech | rg '/cache-invalidation-notes\.mdx$'
+rg --files apps/web/content/tech | rg '/cache-invalidation-notes\.md$'
 ```
 
 한국어 공개 URL은 Tech 사이트의 `/ko/cache-invalidation-notes`, 영어는
 `/en/cache-invalidation-notes`다. URL에 `/tech`나 `/blog`를 붙이지 않는다.
 
-## MDX 시작 예제
+## Markdown 시작 예제
 
 아래 내용을 한국어 파일에 복사하고 예시 제목·날짜·출처·본문을 실제 내용으로 바꾼다.
 `sourceUrl`은 대표 근거의 인증정보 없는 HTTPS URL이며 필수다. 여러 근거는 본문에서
 각 주장 가까이에 링크나 각주로 추가한다.
 
-```mdx
+```markdown
 ---
 title: "캐시 무효화 시점을 결정한 과정"
 description: "변경 빈도와 오래된 데이터 허용 시간을 기준으로 캐시 정책을 비교한다."
@@ -85,14 +85,14 @@ sourceUrl: https://example.com/cache-reference
 `/en/…`으로 바꾼다. 연결 대상이 공개되어 실제로 열리는지도 확인한다.
 
 이미지는 `apps/web/public/tech/articles/<id>.png`에 준비한다. 별도의 `image` 필드를
-추가하지 않는다. MDX 구성 요소는 [기존 구현](<../../apps/web/app/(tech)/_components/mdx-components.tsx>)에
+추가하지 않는다. Markdown 구성 요소는 [기존 구현](<../../apps/web/app/(tech)/_components/markdown-components.tsx>)에
 등록된 것을 사용하고, 사용 예는 기존 글을 참고한다.
 
 ## 검증하고 발행하기
 
 [콘텐츠 편집과 발행](content.md)의 파일 개수 갱신, 이미지 준비, 검증·미리보기·배포
 절차를 따른다. 새 한영 글 한 쌍은 언어별 Blog 기대 개수를 각각 1씩 늘리는 변경이다.
-초안도 개수에 포함되므로 MDX 두 파일만 추가하고 끝내지 않는다.
+초안도 개수에 포함되므로 Markdown 두 파일만 추가하고 끝내지 않는다.
 
 발행 전에는 본문이 `thesis`를 뒷받침하고 `counterargument`를 다루는지, 예시 출처와
 날짜를 교체했는지 확인한다. 공개 후에는 두 언어의 글 페이지·목록·검색·이미지·언어

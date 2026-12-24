@@ -1,7 +1,7 @@
 @import "@jongminchung/ui/globals.css";
 @import "../theme.css";
 
-@source "./**/*.{ts,tsx,mdx}";
+@source "./**/*.{ts,tsx}";
 @source not "./**/*.{test,spec}.{ts,tsx}";
 
 @source "../(tech)/_components/DocsCodeBlock.tsx";

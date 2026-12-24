@@ -29,31 +29,31 @@ Markdown으로 작성하고 [저장소 문서 인덱스](../README.md)에 연결
 예를 들어 rke2spray의 새 운영 안내는 아래 파일로 만든다.
 
 ```text
-apps/web/content/tech/docs/ko/rke2spray/backup-verification.mdx
-apps/web/content/tech/docs/en/rke2spray/backup-verification.mdx
+apps/web/content/tech/docs/ko/rke2spray/backup-verification.md
+apps/web/content/tech/docs/en/rke2spray/backup-verification.md
 ```
 
 공개 URL은 `/ko/docs/rke2spray/backup-verification`과 영어 대응 경로다. 영역 아래에
 추가 하위 폴더를 만들지 않는다. ID는 영역을 제외한 파일명에서 계산되므로 다른
 Docs 영역이나 Blog와도 중복되지 않아야 한다.
 
-| 파일                                            | 역할과 주의점                                                                     |
-| ----------------------------------------------- | --------------------------------------------------------------------------------- |
-| `{locale}/index.mdx`                            | Docs 전체 개요. `documentKind`, `overview`, `area`, `id`, `locale`을 넣지 않는다. |
-| `{locale}/{area}/index.mdx`                     | 영역 개요. `documentKind`가 필요하며 `overview`는 넣지 않는다.                    |
-| `{locale}/{area}/<slug>.mdx`                    | 일반 문서. `documentKind`가 필요하다.                                             |
-| `{locale}/{area}/<slug>.mdx` + `overview: true` | 별도 주제 개요. 내부 ID가 `<slug>-overview`가 되며 일반 문서 개수에서 제외된다.   |
+| 파일                                           | 역할과 주의점                                                                     |
+| ---------------------------------------------- | --------------------------------------------------------------------------------- |
+| `{locale}/index.md`                            | Docs 전체 개요. `documentKind`, `overview`, `area`, `id`, `locale`을 넣지 않는다. |
+| `{locale}/{area}/index.md`                     | 영역 개요. `documentKind`가 필요하며 `overview`는 넣지 않는다.                    |
+| `{locale}/{area}/<slug>.md`                    | 일반 문서. `documentKind`가 필요하다.                                             |
+| `{locale}/{area}/<slug>.md` + `overview: true` | 별도 주제 개요. 내부 ID가 `<slug>-overview`가 되며 일반 문서 개수에서 제외된다.   |
 
 `id`, `locale`, `area`는 모든 Docs에서 경로로 계산한다. 일반 페이지는 `overview`를
 생략하고 `-overview`로 끝나는 파일명을 피한다. 새 글을 개수 제한에서 제외하려고
 개요로 표시하지 않는다.
 
-## 일반 문서 MDX 예제
+## 일반 문서 Markdown 예제
 
 아래 예제의 출처·날짜·내용은 실제 검증 결과로 교체한다. 이 예제는 구조를 보여주는
 초안이며, 실행 가능한 운영 절차를 채운 뒤 발행해야 한다.
 
-```mdx
+```markdown
 ---
 documentKind: how-to
 title: "백업 복원 가능 여부 확인하기"

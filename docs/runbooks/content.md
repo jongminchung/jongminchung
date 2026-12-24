@@ -1,11 +1,11 @@
 # 콘텐츠 편집과 발행
 
-모든 경로와 명령은 저장소 루트 기준이다. 원본 MDX를 직접 편집하고 이미지 편집기로
+모든 경로와 명령은 저장소 루트 기준이다. 원본 Markdown을 직접 편집하고 이미지 편집기로
 자산을 준비할 수 있다. AI 글쓰기·이미지 생성 도구는 이 절차의 선행 조건이 아니다.
 
 ## 새 글 작성 안내
 
-- [블로그 글 작성하기](write-blog.md): 주제 선정, 한영 MDX 예제, 필수 필드와 본문 구성
+- [블로그 글 작성하기](write-blog.md): 주제 선정, 한영 Markdown 예제, 필수 필드와 본문 구성
 - [시리즈 글 작성하기](write-series.md): 시리즈 등록, 회차 연결과 순차 발행
 - [공식 문서 작성하기](write-docs.md): 문서 유형, 검증 근거, Docs 경로와 Sidebar 구성
 
@@ -13,11 +13,11 @@
 
 ## 수정할 원본 찾기
 
-| 종류      | 원본                                                            | 공개 경로                        |
-| --------- | --------------------------------------------------------------- | -------------------------------- |
-| Tech Blog | `apps/web/content/tech/blog/{ko,en}/<id>.mdx`                   | Tech의 `/{locale}/{id}`          |
-| Tech Docs | `apps/web/content/tech/docs/{ko,en}/<area>/*.mdx`와 `meta.json` | Tech의 `/{locale}/docs/{area}/…` |
-| Invest    | `apps/web/content/invest/{ko,en}/notes/<id>.mdx`                | Invest의 `/{locale}/notes/{id}`  |
+| 종류      | 원본                                                           | 공개 경로                        |
+| --------- | -------------------------------------------------------------- | -------------------------------- |
+| Tech Blog | `apps/web/content/tech/blog/{ko,en}/<id>.md`                   | Tech의 `/{locale}/{id}`          |
+| Tech Docs | `apps/web/content/tech/docs/{ko,en}/<area>/*.md`와 `meta.json` | Tech의 `/{locale}/docs/{area}/…` |
+| Invest    | `apps/web/content/invest/{ko,en}/notes/<id>.md`                | Invest의 `/{locale}/notes/{id}`  |
 
 파일을 찾을 때 제목이나 본문 일부를 검색한다.
 
@@ -31,7 +31,7 @@ routing 회귀 검증을 함께 준비한다.
 
 ## Tech Blog·Docs 추가하기
 
-1. 같은 종류의 기존 `ko`·`en` MDX를 읽고 새 파일을 만든다. Blog의 파일명은
+1. 같은 종류의 기존 `ko`·`en` Markdown을 읽고 새 파일을 만든다. Blog의 파일명은
    소문자 영문·숫자와 하이픈으로 된 ID다. Tech의 `id`, `locale`, Docs `area`는
    경로에서 파생되므로 frontmatter에 임의로 추가하지 않는다.
 2. 제목·요약·본문·태그·출처를 작성하고 날짜를 실제 변경 이력에 맞춘다.
@@ -41,7 +41,7 @@ routing 회귀 검증을 함께 준비한다.
    [series.ts](../../apps/web/lib/tech/series.ts)에 등록된 `series`와 양의 정수
    `seriesOrder`를 함께 지정한다. 같은 언어·시리즈에서 순서를 중복하지 않는다.
 4. Docs는 같은 영역의 문서 유형과 `meta.json` 탐색 순서를 확인한다.
-   개요와 일반 문서는 경로 규칙이 다르므로 `index.mdx`를 일반 문서처럼 복사하지 않는다.
+   개요와 일반 문서는 경로 규칙이 다르므로 `index.md`를 일반 문서처럼 복사하지 않는다.
 5. 처음에는 `publicationStatus: draft`로 저장한다. Tech의 `status`는
    `stable`, `deprecated`, `experimental` 중 문서 상태이며 공개 여부와 별개다.
 
@@ -53,9 +53,9 @@ Tech는 언어별 공개 상태를 별도로 둘 수 있다. 번역 파일 자�
 
 ## 투자 노트 추가하기
 
-[한국어 양식](../../apps/web/content/invest/templates/note.ko.mdx.example)과
-[영어 양식](../../apps/web/content/invest/templates/note.en.mdx.example)을 각각
-`content/invest/ko/notes/<id>.mdx`, `content/invest/en/notes/<id>.mdx`로 복사한다
+[한국어 양식](../../apps/web/content/invest/templates/note.ko.md.example)과
+[영어 양식](../../apps/web/content/invest/templates/note.en.md.example)을 각각
+`content/invest/ko/notes/<id>.md`, `content/invest/en/notes/<id>.md`로 복사한다
 (이 두 경로는 `apps/web` 기준).
 
 양식의 예시 ID·날짜·출처·이미지를 실제 값으로 바꾸고 선택적 `series`는 필요할 때만
@@ -80,7 +80,7 @@ Tech는 언어별 공개 상태를 별도로 둘 수 있다. 번역 파일 자�
 | Tech 글 이미지 | `apps/web/public/tech/articles/<id>.png` | ID에서 `/tech/articles/<id>.png` 생성               |
 | Invest 이미지  | `apps/web/public/invest/<id>.png`        | frontmatter의 `image: /invest/<id>.png`, `imageAlt` |
 
-본문 이미지는 기존 MDX component 사용 예를 따른다. 밝은·어두운 테마 모두에서
+본문 이미지는 기존 Markdown component 사용 예를 따른다. 밝은·어두운 테마 모두에서
 가독성을 확인하고 출처·사용 권한을 기록한다. Excalidraw와 폰트는
 [생성물 안내](../web/README.md)를 따른다.
 
@@ -93,9 +93,9 @@ vp run @jongminchung/web#test
 vp run @jongminchung/web#build
 ```
 
-`postinstall`은 새 MDX의 `.source` entry를 생성한다. build는 entry 재생성,
+`postinstall`은 새 Markdown의 `.source` entry를 생성한다. build는 entry 재생성,
 콘텐츠 검증, Excalidraw 검사와 Next build를 수행한다. `.source`, `.next`,
-검색 결과를 직접 수정하지 않는다. `docs`의 Markdown 링크 검사만으로 MDX 검증을
+검색 결과를 직접 수정하지 않는다. `docs`의 Markdown 링크 검사만으로 Markdown 검증을
 대체할 수 없다.
 
 초안은 공개 페이지에서 보이지 않는 것이 정상이다. 본문 미리보기는 로컬 작업

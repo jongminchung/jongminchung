@@ -128,7 +128,7 @@ export async function createEvidenceReport(now = new Date(), network = false): P
           ? "warning"
           : "none";
     return {
-      relativePath: `${metadata.locale}/${metadata.id}.mdx`,
+      relativePath: `${metadata.locale}/${metadata.id}.md`,
       id: metadata.id,
       locale: metadata.locale,
       verifiedAt: metadata.verifiedAt ?? null,

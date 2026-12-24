@@ -11,7 +11,7 @@ import {
 
 const execFileAsync = promisify(execFile);
 const appRoot = resolve(import.meta.dirname, "../..");
-// 실제 MDX 전체 컴파일과 색인 생성은 단위 검사의 60초 예산과 분리함
+// 실제 Markdown 전체 컴파일과 색인 생성은 단위 검사의 60초 예산과 분리함
 const corpusTimeoutMs = 300_000;
 
 describe("ZBSearch 한영 relevance benchmark", () => {
@@ -20,16 +20,9 @@ describe("ZBSearch 한영 relevance benchmark", () => {
     async () => {
       const { stdout } = await execFileAsync(
         process.execPath,
-        [
-          "--import",
-          "tsx",
-          "--import",
-          "./scripts/register-content-plugin.ts",
-          "./scripts/search-benchmark-runner.ts",
-        ],
+        ["--import", "tsx", "./scripts/search-benchmark-runner.ts"],
         {
           cwd: appRoot,
-          env: { ...process.env, JAMIE_MDX_METADATA_ONLY: "1" },
           timeout: corpusTimeoutMs - 10_000,
           killSignal: "SIGKILL",
         },

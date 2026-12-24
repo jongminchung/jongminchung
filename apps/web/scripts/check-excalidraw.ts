@@ -36,9 +36,9 @@ export async function checkExcalidrawContent(): Promise<{
     }),
   );
 
-  const mdxFiles = await listFiles(contentRoot, ".mdx");
+  const markdownFiles = await listFiles(contentRoot, ".md");
   const inlineCounts = await Promise.all(
-    mdxFiles.map(async (filePath): Promise<number> => {
+    markdownFiles.map(async (filePath): Promise<number> => {
       const markdown = await readFile(filePath, "utf8");
       const fences = findExcalidrawFences(markdown);
       for (const fence of fences) {

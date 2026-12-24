@@ -66,16 +66,15 @@ export default defineConfig({
       "apps/web/start/routeTree.gen.ts",
       "**/dist",
       "**/coverage",
-      // content/*.mdx와 material source에서 재생성되므로 생성기와 typecheck로 검증함
+      // content/*.md와 material source에서 재생성되므로 생성기와 typecheck로 검증함
       "apps/web/generated/**",
       "apps/web/public/search/**",
     ],
     overrides: [
       {
-        // Tooling, MDX declarations, and the server page loader consume default exports.
+        // Tooling, Markdown declarations, and the server page loader consume default exports.
         files: [
           "**/*.config.{ts,js,mts,mjs}",
-          "apps/web/types/mdx.d.ts",
           "apps/web/start/server.ts",
           "apps/web/app/**/page.tsx",
           "apps/web/app/**/sitemap.ts",
@@ -109,12 +108,15 @@ export default defineConfig({
       // 원본 예: apps/web/app/** → 생성물 예: apps/web/.next/**
       "**/.next/",
       "apps/web/start/routeTree.gen.ts",
+      // Preserve content directives and exact source copied from reading samples.
+      "apps/web/content/**/*.md",
+      "apps/web/fixtures/reading/**/*.md",
       // 원본 예: app/** → 생성물 예: .output/** 또는 .wxt/**
       "**/.output/",
       "**/.wxt/",
-      // 원본 예: content/*.mdx·components/materials/topics/** → 생성물 예: generated/*.json·registry.tsx
+      // 원본 예: content/*.md·components/materials/topics/** → 생성물 예: generated/*.json·registry.tsx
       "apps/web/generated/",
-      // 원본 예: content/*.mdx → 생성물 예: public/search/ko.json
+      // 원본 예: content/*.md → 생성물 예: public/search/ko.json
       "apps/web/public/search/",
       // 공식 Pretendard 스타일시트는 font-assets.json의 해시를 유지함.
       "apps/web/public/fonts/pretendard-variable/dynamic-subset.css",

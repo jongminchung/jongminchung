@@ -10,8 +10,8 @@ AI 대화 기록 없이도 작업할 수 있도록 수정 위치, 실행 명령,
 아래 절차에 정리한다. 처음 맡았다면 첫 실행부터 읽는다.
 
 - [AI 없이 첫 변경 완료하기](runbooks/start.md): 도구 설치, 작업 선택, 변경별 검증과 완료 기준
-- [콘텐츠 편집과 발행](runbooks/content.md): 한영 MDX, 공개 상태, 이미지 수동 준비와 발행 취소
-- [블로그 글 작성하기](runbooks/write-blog.md): 필수 메타데이터와 복사 가능한 MDX 예제
+- [콘텐츠 편집과 발행](runbooks/content.md): 한영 Markdown, 공개 상태, 이미지 수동 준비와 발행 취소
+- [블로그 글 작성하기](runbooks/write-blog.md): 필수 메타데이터와 복사 가능한 Markdown 예제
 - [시리즈 글 작성하기](runbooks/write-series.md): 시리즈 등록, 회차 순서와 순차 발행
 - [공식 문서 작성하기](runbooks/write-docs.md): 문서 유형, 원본 근거, Sidebar와 검증 절차
 - [장애 진단과 복구](runbooks/recovery.md): 설치·검사·브라우저·도메인 오류와 복구 확인
@@ -27,13 +27,13 @@ AI 대화 기록 없이도 작업할 수 있도록 수정 위치, 실행 명령,
 
 ## 기술 기록
 
-- [VS Code 잘 쓰는 법](../apps/web/content/tech/docs/ko/vscode/index.mdx): Tech Docs에서 유지하는 프로젝트 설정·탐색·언어별 디버깅·포맷·린트·원격 개발과 공식 자료
+- [VS Code 잘 쓰는 법](../apps/web/content/tech/docs/ko/vscode/index.md): Tech Docs에서 유지하는 프로젝트 설정·탐색·언어별 디버깅·포맷·린트·원격 개발과 공식 자료
 
 - [프론트엔드 개선 기록](web/frontend-improvements.md): 당시 구현·측정·검증 결과와 후속 검토 후보
 - [완료 기록 보관함](archive/README.md): 완료 TODO와 기존 완료 이슈 아카이브
 
 - [ADR 0001: 공개 TypeScript 패키지 빌드를 `tsc`로 단순화](adr/0001-node-library-tsc-build.md)
-- [TypeScript 7 호환성 보고서](../apps/web/content/tech/docs/ko/fe/typescript-7-compatibility.mdx): 현재 TypeScript 7 채택 근거와 재검증 기준
+- [TypeScript 7 호환성 보고서](../apps/web/content/tech/docs/ko/fe/typescript-7-compatibility.md): 현재 TypeScript 7 채택 근거와 재검증 기준
 
 ## 실행 이슈
 

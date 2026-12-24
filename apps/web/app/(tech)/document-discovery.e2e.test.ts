@@ -165,7 +165,7 @@ test("[성공] Docs page tree는 Diátaxis 순서와 현재 문서 및 이전·�
   ).toBeVisible();
 });
 
-test("[성공] Tutorial과 Explanation은 이관 후에도 MDX 학습 계약과 키보드 초점을 유지함", async ({
+test("[성공] Tutorial과 Explanation은 이관 후에도 Markdown 학습 계약과 키보드 초점을 유지함", async ({
   page,
 }) => {
   await page.goto("/ko/docs/fe/tutorial-maintainable-tailwind-shadcn");

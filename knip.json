@@ -4,6 +4,7 @@
     ".": {
       "ignoreDependencies": [
         "@jongminchung/generate-article-image-skill",
+        "oxlint-tsgolint",
         "tsx"
       ]
     },

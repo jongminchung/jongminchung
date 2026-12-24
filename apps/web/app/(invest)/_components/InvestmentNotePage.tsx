@@ -11,7 +11,7 @@ import { documentOutlineLabelsFor } from "#lib/i18n-messages";
 import type { InvestmentNoteManifestEntry } from "#lib/invest/content";
 import { getInvestmentMessages } from "#lib/invest/copy";
 import { createInvestmentSeriesHref, createInvestmentTagHref } from "#lib/invest/routing";
-import { articleProseClassName } from "#lib/mdx-styles";
+import { articleProseClassName } from "#lib/markdown-styles";
 import type { Locale } from "#lib/site-routing";
 import { createInvestmentArticleStructuredData } from "#lib/structured-data";
 import { Link } from "#navigation";

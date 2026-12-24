@@ -1,18 +1,50 @@
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
 import rsc from "@vitejs/plugin-rsc";
-import { fumadocsMdx } from "fumadocs-mdx/vite";
 import { nitro } from "nitro/vite";
 import { defaultClientConditions, defaultServerConditions, defineConfig } from "vite-plus";
 
 export default defineConfig(({ mode }) => ({
   oxc: { jsx: { runtime: "automatic" } },
   plugins: [
-    fumadocsMdx({ index: { target: "default" } }),
     ...(mode === "test"
       ? []
       : [
+          {
+            name: "markdown-content",
+            configureServer(server: import("vite-plus").ViteDevServer) {
+              let pending = Promise.resolve();
+              server.watcher.on("all", (event, file) => {
+                const relative = file.slice(server.config.root.length + 1);
+                if (
+                  !["change", "add", "unlink"].includes(event) ||
+                  !file.startsWith(server.config.root + "/") ||
+                  !(relative.startsWith("content/") || relative.startsWith("fixtures/reading/")) ||
+                  !(file.endsWith(".md") || file.endsWith("/meta.json"))
+                )
+                  return;
+                pending = pending
+                  .then(async () => {
+                    await promisify(execFile)(
+                      process.execPath,
+                      [
+                        "--import",
+                        "tsx",
+                        "scripts/generate-content-index.ts",
+                        "--incremental",
+                        file,
+                      ],
+                      { cwd: server.config.root },
+                    );
+                    server.ws.send({ type: "full-reload" });
+                  })
+                  .catch((error: unknown) => server.config.logger.error(String(error)));
+              });
+            },
+          },
           tailwindcss(),
           tanstackStart({ srcDirectory: "start", rsc: { enabled: true } }),
           rsc(),
@@ -55,7 +87,7 @@ export default defineConfig(({ mode }) => ({
         "content/**",
         "scripts/**",
         "source.config.ts",
-        "mdx-components.tsx",
+        "markdown-components.tsx",
         "../../packages/**",
         "lib/content-repository.ts",
         "lib/fumadocs-source.ts",

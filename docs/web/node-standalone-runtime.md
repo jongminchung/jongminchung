@@ -6,8 +6,8 @@
 
 - Web의 `dev`, `build`, `typecheck`는 workspace 스크립트에서 Vite+와 TypeScript CLI를 실행한다.
 - `build`는 Excalidraw 자산 준비, Fumadocs entry 생성, 콘텐츠 검증, TanStack Start build를 수행한다.
-- 콘텐츠 검증과 evidence CLI는 `node --import tsx --import ./scripts/register-content-plugin.ts`로 Node TypeScript 실행과 `fumadocs-mdx/node` 로더를 등록한다.
-- Vite+ 테스트는 `apps/web/vite.config.ts`의 `fumadocs-mdx/vite` plugin으로 같은 MDX collection을 로드한다.
+- 콘텐츠 검증과 evidence CLI는 `node --import tsx`로 생성된 Markdown 색인을 읽는다.
+- Vite+ 테스트도 같은 `.source/server.ts`에서 콘텐츠를 로드한다.
 
 ## 배포
 

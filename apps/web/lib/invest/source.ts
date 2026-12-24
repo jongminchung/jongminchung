@@ -1,10 +1,10 @@
 import { loader } from "fumadocs-core/source";
-import { toFumadocsSource } from "fumadocs-mdx/runtime/server";
 import { investmentCollection } from "../../.source/server.ts";
 import type { Locale } from "../content-contracts.ts";
 import { contentI18n } from "../content-i18n.ts";
 import type { ValidatedContentSource } from "../content-validation.ts";
 import { validateInvestmentNotes } from "../content-validation.ts";
+import { source } from "../markdown/runtime.ts";
 import {
   createInvestmentNoteHref,
   investmentNoteMetadataSchema,
@@ -101,7 +101,7 @@ export function readInvestmentNotes(): readonly InvestmentNoteManifestEntry[] {
 
 const investmentSource = loader({
   baseUrl: "/",
-  source: toFumadocsSource(investmentCollection, []),
+  source: source(investmentCollection),
   i18n: contentI18n,
   url: (slugs, locale) => `/${locale ?? "en"}/notes/${slugs.at(-1) ?? ""}`,
 });

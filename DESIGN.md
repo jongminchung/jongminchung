@@ -150,7 +150,7 @@
   - `DocsShell`, `SearchDialog`, `DocumentOutline`, `DocsCodeBlock`은 기존 locale·keyboard·focus return 계약을 유지함
 - **Invest는 Research의 evidence-first card와 metadata 순서를 적용함**
   - `--research-source-*`, `--research-judgment-*`, `--research-evidence-*` alias는 공용 semantic role을 참조해 source·판단·근거를 분리함
-  - `SourceSummary`, `JamieNotes`, evidence rail은 MDX 의미 구조를 보존하며 시각 차이만 적용함
+  - `SourceSummary`, `JamieNotes`, evidence rail은 Markdown 의미 구조를 보존하며 시각 차이만 적용함
 - **Tech와 Invest의 editorial 목록·상세는 `apps/web/components/Editorial.tsx`의 공통 composition을 사용함**
   - `EditorialHeader`, `EditorialIndex`, `EditorialCard`, `EditorialArticle`, `EditorialFooter`는 Web 레이어가 소유하며 `packages/ui` primitive로 승격하지 않음
   - 두 도메인은 content adapter와 문구·실제 탐색 링크만 제공하고 카드의 type·date·title·summary 읽기 순서를 공유함

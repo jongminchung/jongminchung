@@ -3,10 +3,10 @@
   "editor.formatOnSaveMode": "file",
   "oxc.configPath": "${workspaceFolder}/vite.config.ts",
 
-  "[markdown][mdx][yaml][typescript][typescriptreact][javascript][javascriptreact][json][html][css]": {
+  "[yaml][typescript][typescriptreact][javascript][javascriptreact][json][html][css]": {
     "editor.defaultFormatter": "oxc.oxc-vscode"
   },
-  "[mdx]": {
+  "[markdown]": {
     "editor.defaultFormatter": "oxc.oxc-vscode",
     "editor.detectIndentation": false,
     "editor.tabSize": 4,

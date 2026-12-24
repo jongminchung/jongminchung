@@ -11,7 +11,7 @@ import { ArticleCopyButton } from "./ArticleCopyButton";
 import { EditPageLink } from "./EditPageLink";
 
 function editHref(locale: Locale, id: string): string {
-  return `https://github.com/jongminchung/jongminchung/edit/main/apps/web/content/tech/blog/${locale}/${id}.mdx`;
+  return `https://github.com/jongminchung/jongminchung/edit/main/apps/web/content/tech/blog/${locale}/${id}.md`;
 }
 
 /** `DocumentPageHeader` UI 컴포넌트를 렌더링함 */

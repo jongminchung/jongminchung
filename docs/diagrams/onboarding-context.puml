@@ -6,7 +6,7 @@ title jongminchung 시스템 컨텍스트 · C4 Level 1
 LAYOUT_LEFT_RIGHT()
 
 Person(visitor, "방문자", "한국어·영어로 Home, Tech Docs, Invest 콘텐츠를 탐색함")
-Person(maintainer, "기여자·유지보수자", "TypeScript 코드, MDX 콘텐츠, UI 패키지와 자동화를 변경함")
+Person(maintainer, "기여자·유지보수자", "TypeScript 코드, Markdown 콘텐츠, UI 패키지와 자동화를 변경함")
 System(jongminchung, "jongminchung", "Node.js Web 배포물과 Node 호환 공유 패키지를 소유하는 모노레포")
 System_Ext(github, "GitHub", "소스·Pull Request·Actions·Packages를 제공함")
 System_Ext(vercel, "Vercel 또는 OCI 런타임", "Next.js Web 앱을 배포하고 HTTPS 요청을 처리함")
