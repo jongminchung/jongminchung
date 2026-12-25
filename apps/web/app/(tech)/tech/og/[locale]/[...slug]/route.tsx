@@ -15,6 +15,8 @@ interface OgPageData {
 
 async function resolvePage(locale: Locale, slug: readonly string[]): Promise<OgPageData | null> {
   const text = getTechMessages(locale).metadata;
+  if (slug.length === 1 && slug[0] === "showcase")
+    return { title: text.showcaseTitle, detail: text.showcaseDescription, label: "Showcase" };
   if (slug.length === 1 && slug[0] === "blog")
     return {
       title: text.blogTitle,

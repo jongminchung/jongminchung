@@ -10,7 +10,9 @@
 - `tech.jamie.kr`은 Vercel project의 domain으로 연결하며 DNS와 domain verification은 Vercel dashboard에서 관리함
 - `jamie.kr`, `www.jamie.kr`, `invest.jamie.kr`을 같은 project에 추가하며 Home의 primary domain은 `www.jamie.kr`로 유지함
 - Production Branch는 `main`으로 설정하고 pull request deployment는 Preview 환경으로 유지함
-- Fumadocs 검색 Route Handler, OG image, RSS와 `llms.txt`는 정적 export로 변환하지 않고 Vercel의 Nitro runtime에서 제공함
+- TanStack Start 빌드가 끝나면 `scripts/prerender.ts`가 각 도메인의 사이트맵을 읽어 HTML, 연결된 OG 이미지, 사이트맵, robots.txt, RSS, Tech의 llms.txt와 글 목록 JSON을 Nitro 서버 자산으로 저장함
+- Nitro 미들웨어는 도메인과 URL이 일치하는 GET·HEAD 요청에 저장한 응답을 반환함. 응답의 `X-Page-Render: static`으로 확인할 수 있음. 언어 쿠키와 보안 헤더는 요청마다 설정하므로 Vercel Function 호출은 계속 발생함
+- 루트 언어 선택, 검색, 필터, 서버 함수와 미리 생성하지 않은 경로는 기존 Start 서버가 처리함. 콘텐츠를 배포하려면 다시 빌드해야 함
 - Nitro는 Vercel에서 Vercel 배포 산출물을 만들고 일반 Node 빌드에서는 `.output`을 생성함
 
 Repository를 Vercel에 import한 뒤 다음 경로로 배포 결과를 확인함
@@ -46,7 +48,7 @@ curl --fail -H 'Host: invest.jamie.kr' http://127.0.0.1:3000/ko
 
 ## 응답 보안 헤더 소유권
 
-정적 방어 헤더의 canonical owner는 application의 `start/server.ts`다.
+정적 방어 헤더의 canonical owner는 application의 `start/response-headers.ts`다.
 Vercel과 Container 모두 같은 설정에서 `X-Content-Type-Options: nosniff`,
 `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`,
 `Permissions-Policy: camera=(), geolocation=(), microphone=()`를 제공한다.

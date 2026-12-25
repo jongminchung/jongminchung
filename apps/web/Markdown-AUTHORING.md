@@ -1,4 +1,26 @@
-# 글의 강조와 알림 작성
+# Markdown으로 글 작성하기
+
+저장소 루트에서 작업한다. 글마다 한국어와 영어 파일을 같은 상대 경로에 두고, 두 파일의 이름을 맞춘다.
+
+| 종류        | 파일 위치                                             | 시작점                                                                                                |
+| ----------- | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| 기술 블로그 | `apps/web/content/tech/blog/{ko,en}/<slug>.md`        | [블로그 예시](../../docs/runbooks/write-blog.md)로 시작하고 초안은 `publicationStatus: draft`로 둔다. |
+| 기술 문서   | `apps/web/content/tech/docs/{ko,en}/<분류>/<slug>.md` | `tech/docs/templates`에서 문서 유형별 예시를 고르고 해당 폴더의 `meta.json` 순서를 확인한다.          |
+| 투자 노트   | `apps/web/content/invest/{ko,en}/notes/<slug>.md`     | `invest/templates`의 예시를 사용한다.                                                                 |
+
+1. 예시의 제목, 설명, 날짜, 태그와 글별 필드를 실제 내용으로 바꾼다. 공개된 글의 파일명을 바꾸면 기존 링크도 점검한다.
+2. 본문은 Markdown으로 쓰고 시뮬레이션은 아래처럼 선언한다. 그림을 실행하지 않아도 핵심을 이해할 수 있도록 결과를 문장으로 남긴다.
+
+   ```markdown
+   ## 요청의 흐름
+
+   인증을 통과한 요청만 처리 단계로 넘어갑니다.
+
+   ::simulation{type="flow" steps="요청|인증|처리|응답"}
+   ```
+
+3. `vp run @jongminchung/web#dev`로 두 언어의 본문과 Lit 애니메이션을 확인한다.
+4. `vp run @jongminchung/web#build`로 메타데이터와 링크를 검사하고 공개 페이지를 생성한다. 기존 시뮬레이션을 사용하는 글에는 컴포넌트 import나 라우트 등록이 필요 없다. `.source`와 `.output`은 빌드가 다시 생성한다.
 
 Tech Blog·Docs·Invest Note에서 같은 문법을 사용한다. 기존 bold·인용문·Callout은 그대로 동작한다.
 

@@ -1,4 +1,5 @@
 import { execFile } from "node:child_process";
+import { resolve } from "node:path";
 import { promisify } from "node:util";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
@@ -6,6 +7,7 @@ import react from "@vitejs/plugin-react";
 import rsc from "@vitejs/plugin-rsc";
 import { nitro } from "nitro/vite";
 import { defaultClientConditions, defaultServerConditions, defineConfig } from "vite-plus";
+import { pagesDir, prerender } from "./scripts/prerender.ts";
 
 export default defineConfig(({ mode }) => ({
   oxc: { jsx: { runtime: "automatic" } },
@@ -48,7 +50,19 @@ export default defineConfig(({ mode }) => ({
           tailwindcss(),
           tanstackStart({ srcDirectory: "start", rsc: { enabled: true } }),
           rsc(),
-          nitro({ compressPublicAssets: true }),
+          nitro({
+            compressPublicAssets: true,
+            serverAssets: [{ baseName: "pages", dir: pagesDir }],
+            handlers: [
+              {
+                route: "/**",
+                handler: resolve(import.meta.dirname, "start/static-middleware.ts"),
+                middleware: true,
+                env: "prod",
+              },
+            ],
+            hooks: { "vite:compile:before": prerender },
+          }),
           react(),
         ]),
   ],

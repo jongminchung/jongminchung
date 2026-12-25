@@ -315,6 +315,9 @@ catalogs:
     unist-util-visit:
       specifier: 5.2.0
       version: 5.2.0
+    unstorage:
+      specifier: 2.0.0-beta.0
+      version: 2.0.0-beta.0
     use-intl:
       specifier: 4.15.1
       version: 4.15.1
@@ -436,6 +439,9 @@ importers:
       unified:
         specifier: 'catalog:'
         version: 11.0.5
+      unstorage:
+        specifier: 'catalog:'
+        version: 2.0.0-beta.0
       use-intl:
         specifier: 'catalog:'
         version: 4.15.1(@types/react@19.3.0)(react@19.3.1)
@@ -4879,6 +4885,9 @@ packages:
         optional: true
       webpack:
         optional: true
+
+  unstorage@2.0.0-beta.0:
+    resolution: {integrity: sha512-VeTY+zQ3ozrNtIFBRQRuSwanHdpuRH+4t/ZzchZIVQO8/oKq2xl7fJ9c+z76tWJDW/BEXSEuzpHOxqoAl6B64A==}
 
   update-browserslist-db@1.3.4:
     resolution: {integrity: sha512-t8wonIOdQyOjtPd2VktlBu6QjTVTks6v8bSi7kd0r2Vll8TK1JYDZtRRdbmCHOAMphkZgrzK+L+vXK4pyZ8t4A==}
@@ -9424,6 +9433,8 @@ snapshots:
     optionalDependencies:
       esbuild: 0.28.2
       vite: '@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.1.2)(yaml@2.9.1)'
+
+  unstorage@2.0.0-beta.0: {}
 
   update-browserslist-db@1.3.4(browserslist@4.29.4):
     dependencies:

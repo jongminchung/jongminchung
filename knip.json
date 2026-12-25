@@ -13,10 +13,12 @@
       "ignoreDependencies": ["tsx"]
     },
     "apps/web": {
+      "ignoreDependencies": ["unstorage"],
       "entry": [
         "scripts/search-benchmark-runner.ts",
         "scripts/verify-reading-roundtrip.ts",
         "start/server.ts",
+        "start/static-middleware.ts",
         "start/router.tsx",
         "vite.config.ts"
       ],

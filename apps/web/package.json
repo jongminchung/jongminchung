@@ -48,6 +48,7 @@
     "lit": "catalog:",
     "remark-directive": "catalog:",
     "unified": "catalog:",
+    "unstorage": "catalog:",
     "remark-parse": "catalog:",
     "remark-rehype": "catalog:",
     "hast-util-to-jsx-runtime": "catalog:",
@@ -84,6 +85,7 @@
     "@jongminchung/ui는 공용 shadcn/ui 컴포넌트와 CSS 토큰을 제공함.",
     "@playwright/test는 실제 브라우저 E2E·시각 회귀를, @axe-core/playwright는 자동 접근성 검사를 담당함.",
     "happy-dom은 Vite+ 컴포넌트 테스트의 DOM 환경임. 실제 브라우저 렌더링 검증은 Playwright가 담당함.",
+    "unstorage는 Nitro가 빌드 시 nitro/kv에 연결해 미리 생성한 문서를 읽는 데 사용함.",
     "TanStack Start는 SSR과 서버 함수를, Nitro는 Node·Vercel 배포 산출물을 제공함."
   ],
   "engines": {
