@@ -92,7 +92,7 @@ function clamp(value: number): number {
 function InteractiveTimeline({ locale }: { readonly locale: Locale }) {
   const text = copy[locale].interactive;
   const hydrated = useHydrated();
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState(true);
   const [progress, setProgress] = useState(0);
   const [speed, setSpeed] = useState(1);
   const progressRef = useRef(0);

@@ -43,3 +43,46 @@ it("keeps the displayed step number in sync with the selected stage", async () =
   expect(root?.querySelector("output")?.textContent).toBe("Response");
   el.remove();
 });
+
+it("autoplays and loops visible steps while respecting manual pause", async () => {
+  vi.useFakeTimers();
+  let visible: (value: boolean) => void = () => {};
+  vi.stubGlobal(
+    "IntersectionObserver",
+    class {
+      constructor(callback: (entries: { isIntersecting: boolean }[]) => void) {
+        visible = (isIntersecting) => callback([{ isIntersecting }]);
+      }
+      observe() {}
+      disconnect() {}
+    },
+  );
+  register("flow");
+  const el = document.createElement("sim-flow");
+  try {
+    if (!(el instanceof SimulationElement)) throw new Error("Element registration failed");
+    el.setAttribute("type", "flow");
+    el.setAttribute("steps", "Request|Response");
+    document.body.append(el);
+    await el.updateComplete;
+    const output = () => el.shadowRoot?.querySelector("output")?.textContent;
+    visible(true);
+    await vi.advanceTimersByTimeAsync(1100);
+    expect(output()).toBe("Response");
+    visible(false);
+    await vi.advanceTimersByTimeAsync(1100);
+    expect(output()).toBe("Response");
+    visible(true);
+    await vi.advanceTimersByTimeAsync(1100);
+    expect(output()).toBe("Request");
+    el.shadowRoot?.querySelector<HTMLButtonElement>(".controls button")?.click();
+    visible(false);
+    visible(true);
+    await vi.advanceTimersByTimeAsync(1100);
+    expect(output()).toBe("Request");
+  } finally {
+    el.remove();
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  }
+});

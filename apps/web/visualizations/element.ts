@@ -182,8 +182,10 @@ export class SimulationElement extends LitElement {
   private workers = 8;
   private parameter: number | undefined;
   private timer: number | undefined;
+  private pausedByUser = false;
   private observer = new IntersectionObserver((entries) => {
-    if (!entries[0]?.isIntersecting) this.pause();
+    if (!this.isConnected || !entries.at(-1)?.isIntersecting) this.pause();
+    else if (!this.pausedByUser) this.play(this.simulation.end);
   });
   override connectedCallback() {
     super.connectedCallback();
@@ -200,18 +202,14 @@ export class SimulationElement extends LitElement {
     this.requestUpdate();
   }
   private seek(i: number) {
+    this.pausedByUser = true;
     this.pause();
     this.step = i;
   }
   private play(end: number) {
-    if (this.timer !== undefined) {
-      this.pause();
-      return;
-    }
-    if (this.step >= end) this.step = 0;
+    if (this.timer !== undefined) return;
     this.timer = window.setInterval(() => {
-      this.step++;
-      if (this.step >= end) this.pause();
+      this.step = this.step >= end ? 0 : this.step + 1;
       this.requestUpdate();
     }, 1100 / this.speed);
     this.requestUpdate();
@@ -258,18 +256,21 @@ export class SimulationElement extends LitElement {
     });
     return svg`<svg viewBox="0 0 200 140" aria-hidden="true"><path d="M0 70H200 M100 0V140" stroke="currentColor" opacity=".25"/><polygon points=${points.join(" ")} fill="currentColor" fill-opacity=".15" stroke="currentColor"/>${points.map(([x, y]) => svg`<circle cx=${x} cy=${y} r="3" fill="currentColor"/>`)}</svg>`;
   }
-  protected override render() {
-    const locale = this.lang === "ko" ? "ko" : "en";
-    const t = (ko: string, en: string) => (locale === "ko" ? ko : en);
-    const kind = this.getAttribute("type") as Kind;
-    const m = model(
-      kind,
-      locale,
+  private get simulation() {
+    return model(
+      this.getAttribute("type") as Kind,
+      this.lang === "ko" ? "ko" : "en",
       this.getAttribute("steps") ?? "",
       Number(this.getAttribute("rows") ?? 20),
       Number(this.getAttribute("page-size") ?? 5),
       this.workers,
     );
+  }
+  protected override render() {
+    const locale = this.lang === "ko" ? "ko" : "en";
+    const t = (ko: string, en: string) => (locale === "ko" ? ko : en);
+    const kind = this.getAttribute("type") as Kind;
+    const m = this.simulation;
     const x = this.parameter ?? m.initial;
     const f = m.frame(this.step, x);
     const offset = kind === "flow" ? 1 : 0;
@@ -281,7 +282,7 @@ export class SimulationElement extends LitElement {
         ><small>${t("예시", "DEMO")} / ${this.step + offset} · ${m.end + offset}</small>
       </header>
       <p>
-        ${kind === "flow" ? t("단계를 선택하거나 재생해 순서를 확인하세요.", "Choose a step or play through the sequence.") : m.hint}
+        ${kind === "flow" ? t("단계를 선택하면 해당 위치에서 멈춥니다.", "Select a step to pause there.") : m.hint}
       </p>
       <div class="plot">
         ${kind !== "flow" && kind !== "projection" && kind !== "pagination" ? this.trajectory(m, x) : nothing}
@@ -336,7 +337,11 @@ export class SimulationElement extends LitElement {
       }
       <footer>
         <div class="controls">
-          <button @click=${() => this.play(m.end)}>
+          <button @click=${() => {
+            this.pausedByUser = playing;
+            if (playing) this.pause();
+            else this.play(m.end);
+          }}>
             ${playing ? t("정지", "Pause") : t("재생", "Play")}
           </button>
           <button
