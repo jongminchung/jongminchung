@@ -49,7 +49,3 @@ Sonnet                   0 lines             ░░░░░░░░░░░�
 ```
 
 <!--END_SECTION:waka-->
-
-<!-- prettier-ignore-end -->
-
-- 설치와 공통 `make check`·`vp run check` 사용법은 [기여 가이드](docs/CONTRIBUTING.md)를 참고함
